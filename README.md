@@ -9,3 +9,4 @@
 ## 藍圖索引
 
 - [skill-library/](skill-library/README.md) — 空技能庫藍圖：管理助理學到的技能（分類、收藏、使用紀錄、連結分享、推薦收藏、候選升級），含列表模式與 MMORPG 模式（角色面板＋技能樹）。建好時技能數為 0，技能自己學。
+- [korean-learning/](korean-learning/README.md) — 韓文學習 app 藍圖：每日等級短文、逐句對照閱讀、句子卡 FSRS 間隔複習、聽力測驗、收藏、每日目標、外部 TTS 朗讀（裝置語音 fallback）。建好時沒有文章，選好等級生成第一篇開始學。
