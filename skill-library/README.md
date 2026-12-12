@@ -111,6 +111,11 @@
 | pixelforge | 純 Python 像素產圖：逐像素產 16×16 圖示、鎖定色票、產完跑 QA（孤兒像素/色票一致/輪廓清晰） | https://raw.githubusercontent.com/chars-muse/muse-skills/main/pixelforge/SKILL.md |
 | game-feel | 打擊感分級回饋：small/medium/large 回饋包（trauma 震屏、hit-stop 凍幀、粒子、閃光、擠壓拉伸）與減震減閃無障礙開關，怪獸撲擊/擊退/晉升動畫的強度依據 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/game-feel/SKILL.md |
 | game-audio | Web Audio 零音檔合成音效：playTone/playNotes/playNoise 配方（升級琶音、命中低擊、爆炸噪聲、得分雙音、點擊音）、手勢解鎖、master 總線與靜音持久化 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/game-audio/SKILL.md |
+| frontend-design | 前端視覺設計：版面層級、色彩、字體、間距系統 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/frontend-design/SKILL.md |
+| ui-ux-pro-max | UI/UX 設計指南：元件規格、配色、字體配對、無障礙 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/ui-ux-pro-max/SKILL.md |
+| motion-design-skill | 動態設計原則：轉場、微互動、動畫節奏 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/motion-design-skill/SKILL.md |
+| pixel-art-studio | 逐像素手繪：角色/圖示像素圖、色票管理 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/pixel-art-studio/SKILL.md |
+| accessibility-wcag | WCAG 2.2 無障礙：對比、觸控目標、焦點、減動 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/accessibility-wcag/SKILL.md |
 | game-economy-designer | 遊戲經濟設計：faucet/sink 分類、存量流量建模、通膨監控，金幣收入/商店/強化定價的平衡依據 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/game-economy-designer/SKILL.md |
 
 ## 資料模型
