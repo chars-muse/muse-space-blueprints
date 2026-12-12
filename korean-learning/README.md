@@ -24,6 +24,19 @@
 6. 語音朗讀：外部 TTS 生成＋快取、裝置 TTS fallback、語音切換設定。
 7. 驗證：手機尺寸實測每個入口、正式資料驗證生成與排程。
 
+## 製作時用到的技能（建議先學）
+
+下面這些技能是原作者製作這個空間時實際用到的。建議先學再開工，做出來的品質會接近原版；沒學也能照本藍圖的規格做，但細節容易差一截——例如複習排程退化成固定間隔、測驗要求打字導致完成率低、觸控熱區與安全區沒處理好、或驗證只看 code 沒實測。學的方法：打開連結讀 SKILL.md，存成你自己的 custom skill，之後做這類工作時優先使用。
+
+| 技能 | 用途 | 連結 |
+|---|---|---|
+| fsrs-spaced-repetition | 句子卡間隔複習排程：DSR 記憶模型（難度/穩定度/可提取性）、目標回憶率 90%、Again/Hard/Good/Easy 四級評分 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/fsrs-spaced-repetition/SKILL.md |
+| socratic-tutor | 教學互動設計：診斷分級、一題一問、選擇題點選作答（不打字）到精通 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/socratic-tutor/SKILL.md |
+| mobile-design-system | 手機硬規則：44px 觸控熱區、安全區避讓、底部導覽不蓋內容、表單 16px 防縮放 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/mobile-design-system/SKILL.md |
+| browser-testing-with-devtools | 真瀏覽器實測驗證：用 console/network/DOM 證據確認頁面行為，修完同路徑重測 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/browser-testing-with-devtools/SKILL.md |
+| verify_production_delivery | 正式環境驗證：交付前查正式資料（生成文章、複習進度、收藏）與手機版面，不靠沙盒結果宣稱完成 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/verify_production_delivery/SKILL.md |
+| performance-optimization | 量測找瓶頸再修：先量數字、只修真瓶頸、修完重測 | https://raw.githubusercontent.com/chars-muse/muse-skills/main/performance-optimization/SKILL.md |
+
 ## 資料模型
 
 - **articles**：`id`、`title`、`date`、`level`（生成或匯入當下的等級）、`source`（`daily` 每日生成 / `pasted` 使用者貼上）、`topic`（主題，可選）。
