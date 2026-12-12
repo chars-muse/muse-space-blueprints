@@ -13,6 +13,7 @@
 - 複製連結：單獨複製某張藍圖的 raw 連結
 - 多選分享：勾選多張藍圖一次分享（底部列顯示已選數量）
 - 連結健康檢查：逐一檢查藍圖連結是否打得開，失效的標記出來
+- 刪除藍圖：每張卡有刪除按鈕，確認後卡片從列表移除，GitHub 上的藍圖檔案也同步刪除（分享連結隨之失效）
 - 藍圖清單由助理維護：新藍圖上架、更新日期、連結修復都由助理透過 actions 處理，不需要使用者打字新增
 
 ## 製作前先詢問使用者（情境式問卷）
@@ -78,7 +79,8 @@
 4. 分享：單張分享、多選分享、分享文字格式、系統分享＋複製備援。
 5. 看藍圖全文：抓 raw README 在頁內顯示（可捲動、可複製），連結失效時顯示提示。
 6. 連結健康檢查：逐一檢查 raw 連結，結果存回資料表，卡片標記狀態。
-7. 驗證：用真瀏覽器在手機尺寸實測每個互動（分享備援、看全文、多選、連結檢查），並驗證正式資料（藍圖筆數、連結狀態、分享文字），不要只看 code 就宣稱完成。
+7. 刪除藍圖：每卡刪除按鈕＋確認對話框，刪除寫入 pending_deletions 佇列，助理同步刪 GitHub 檔案（見「刪除藍圖」規格）。
+8. 驗證：用真瀏覽器在手機尺寸實測每個互動（分享備援、看全文、多選、連結檢查、刪除確認與取消），並驗證正式資料（藍圖筆數、連結狀態、分享文字），不要只看 code 就宣稱完成；刪除的端到端驗證用測試藍圖，不要拿正式藍圖試刪。
 
 ## 製作時用到的技能（建議先學）
 
@@ -105,6 +107,16 @@
 | linkStatus | enum | `ok` / `pending` / `broken`（raw 連結健康；pending 指剛 push 還在傳播中） |
 | linkCheckedAt | string | 連結最後檢查時間 |
 | sortOrder | number | 列表排序（小在前），由助理調整 |
+
+### pending_deletions（待同步刪除佇列）
+
+| 欄位 | 型別 | 說明 |
+|---|---|---|
+| folder | string | 待從 GitHub repo 刪除的藍圖資料夾名（唯一） |
+| name | string | 被刪藍圖的顯示名（回報用） |
+| requestedAt | string | 使用者按下確認刪除的時間 |
+
+使用者在藍圖庫刪除藍圖時，空間先刪掉 blueprints 資料列、把 folder 寫入這張佇列；助理之後把 repo 裡的資料夾刪掉並 push、驗證連結失效，再清除佇列該筆。佇列讓「空間刪了、GitHub 還沒刪」的狀態不會遺失，助理任何時候查佇列就知道還欠哪幾筆同步。
 
 ## 功能規格
 
@@ -149,6 +161,14 @@ https://raw.githubusercontent.com/<owner>/<repo>/main/<folder>/README.md
 - 顯示「上次檢查 <時間>：N/N 個連結正常」；失效的卡片標「連結失效」。
 - 剛 push 的藍圖 raw 連結可能短暫 404（CDN 傳播），標 `pending` 而不是 `broken`，下次檢查再確認；不要因為一次 404 就把卡片打成失效。
 
+### 刪除藍圖（連 GitHub 一起刪）
+
+- 每張卡右上角有刪除按鈕（垃圾桶圖示，觸控 ≥44px，aria 標籤寫「刪除『<名稱>』藍圖」）。按下去**不直接刪**，先開確認對話框。
+- 確認對話框（role=dialog、aria-modal）：標題「刪除『<名稱>』藍圖？」、警告「刪除後 GitHub 上的藍圖檔案也會一起移除，分享連結會失效」、顯示將刪除的 `<folder>/README.md`；按鈕「取消」（預設焦點）與「確認刪除」；點背景或按 Escape 都可取消；刪除進行中顯示「刪除中…」並停用按鈕防重複點。
+- 確認後呼叫 `deleteblueprint`（帶 folder）：後端刪除 blueprints 資料列，並把 folder 寫入 `pending_deletions` 佇列，回傳 deleted 與 queuedForGithubDeletion。前端成功後立刻把該卡從列表移除（更新快取＋重新抓取）、同步清除多選勾選狀態、關閉對話框、顯示 toast「已排入 GitHub 同步刪除」；若該藍圖已不在列表，顯示「這張藍圖已經不在列表裡了」並重新抓取；失敗顯示「刪除失敗，請稍後再試」，卡片保留。
+- **GitHub 端由助理同步刪**（空間本身不直接操作 repo）：助理查 `listpendingdeletions` 取得待刪清單，把本機藍圖 repo 對應資料夾刪除並 push（刪除同步到 GitHub），驗證該藍圖 raw 連結失效後呼叫 `clearpendingdeletion` 清除佇列，並回報使用者「GitHub 已同步刪除」。刪除要連 GitHub 一起刪是預設行為，不要只刪卡片留下還能開的連結（實際被使用者要求「需要一起」）。
+- **刪錯可還原，不必從頭重做**：GitHub 刪掉的檔案仍在 repo 版本歷史裡，助理可從歷史還原；就算不還原，空間本體還在，助理也能照空間現況重新產生一份藍圖。確認對話框可一句話提及「刪錯可以請助理還原」，降低誤刪焦慮，但不要因此省掉確認步驟。
+
 ### 不要放「新增藍圖」按鈕
 
 一般使用者不會自己打字新增藍圖。藍圖由助理製作（寫 README、push 到 repo）後用 `addblueprint` action 上架，UI 不需要新增按鈕。
@@ -159,7 +179,9 @@ https://raw.githubusercontent.com/<owner>/<repo>/main/<folder>/README.md
 
 - `addblueprint`：新增藍圖（folder、name、description、tags、updatedDate）。只在藍圖資料夾已 push 到 repo 後呼叫。
 - `updateblueprint`：更新藍圖（名稱、說明、標籤、更新日期、排序）。
-- `deleteblueprint`：從列表移除藍圖（不動 GitHub repo 上的檔案）。
+- `deleteblueprint`：刪除藍圖（帶 folder）：刪 blueprints 資料列並把 folder 寫入 pending_deletions 佇列，回傳 deleted 與 queuedForGithubDeletion。GitHub 檔案本身由助理同步刪（見下）。
+- `listpendingdeletions`：列出待同步刪除佇列（folder、名稱、請求時間），助理據此刪 repo 資料夾並 push。
+- `clearpendingdeletion`：GitHub 檔案已刪且連結驗證失效後，清除佇列該筆。
 - `listblueprints`：列出全部藍圖（含組好的 raw 連結與連結狀態）。
 - `checklinks`：檢查所有藍圖 raw 連結健康，更新 linkStatus/linkCheckedAt。
 - `getblueprintreadme`：抓某藍圖的 README 全文（看藍圖全文用）。
@@ -175,6 +197,7 @@ https://raw.githubusercontent.com/<owner>/<repo>/main/<folder>/README.md
 | 2 | 新藍圖上架 | 即時：新空間完成且使用者想分享時 | 製作新藍圖並上架到藍圖庫 | 寫藍圖 README（目的、製作方法、資料模型、功能規格、注意事項、驗證清單）→ 去識別化掃描 → push → 用 `addblueprint` 加入藍圖庫 → 更新 repo 根索引 | 回報新藍圖已上架，附分享文字給使用者 |
 | 3 | 連結健康檢查 | 排程：每週一次 | 檢查所有藍圖 raw 連結是否打得開 | 用 `checklinks` 逐一檢查；失效的修復（重新 push 藍圖檔案或修正 folder 欄位）後重測；剛 push 的標 pending 下次再確認 | 全正常簡短回報一句；有失效回報修了哪幾份 |
 | 4 | 去識別化規則 | 規則：每次 push 藍圖前後各掃描一次 | 確保藍圖不含使用者個人資訊 | 掃描使用者姓名、帳號、個人專案名、金鑰樣字串，零命中才 push；push 後讀回再掃一次 | 掃描不通過就中止 push 並回報；通過併入該次回報提一句 |
+| 5 | 刪除同步 | 即時：使用者在藍圖庫刪除藍圖後 | 把 GitHub 上的藍圖檔案一起刪掉，讓分享連結失效 | 查 `listpendingdeletions` → 刪本機 repo 對應資料夾並 push → 驗證 raw 連結失效 → `clearpendingdeletion` 清除佇列；刪錯時從 repo 版本歷史還原或照空間現況重新產生藍圖 | 回報「GitHub 已同步刪除」；還原時回報已還原 |
 
 設定檢查清單（建好藍圖庫當天逐項打勾）：
 
@@ -182,6 +205,7 @@ https://raw.githubusercontent.com/<owner>/<repo>/main/<folder>/README.md
 - [ ] 新藍圖上架流程已寫進助理工作守則（新空間完成且使用者想分享時，主動提議做藍圖）
 - [ ] 連結健康檢查排程已建立（每週一次）
 - [ ] 去識別化掃描流程已寫進助理工作守則（push 前後各掃一次，零命中才算完成）
+- [ ] 刪除同步流程已寫進助理工作守則（刪卡後查 pending 佇列、刪 repo 資料夾 push、驗證連結失效、清除佇列並回報）
 
 ## 注意事項（實作坑，逐條避開）
 
@@ -224,4 +248,5 @@ https://raw.githubusercontent.com/<owner>/<repo>/main/<folder>/README.md
 - [ ] 連結檢查：N/N 顯示正確，剛 push 的標 pending 不誤判失效
 - [ ] 手機無橫向溢出、觸控目標 ≥44px、底部操作列避開安全區
 - [ ] 空狀態：藍圖數 0 時引導文字正確
-- [ ] 維護排程總表：4 項逐項設定完成（連結檢查排程已建；藍圖同步、新藍圖上架、去識別化規則已寫進工作守則），沒有跳過任何一項
+- [ ] 刪除藍圖：每張卡右上角有刪除按鈕；點按先開確認對話框（標題、GitHub 一併移除警告、`<folder>/README.md`、取消/確認刪除），取消/背景/Escape 都不刪；用測試藍圖（不要拿正式藍圖試）確認刪除後卡片從列表消失、多選狀態同步清除、toast 顯示已排入同步刪除；助理查 `listpendingdeletions` 有該筆，刪 repo 資料夾 push 後 raw 連結失效，再 `clearpendingdeletion` 清除；刪錯還原路徑（版本歷史還原或重新產生）可走通
+- [ ] 維護排程總表：5 項逐項設定完成（連結檢查排程已建；藍圖同步、新藍圖上架、去識別化、刪除同步規則已寫進工作守則），沒有跳過任何一項
