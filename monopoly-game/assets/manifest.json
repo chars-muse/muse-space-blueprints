@@ -1,0 +1,326 @@
+{
+ "pack": "monopoly-game-assets",
+ "version": 1,
+ "date": "2026-12-16",
+ "license": "自製素材（PIL 向量繪製），無外部素材；隨藍圖散布供副本使用",
+ "images": [
+  {
+   "file": "images/avatar-0.png",
+   "sha256": "4b3330d2112b0d686aadf24184f5b563c1ed5dfe267736e8d2edf139456dadea",
+   "bytes": 2633,
+   "width": 256,
+   "height": 256,
+   "use": "棋子頭像 0 兔子"
+  },
+  {
+   "file": "images/avatar-1.png",
+   "sha256": "223d18bc8985c1052f63991cf23dc788f1410a2eda9ddd12f3930d01714b9e92",
+   "bytes": 2948,
+   "width": 256,
+   "height": 256,
+   "use": "棋子頭像 1 小狗"
+  },
+  {
+   "file": "images/avatar-2.png",
+   "sha256": "58d28a4195690adfad98d59ccc6915a6c972d8c02da8036e7bfd74c1ee6d9cbe",
+   "bytes": 2845,
+   "width": 256,
+   "height": 256,
+   "use": "棋子頭像 2 桃子"
+  },
+  {
+   "file": "images/avatar-3.png",
+   "sha256": "0bf8f946ba3be325ff968d815fd924cf8f63cf0bdf0eb5c4c37164c75b73139f",
+   "bytes": 3052,
+   "width": 256,
+   "height": 256,
+   "use": "棋子頭像 3 倉鼠"
+  },
+  {
+   "file": "images/avatar-4.png",
+   "sha256": "b6cad6045f824e1d7519a58c349c9acd332c69f15ad31827893d0d03608ae82f",
+   "bytes": 3354,
+   "width": 256,
+   "height": 256,
+   "use": "棋子頭像 4 獨角獸"
+  },
+  {
+   "file": "images/avatar-5.png",
+   "sha256": "d130b5ff040f523500b45f12adb0a3b0e7ee4ee411243154ead5c3d00187f919",
+   "bytes": 2523,
+   "width": 256,
+   "height": 256,
+   "use": "棋子頭像 5 企鵝"
+  },
+  {
+   "file": "images/avatar-6.png",
+   "sha256": "c840f23b14e60b77d94295aa1bd267372f92824d6a0ed1e0d2f1adf788592b28",
+   "bytes": 2968,
+   "width": 256,
+   "height": 256,
+   "use": "棋子頭像 6 白心"
+  },
+  {
+   "file": "images/avatar-7.png",
+   "sha256": "d5094e48197192062744d049783b178d2039236ab0479bb57fad78caf907a34f",
+   "bytes": 2652,
+   "width": 256,
+   "height": 256,
+   "use": "棋子頭像 7 草莓"
+  },
+  {
+   "file": "images/card-chance.png",
+   "sha256": "f3e38c76313c4bfefdb4040a19df7e0fd834d8014c69fb9ed8cc62cd6ceb7172",
+   "bytes": 5907,
+   "width": 384,
+   "height": 512,
+   "use": "機會卡面"
+  },
+  {
+   "file": "images/card-fate.png",
+   "sha256": "f2f49d1763f30b7acb3bbe61a763d5b0560d5d3badf2ea75d9dd9985cbd4d43d",
+   "bytes": 3276,
+   "width": 384,
+   "height": 512,
+   "use": "命運卡面"
+  },
+  {
+   "file": "images/dice-1.png",
+   "sha256": "6f06eea5ce623a0fae551c1be5df8650021290b0f6f46c84e439dfb931876b71",
+   "bytes": 1262,
+   "width": 256,
+   "height": 256,
+   "use": "骰子面 1（紅點）"
+  },
+  {
+   "file": "images/dice-2.png",
+   "sha256": "fe5c1316ffe8d0429e8687b7131087d44fc69bd06cbd5d2429b313ae7e45b5e8",
+   "bytes": 1433,
+   "width": 256,
+   "height": 256,
+   "use": "骰子面 2"
+  },
+  {
+   "file": "images/dice-3.png",
+   "sha256": "f8039e094765666fe1b362dc4db2ccfa82ce823844b6b3951a5aa7ee51f9c2e0",
+   "bytes": 1545,
+   "width": 256,
+   "height": 256,
+   "use": "骰子面 3"
+  },
+  {
+   "file": "images/dice-4.png",
+   "sha256": "7da210e274355778561d8a22550075758d142e4f3e34c433b1ec8ca4ebae48fa",
+   "bytes": 1502,
+   "width": 256,
+   "height": 256,
+   "use": "骰子面 4"
+  },
+  {
+   "file": "images/dice-5.png",
+   "sha256": "4f3e73fb28d43b024700f0d43ecc080f98dad600876de7fdd8b60fbb0804f5a0",
+   "bytes": 1617,
+   "width": 256,
+   "height": 256,
+   "use": "骰子面 5"
+  },
+  {
+   "file": "images/dice-6.png",
+   "sha256": "926e68f15ab56f113791a29ecb903d52c7ac047d532ccdd892819fe18b123e97",
+   "bytes": 1648,
+   "width": 256,
+   "height": 256,
+   "use": "骰子面 6"
+  },
+  {
+   "file": "images/hotel.png",
+   "sha256": "798358fe507e4c5609543cf1311e5e1598dfeb7860141f3f1faf9fb2a8da62cf",
+   "bytes": 986,
+   "width": 256,
+   "height": 256,
+   "use": "飯店圖示"
+  },
+  {
+   "file": "images/house.png",
+   "sha256": "57169272ebf39f173c1c38e4182f5697dd0bbe40ed8ed416cd7af07e577ad228",
+   "bytes": 1062,
+   "width": 256,
+   "height": 256,
+   "use": "房屋圖示"
+  },
+  {
+   "file": "images/icon-chance.png",
+   "sha256": "1e67f76e1a53c3f0073da084a6bd0ecc3006ea00c115f75510c3cbe597b2716e",
+   "bytes": 2560,
+   "width": 256,
+   "height": 256,
+   "use": "機會格"
+  },
+  {
+   "file": "images/icon-electric.png",
+   "sha256": "507465ee960d71234750e921c7a2858b88f7545f0a1b2e5ad717db4050030099",
+   "bytes": 1268,
+   "width": 256,
+   "height": 256,
+   "use": "公用事業 電力"
+  },
+  {
+   "file": "images/icon-fate.png",
+   "sha256": "33b38f31eecdb6c6cce9a5d5f0d3ee0630d59ffa4f82398ce01321e09e52ae52",
+   "bytes": 1235,
+   "width": 256,
+   "height": 256,
+   "use": "命運格"
+  },
+  {
+   "file": "images/icon-gotojail.png",
+   "sha256": "e697b244fc052e27d44aed07962d2f751050ae4928287b8ecd100852acc73de2",
+   "bytes": 1310,
+   "width": 256,
+   "height": 256,
+   "use": "角落格 入獄"
+  },
+  {
+   "file": "images/icon-jail.png",
+   "sha256": "a2031e0e16860103d1f8fdd571edc5405bd051f465cdea58b0a5b4b8e933f216",
+   "bytes": 804,
+   "width": 256,
+   "height": 256,
+   "use": "角落格 監獄"
+  },
+  {
+   "file": "images/icon-parking.png",
+   "sha256": "791069df64e3fca6f8347b05f6a3e5eddcb194b92bf34abb485df5d56d489367",
+   "bytes": 2119,
+   "width": 256,
+   "height": 256,
+   "use": "角落格 免費停車"
+  },
+  {
+   "file": "images/icon-property.png",
+   "sha256": "74647a2daaf02c936bb3236657103fc77df9b36a8f6d0e236d9a3813fb66fe86",
+   "bytes": 1027,
+   "width": 256,
+   "height": 256,
+   "use": "地產格"
+  },
+  {
+   "file": "images/icon-start.png",
+   "sha256": "cc0c3af49353b4125d0f1a4014404d456999184bbe02d492dbb8a6b95e790035",
+   "bytes": 820,
+   "width": 256,
+   "height": 256,
+   "use": "角落格 起點"
+  },
+  {
+   "file": "images/icon-station.png",
+   "sha256": "884eb771f9af504602a1508e1a0cf9301f9eaae0f877090c4abd2957082d0f75",
+   "bytes": 1291,
+   "width": 256,
+   "height": 256,
+   "use": "車站格"
+  },
+  {
+   "file": "images/icon-tax.png",
+   "sha256": "ada329178c3d24464e9cf84b02a39321ec7bea055c8e99ae62634f7822453c89",
+   "bytes": 4276,
+   "width": 256,
+   "height": 256,
+   "use": "所得稅格"
+  },
+  {
+   "file": "images/icon-water.png",
+   "sha256": "41ae05936b8265a8c7633d4144b8d7e9aeabb3d886c9591ae9d1b24dccf5f764",
+   "bytes": 1108,
+   "width": 256,
+   "height": 256,
+   "use": "公用事業 水力"
+  }
+ ],
+ "audio": {
+  "type": "procedural-web-audio",
+  "files": [],
+  "note": "音效為 Web Audio 程序化合成、無音檔；音樂包規格即下表合成參數，副本照表實作即同聲。首次互動才初始化 AudioContext；靜音開關 localStorage mono-sound 預設開；頁面隱藏 suspend、回來 resume；觸發看 state/log 變化（遠端動作也響）。",
+  "masterGain": 0.55,
+  "maxVoices": 6,
+  "envelope": "gain 0→peak 12ms linear，→0.0008 exponential 至 dur 結尾",
+  "sounds": [
+   {
+    "kind": "click",
+    "trigger": "按鈕點擊",
+    "throttleMs": 70,
+    "synth": "triangle 660→520Hz dur0.06 gain0.06"
+   },
+   {
+    "kind": "diceRoll",
+    "trigger": "骰子滾動動畫",
+    "throttleMs": 400,
+    "synth": "noise bandpass 1800-2700Hz Q2.2，6 連敲間隔0.075 dur0.045 gain0.11"
+   },
+   {
+    "kind": "diceLand",
+    "trigger": "骰子落定",
+    "throttleMs": 400,
+    "synth": "sine 190→95Hz dur0.13 gain0.16＋noise 900Hz＋sine 165→85Hz at0.11"
+   },
+   {
+    "kind": "step",
+    "trigger": "棋子逐格移動每格",
+    "throttleMs": 90,
+    "synth": "sine 880→740Hz dur0.045 gain0.035"
+   },
+   {
+    "kind": "buy",
+    "trigger": "買地成功",
+    "throttleMs": 250,
+    "synth": "square coin 1319Hz＋1760Hz(at0.09) dur0.14 gain0.045＋noise highpass5200Hz"
+   },
+   {
+    "kind": "build",
+    "trigger": "建房",
+    "throttleMs": 250,
+    "synth": "triangle 240→140Hz dur0.1 gain0.12 兩下間隔0.13"
+   },
+   {
+    "kind": "rent",
+    "trigger": "付租金/扣款",
+    "throttleMs": 300,
+    "synth": "triangle 523Hz dur0.12→349Hz(at0.11) dur0.18 gain0.09"
+   },
+   {
+    "kind": "card",
+    "trigger": "抽機會/命運卡",
+    "throttleMs": 300,
+    "synth": "noise bandpass 500→2400Hz dur0.2 gain0.09＋sine 1047Hz at0.16"
+   },
+   {
+    "kind": "jail",
+    "trigger": "入獄",
+    "throttleMs": 400,
+    "synth": "square 220Hz dur0.42＋331Hz dur0.34＋sine 110→55Hz dur0.3 gain0.16＋noise highpass3000Hz"
+   },
+   {
+    "kind": "salary",
+    "trigger": "經過/回到起點領薪",
+    "throttleMs": 300,
+    "synth": "square coin 988→1319→1568Hz 間隔0.08"
+   },
+   {
+    "kind": "myTurn",
+    "trigger": "輪到自己",
+    "throttleMs": 800,
+    "synth": "triangle 784Hz dur0.14→1047Hz(at0.13) dur0.2 gain0.09"
+   },
+   {
+    "kind": "win",
+    "trigger": "勝利",
+    "throttleMs": 1500,
+    "synth": "triangle [523,659,784,1047,784,1047]Hz 間隔0.16 dur0.24 gain0.1"
+   }
+  ]
+ },
+ "totalImageBytes": 61031,
+ "imageCount": 29,
+ "storage": "base64-text",
+ "decode": "Each .png.b64 file is base64 text; decode (base64 -d) to the .png file, then verify SHA-256 of the decoded PNG against this manifest."
+}
