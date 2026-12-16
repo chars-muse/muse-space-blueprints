@@ -6,17 +6,42 @@
    色帶/圖示/價格），格旁地塊方塊高一階＋3D 建築幾何拼裝（牆體＋
    屋頂依色組色、空地 ON SALE 小牌）；方向光＋陰影、像素比上限 2、
    陰影貼圖範圍限棋盤，手機效能優先目標 60fps。
-   鏡頭：透視攝影機預設放大跟隨當前角色（只見附近約 8–12 格、角色
-   中央偏下），走格平滑跟隨；檢查地圖切高空俯瞰全圖；拖曳平移、
-   捏合縮放（跟隨倍率 0.8–1.6 倍）；raycast 點選方塊開詳情。
-   骰子：3D 骰子翻滾＋彈跳＋定格，點數與裁判結算一致（動畫只呈現）。
-   技能：mengto-threejs（像素比上限、resize、dispose 清理）。 */
+   鏡頭：透視攝影機俯角約 55° 放大跟隨當前角色（只見附近約 8–12
+   格、角色在下三分之一、棋盤占畫面高度至少 60%、天空只留上方一
+   小條），走格平滑跟隨；檢查地圖切高空俯瞰全圖；拖曳平移、捏合
+   縮放（跟隨倍率 0.8–1.6 倍）。
+   點選回饋（實機「點很多次才有反應」修正）：pointerdown 當下就
+   raycast 放大隱形命中盒（每格路徑＋地塊各一盒、範圍放大 1.4 倍）
+   立刻亮高亮環（回饋 <100ms），位移 <12px 且時間 <300ms（或位移
+   <8px 的慢按）視為點選、放開時開詳情；拖曳門檻 14px，點選漂移
+   不會先把鏡頭拖走；命中盒沒中時以地面投影找最近格（2.1 世界
+   單位內）保底。
+   骰子：Antigravity dice-physics 物理模組整合（client/src/
+   dice-physics.ts，cannon-es 真實剛體）：0.4 格寬（0.8 世界單位，
+   格寬 2），從角色後方拋入前方相鄰格，空中翻滾→落地彈跳 2–3
+   次（onBounce 接骰子音效、音量遞減）→滾動定格頂面點數（對稱
+   預旋轉控點、與裁判一致）停留 0.5 秒後淡出縮小消失。介面固定
+   DiceAnimator.rollDice(values) 回傳 Promise。
+   技能：mengto-threejs（像素比上限、resize、dispose 清理）。
+   素材包 v5 組成：board3d.tsx（本檔，遊戲現行版同步）＋
+   characters3d.tsx（棋子人物模組：通用棋子＋Lovely 粉絲版
+   自製建模程式碼，CC BY-NC 4.0）＋dice-physics.ts
+   （cannon-es 物理骰子）。 */
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { TILES, GROUPS, TILE_ICONS, type Tile } from "./board";
 import type { P2PState } from "./engine";
+import { DicePhysics } from "./dice-physics";
+import { playDiceBounce } from "./sound";
+import { createCharacter, createPawnCharacter, disposeCharacterCaches, type PawnStyle } from "./characters3d";
 
 export interface BoardView { cx: number; cy: number; w: number; h: number }
+/* 骰子動畫介面（固定簽名，物理模組外部整合用）：
+   rollDice(values) 播完翻滾＋定格停留後 resolve；values 為裁判
+   結算點數，定格頂面必須與 values 一致。 */
+export interface DiceAnimator {
+  rollDice: (values: [number, number]) => Promise<void>;
+}
 export interface Board3DProps {
   state: P2PState;
   displayPos: Record<number, number>;
@@ -29,6 +54,8 @@ export interface Board3DProps {
   rolling: boolean;
   diceFaces: [number, number];
   avatarImgs: string[];
+  /** 棋子人物組（問卷棋子步驟）：generic 通用棋子（預設）／lovely Lovely 粉絲版 */
+  pawnStyle?: PawnStyle;
   onViewChange?: (v: BoardView) => void;
   panRequest?: { fx: number; fy: number; nonce: number } | null;
 }
@@ -40,7 +67,11 @@ const CELL = 2.12;
 const TILE = 2;
 const PATH_H = 0.55;
 const LOT_H = 0.85;
-const FOLLOW_DIST = 14.2;
+const FOLLOW_DIST = 11.8;
+/* 跟隨鏡頭方向：俯角約 55°（dir.y / 水平分量 = tan55°≈1.43），
+   棋盤占畫面高度至少 60%、天空只留上方一小條（實機修正：
+   舊俯角約 42°＋注視點前移 2.35，棋盤只剩畫面底部一條） */
+const FOLLOW_DIR = new THREE.Vector3(0.14, 0.82, 0.56).normalize();
 export function tileCell(i: number): { col: number; row: number } {
   // 11×11 方環：起點右下、監獄左下、免費停車左上、入獄右上，四角對齊
   if (i <= 10) return { col: 10 - i, row: 10 };
@@ -182,32 +213,6 @@ function signTexture(text: string, fg: string, bg: string, fontPx = 64): THREE.C
     g.fillText(text, 256, 100);
   });
 }
-function diceFaceTexture(v: number): THREE.CanvasTexture {
-  const spots: Record<number, [number, number][]> = {
-    1: [[0.5, 0.5]],
-    2: [[0.28, 0.28], [0.72, 0.72]],
-    3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]],
-    4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]],
-    5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]],
-    6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]],
-  };
-  return canvasTex(192, 192, (g) => {
-    g.fillStyle = "#fffdf6";
-    g.beginPath();
-    g.roundRect(2, 2, 188, 188, 34);
-    g.fill();
-    g.strokeStyle = "#d8cfba";
-    g.lineWidth = 5;
-    g.stroke();
-    g.fillStyle = v === 1 ? "#e53935" : "#263238";
-    for (const [fx, fy] of spots[v] ?? []) {
-      g.beginPath();
-      g.arc(fx * 192, fy * 192, v === 1 ? 34 : 24, 0, Math.PI * 2);
-      g.fill();
-    }
-  });
-}
-
 /* ===== 建築拼裝（Low-Poly 幾何：牆體＋屋頂） ===== */
 function house(w: number, d: number, wallH: number, roofColor: string, wallColor = "#fff3d9"): THREE.Group {
   const g = new THREE.Group();
@@ -407,26 +412,8 @@ function onSaleSign(): THREE.Group {
   g.add(board);
   return g;
 }
-function pawnMesh(color: string): THREE.Group {
-  const g = new THREE.Group();
-  g.add(cyl(0.44, 0.5, 0.14, 16, color, 0, 0.07, 0));
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.31, 0.5, 4, 10), mat(color, 0.6));
-  body.position.y = 0.72;
-  body.castShadow = true;
-  g.add(body);
-  g.add(ball(0.32, "#ffd9b3", 0, 1.42, 0, 0.55));
-  const cap = ball(0.31, color, 0, 1.6, -0.05, 0.6);
-  cap.scale.y = 0.5;
-  g.add(cap);
-  g.add(ball(0.055, "#263238", -0.12, 1.44, 0.29, 0.4));
-  g.add(ball(0.055, "#263238", 0.12, 1.44, 0.29, 0.4));
-  g.add(ball(0.14, color, -0.4, 0.82, 0.05, 0.6));
-  g.add(ball(0.14, color, 0.4, 0.82, 0.05, 0.6));
-  return g;
-}
-
 /* ===== 場景靜態部分：地面島/公園/路徑與地塊方塊 ===== */
-function buildStatic(scene: THREE.Scene, hitMeshes: THREE.Object3D[], spinners: THREE.Object3D[]) {
+function buildStatic(scene: THREE.Scene, hitMeshes: THREE.Object3D[], hitBoxMeshes: THREE.Object3D[], spinners: THREE.Object3D[]) {
   const groundW = COLS * CELL + 1.7;
   const groundD = ROWS * CELL + 1.7;
   const island = new THREE.Mesh(
@@ -546,6 +533,18 @@ function buildStatic(scene: THREE.Scene, hitMeshes: THREE.Object3D[], spinners: 
     block.userData.tileIndex = i;
     scene.add(block);
     hitMeshes.push(block);
+    // 放大隱形命中盒（1.4 倍）：手指點格不用正中方塊
+    // visible:false 不渲染（零繪製成本），raycast 照常命中
+    const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+    const hitBox = (hx: number, hz: number) => {
+      const hb = new THREE.Mesh(
+        new THREE.BoxGeometry(TILE * 1.4, 2.4, TILE * 1.4), hitMat);
+      hb.position.set(hx, 1.2, hz);
+      hb.userData.tileIndex = i;
+      scene.add(hb);
+      hitBoxMeshes.push(hb);
+    };
+    hitBox(p.x, p.z);
     const lot = lotCell(i);
     if (lot) {
       const lp = cellPos(lot.col, lot.row);
@@ -559,6 +558,7 @@ function buildStatic(scene: THREE.Scene, hitMeshes: THREE.Object3D[], spinners: 
       lotMesh.userData.tileIndex = i;
       scene.add(lotMesh);
       hitMeshes.push(lotMesh);
+      hitBox(lp.x, lp.z);
     }
   });
 }
@@ -584,6 +584,17 @@ function buildDynamic(state: P2PState, spinners: THREE.Object3D[]): THREE.Group 
     holder.userData.tileIndex = i;
     if (buyable && !owner) {
       holder.add(onSaleSign());
+    } else if (!lot) {
+      /* 四角格建築（城堡/監獄/噴泉/入獄）與棋子同格：建築縮小
+         （監獄塔徑約格寬 53%）並移向格面內側角，外側角留給棋子
+         站位（探監區），棋子不再嵌進建築模型 */
+      const b = buildingFor(tile, houses, spinners);
+      const s = tile.t === "jail" ? 0.74 : tile.t === "start" ? 0.66
+        : tile.t === "parking" ? 0.62 : 0.7;
+      b.scale.setScalar(s);
+      holder.position.x -= outX * 0.38;
+      holder.position.z -= outZ * 0.38;
+      holder.add(b);
     } else {
       holder.add(buildingFor(tile, houses, spinners));
     }
@@ -603,6 +614,11 @@ function buildDynamic(state: P2PState, spinners: THREE.Object3D[]): THREE.Group 
 
 interface PawnAnim {
   group: THREE.Group;
+  body: THREE.Group;
+  shadow: THREE.Mesh;
+  happyUntil: number;
+  owned: number;
+  avatar: number;
   tile: number;
   from: THREE.Vector3;
   to: THREE.Vector3;
@@ -622,7 +638,7 @@ export function Board3D(props: Board3DProps) {
   const fpsRef = useRef<HTMLDivElement | null>(null);
   const dynSigRef = useRef("");
   const rebuildRef = useRef<(() => void) | null>(null);
-  const diceCtlRef = useRef<{ start: () => void; settle: (faces: [number, number]) => void } | null>(null);
+  const diceCtlRef = useRef<DiceAnimator | null>(null);
   const camCtlRef = useRef<{ resetFollow: () => void; panTo: (fx: number, fy: number) => void } | null>(null);
 
   const dynSig = `${JSON.stringify(props.state.owners)}|${JSON.stringify(props.state.houses)}|${props.state.players.map((p) => p.color).join(",")}`;
@@ -635,8 +651,9 @@ export function Board3D(props: Board3DProps) {
 
   const rollingRef = useRef(false);
   useEffect(() => {
-    if (props.rolling && !rollingRef.current) diceCtlRef.current?.start();
-    if (!props.rolling && rollingRef.current) diceCtlRef.current?.settle(props.diceFaces);
+    if (props.rolling && !rollingRef.current) {
+      void diceCtlRef.current?.rollDice(props.diceFaces);
+    }
     rollingRef.current = props.rolling;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.rolling]);
@@ -699,8 +716,9 @@ export function Board3D(props: Board3DProps) {
     scene.add(fill);
 
     const hitMeshes: THREE.Object3D[] = [];
+    const hitBoxMeshes: THREE.Object3D[] = [];
     const spinners: THREE.Object3D[] = [];
-    buildStatic(scene, hitMeshes, spinners);
+    buildStatic(scene, hitMeshes, hitBoxMeshes, spinners);
     let dynamic = buildDynamic(propsRef.current.state, spinners);
     scene.add(dynamic);
     hitMeshes.push(dynamic);
@@ -729,53 +747,153 @@ export function Board3D(props: Board3DProps) {
     const turnRing = ring("#f2c14e");
     const selRing = ring("#ffffff");
     selRing.visible = false;
+    // pointerdown 即時高亮環（點格立刻有回饋，不等放開）
+    const previewRing = ring("#ff8a3d");
+    previewRing.visible = false;
+    let previewTile: number | null = null;
+    let previewUntil = 0;
 
     // 角色
     const pawns = new Map<number, PawnAnim>();
+    /* 棋子站位：以格子外側為基準（建築在內側地塊/內側角，棋子
+       永遠避開建築佔地）。一般格同格多人 2×2 錯開；四角格建築
+       佔內側角，棋子站外側角與兩條外側邊（監獄探監區）。 */
     const pawnPos = (tile: number, k: number, n: number): THREE.Vector3 => {
       const { col, row } = tileCell(tile);
       const p = cellPos(col, row);
-      const offs: [number, number][] = [[0, 0.18], [-0.48, 0.42], [0.48, 0.42], [0, -0.42]];
-      const o = n > 1 ? (offs[k] ?? [0, 0]) : [0, 0.18] as [number, number];
-      return new THREE.Vector3(p.x + o[0], PATH_H, p.z + o[1]);
+      const outX = col === 0 ? -1 : col === COLS - 1 ? 1 : 0;
+      const outZ = row === 0 ? -1 : row === ROWS - 1 ? 1 : 0;
+      if (outX !== 0 && outZ !== 0) {
+        // 角格：(a,b) 沿兩外側軸，建築在 (-0.38,-0.38) 內側角
+        const slots: [number, number][] = [
+          [0.52, 0.52], [-0.4, 0.58], [0.58, -0.4], [0.04, 0.6],
+        ];
+        const o = slots[Math.min(k, slots.length - 1)] ?? [0.52, 0.52] as [number, number];
+        return new THREE.Vector3(p.x + o[0] * outX, PATH_H, p.z + o[1] * outZ);
+      }
+      // 一般格：tangent 沿路徑、outward 朝格外（背向建築地塊）
+      const tx = outZ !== 0 ? 1 : 0;
+      const tz = outX !== 0 ? 1 : 0;
+      const slots: [number, number][] = n <= 1
+        ? [[0, 0.2]]
+        : n === 2
+          ? [[-0.44, 0.28], [0.44, 0.28]]
+          : [[-0.44, 0.42], [0.44, 0.42], [0, -0.42], [-0.44, -0.42]];
+      // n=4 用 2×2：前排兩格＋後排兩格（第三格改後排右）
+      const o = (n >= 4 && k === 2 ? [0.44, -0.42] as [number, number]
+        : slots[Math.min(k, slots.length - 1)]) ?? [0, 0.2] as [number, number];
+      return new THREE.Vector3(
+        p.x + tx * o[0] + outX * o[1], PATH_H,
+        p.z + tz * o[0] + outZ * o[1]);
     };
 
-    // 3D 骰子（翻滾＋彈跳＋定格對應裁判點數）
-    const diceGroup = new THREE.Group();
-    diceGroup.visible = false;
-    scene.add(diceGroup);
-    const faceOrder = [3, 4, 1, 6, 2, 5]; // +x,-x,+y,-y,+z,-z
-    const diceMeshes = [0, 1].map(() => {
-      const m = new THREE.Mesh(
-        new THREE.BoxGeometry(0.95, 0.95, 0.95),
-        faceOrder.map((v) => new THREE.MeshStandardMaterial({ map: diceFaceTexture(v), roughness: 0.45 })),
-      );
-      m.castShadow = true;
-      diceGroup.add(m);
-      return m;
+    // 3D 物理骰子（Antigravity dice-physics＋cannon-es）：0.4 格寬、
+    // 從角色後方拋入前方相鄰格、彈跳 onBounce 接音效、定格裁判點數
+    const dicePhysics = new DicePhysics(scene, {
+      tileSize: TILE,
+      sizeRatio: 0.4,
+      floorY: PATH_H,
+      arenaHalfSize: 1.5,
+      onBounce: (ev) => playDiceBounce(ev.volume),
     });
-    const diceAnim = { mode: "idle" as "idle" | "tumble" | "settle", t0: 0, faces: [1, 1] as [number, number] };
-    const faceQuat = (v: number): THREE.Quaternion => {
-      const e = new THREE.Euler();
-      switch (v) {
-        case 1: break;
-        case 6: e.x = Math.PI; break;
-        case 2: e.x = Math.PI / 2; break;
-        case 5: e.x = -Math.PI / 2; break;
-        case 3: e.z = Math.PI / 2; break;
-        case 4: e.z = -Math.PI / 2; break;
-      }
-      return new THREE.Quaternion().setFromEuler(e);
+    /* rollDice(values): Promise<void> —— 固定介面。落點＝角色前方
+       相鄰格往棋盤中央偏一點（跟隨鏡頭看得到、不擋角色），行進
+       方向＝棋子前進方向；物理預模擬＋對稱預旋轉保證定格點數。 */
+    const rollDice = (values: [number, number]): Promise<void> => {
+      const pr = propsRef.current;
+      const turnTile = pr.displayPos[pr.state.turn] ?? pr.state.players[pr.state.turn]?.pos ?? 0;
+      const a = tileCell(turnTile);
+      const b = tileCell((turnTile + 1) % 40);
+      const pa = cellPos(a.col, a.row);
+      const pb = cellPos(b.col, b.row);
+      const travel = pb.clone().sub(pa);
+      travel.y = 0;
+      if (travel.lengthSq() < 0.01) travel.set(0, 0, 1);
+      travel.normalize();
+      const toCenter = pa.clone().multiplyScalar(-1);
+      toCenter.y = 0;
+      if (toCenter.lengthSq() > 0.01) toCenter.normalize();
+      const center = pa.clone()
+        .addScaledVector(travel, CELL)
+        .addScaledVector(toCenter, 0.3);
+      dicePhysics.setLanding({ x: center.x, z: center.z }, { x: travel.x, z: travel.z });
+      return dicePhysics.rollDice(values).then((result) => {
+        (window as unknown as { __monoDice?: unknown }).__monoDice = {
+          values, actual: result.values, verified: result.verified,
+          bounces: result.bounces, durationSec: result.durationSec,
+          size: dicePhysics.dieSize,
+        };
+      });
     };
-    diceCtlRef.current = {
-      start: () => { diceAnim.mode = "tumble"; diceAnim.t0 = performance.now(); diceGroup.visible = true; },
-      settle: (faces) => { diceAnim.mode = "settle"; diceAnim.t0 = performance.now(); diceAnim.faces = faces; diceGroup.visible = true; },
+    // 驗證用：物理骰子點數核對（20 次預模擬全對才算整合完成）
+    (window as unknown as { __monoDiceVerify?: unknown }).__monoDiceVerify =
+      (n = 20) => {
+        const t0 = performance.now();
+        const runs = [];
+        for (let i = 0; i < n; i++) {
+          const pair: [number, number] = [
+            Math.floor(Math.random() * 6) + 1,
+            Math.floor(Math.random() * 6) + 1,
+          ];
+          runs.push(dicePhysics.verifySingleSimulation(pair));
+        }
+        return {
+          total: n,
+          matched: runs.filter((r) => r.matched).length,
+          allBounces23: runs.every((r) => r.bounces.every((b) => b >= 2 && b <= 3)),
+          msPerRoll: Number(((performance.now() - t0) / n).toFixed(1)),
+          runs,
+        };
+      };
+    diceCtlRef.current = { rollDice };
+    (window as unknown as { __monoRollDice?: unknown }).__monoRollDice = rollDice;
+    // 驗證用：九隻 3D 人物排排站（公園中央一列、鏡頭拉遠 12 秒）
+    let lineupUntil = 0;
+    let lineupDist = 21;
+    let lineupFront = false;
+    let lineupGroup: THREE.Group | null = null;
+    (window as unknown as { __monoLineup?: unknown }).__monoLineup = () => {
+      if (lineupGroup) scene.remove(lineupGroup);
+      lineupGroup = new THREE.Group();
+      const baseColors = ["#e74c3c", "#3498db", "#2ecc71", "#f39c12", "#9b59b6",
+        "#1abc9c", "#e67e22", "#fd79a8", "#00b894"];
+      for (let i = 0; i < 9; i++) {
+        const rig = createCharacter(i, baseColors[i] ?? "#e74c3c");
+        rig.group.position.set((i - 4) * 1.42, 0.14, 2.6);
+        rig.group.rotation.y = 0;
+        lineupGroup.add(rig.group);
+      }
+      scene.add(lineupGroup);
+      lineupDist = 21;
+      lineupFront = false;
+      lineupUntil = performance.now() + 30000;
+      return "lineup-9";
+    };
+    // 驗證用：九隻 3×3 正面排排站（正對鏡頭、同一角度，
+    // 與官方實體圖同版式並排對照比例；三列同 z 階梯抬高）
+    (window as unknown as { __monoLovelyGrid?: unknown }).__monoLovelyGrid = () => {
+      if (lineupGroup) scene.remove(lineupGroup);
+      lineupGroup = new THREE.Group();
+      const baseColors = ["#e74c3c", "#3498db", "#2ecc71", "#f39c12", "#9b59b6",
+        "#1abc9c", "#e67e22", "#fd79a8", "#00b894"];
+      for (let i = 0; i < 9; i++) {
+        const rig = createCharacter(i, baseColors[i] ?? "#e74c3c");
+        const row = Math.floor(i / 3);
+        rig.group.position.set(((i % 3) - 1) * 1.7, 0.14 + (2 - row) * 2.25, 2.6);
+        rig.group.rotation.y = 0;
+        lineupGroup.add(rig.group);
+      }
+      scene.add(lineupGroup);
+      lineupDist = 11.5;
+      lineupFront = true;
+      lineupUntil = performance.now() + 60000;
+      return "lovely-grid-9-front";
     };
 
     // 鏡頭狀態
     const cam = {
       target: new THREE.Vector3(0, 0, 6),
-      dir: new THREE.Vector3(0.22, 0.95, 1.05).normalize(),
+      dir: FOLLOW_DIR.clone(),
       dist: FOLLOW_DIST,
       manualDist: FOLLOW_DIST,
       panTarget: null as THREE.Vector3 | null,
@@ -801,20 +919,80 @@ export function Board3D(props: Board3DProps) {
     const ro = new ResizeObserver(resize);
     ro.observe(wrap);
 
-    // 指標：拖曳平移/捏合縮放/點選 raycast
+    // 指標：拖曳平移/捏合縮放/點選 raycast（pointerdown 即時高亮）
     const pointers = new Map<number, { x: number; y: number }>();
     let pinchDist = 0;
     let downAt = 0;
     let downPos = { x: 0, y: 0 };
-    let moved = 0;
+    let downTile: number | null = null;
+    let panning = false;
     const el = renderer.domElement;
+    const pickTile = (clientX: number, clientY: number): number | null => {
+      const rect = el.getBoundingClientRect();
+      const ndc = new THREE.Vector2(
+        ((clientX - rect.left) / rect.width) * 2 - 1,
+        -((clientY - rect.top) / rect.height) * 2 + 1,
+      );
+      const ray = new THREE.Raycaster();
+      ray.setFromCamera(ndc, camera);
+      // 先打放大命中盒（80 盒、快），沒中才打建築群組
+      const hits = ray.intersectObjects(hitBoxMeshes, false);
+      if (hits.length === 0) hits.push(...ray.intersectObjects(hitMeshes, true));
+      for (const hit of hits) {
+        let o: THREE.Object3D | null = hit.object;
+        while (o && o.userData.tileIndex === undefined) o = o.parent;
+        if (o) return o.userData.tileIndex as number;
+      }
+      // 保底：投影到路徑頂面平面，找最近格（路徑或地塊中心 2.1 內）
+      const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -PATH_H);
+      const pt = new THREE.Vector3();
+      if (!ray.ray.intersectPlane(plane, pt)) return null;
+      let best: number | null = null;
+      let bestD = 2.7;
+      TILES.forEach((_, i) => {
+        const { col, row } = tileCell(i);
+        const p = cellPos(col, row);
+        const d = Math.hypot(pt.x - p.x, pt.z - p.z);
+        if (d < bestD) { bestD = d; best = i; }
+        const lot = lotCell(i);
+        if (lot) {
+          const lp = cellPos(lot.col, lot.row);
+          const dl = Math.hypot(pt.x - lp.x, pt.z - lp.z);
+          if (dl < bestD) { bestD = dl; best = i; }
+        }
+      });
+      return best;
+    };
+    const showPreview = (tile: number | null) => {
+      previewTile = tile;
+      previewUntil = performance.now() + 650;
+      if (tile !== null) {
+        const { col, row } = tileCell(tile);
+        const p = cellPos(col, row);
+        previewRing.position.x = p.x;
+        previewRing.position.z = p.z;
+        previewRing.visible = true;
+      } else previewRing.visible = false;
+    };
     const onDown = (e: PointerEvent) => {
-      el.setPointerCapture(e.pointerId);
+      const tDown = performance.now();
+      try { el.setPointerCapture(e.pointerId); } catch { /* ignore */ }
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pointers.size === 1) { downAt = performance.now(); downPos = { x: e.clientX, y: e.clientY }; moved = 0; }
+      if (pointers.size === 1) {
+        downAt = tDown;
+        downPos = { x: e.clientX, y: e.clientY };
+        panning = false;
+        // 立刻 raycast＋高亮（不等 pointerup）：回饋 <100ms
+        downTile = pickTile(e.clientX, e.clientY);
+        showPreview(downTile);
+        (window as unknown as { __monoTap?: unknown }).__monoTap = {
+          tile: downTile, feedbackMs: performance.now() - tDown, at: tDown,
+        };
+      }
       if (pointers.size === 2) {
         const [a, b] = [...pointers.values()];
         pinchDist = Math.hypot(a!.x - b!.x, a!.y - b!.y);
+        showPreview(null);
       }
     };
     const onMove = (e: PointerEvent) => {
@@ -830,17 +1008,21 @@ export function Board3D(props: Board3DProps) {
             cam.manualDist * (pinchDist / d), FOLLOW_DIST / 1.6, FOLLOW_DIST / 0.8);
         }
         pinchDist = d;
-        moved = 99;
         return;
       }
       if (pointers.size !== 1 || pr.zoomMode !== "zoom") return;
       const dx = e.clientX - prev.x;
       const dy = e.clientY - prev.y;
-      moved += Math.abs(dx) + Math.abs(dy);
-      if (moved > 7) {
-        if (!cam.panTarget) {
-          cam.panTarget = cam.target.clone();
-          pr.onUserPan();
+      // 拖曳門檻 14px：點選的手指漂移不先把鏡頭拖走
+      const disp = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      if (disp > 14) {
+        if (!panning) {
+          panning = true;
+          showPreview(null);
+          if (!cam.panTarget) {
+            cam.panTarget = cam.target.clone();
+            pr.onUserPan();
+          }
         }
         const scale = cam.dist * 0.0016;
         const right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
@@ -848,34 +1030,26 @@ export function Board3D(props: Board3DProps) {
         const fwd = new THREE.Vector3();
         camera.getWorldDirection(fwd);
         fwd.y = 0; fwd.normalize();
-        cam.panTarget.addScaledVector(right, -dx * scale);
-        cam.panTarget.addScaledVector(fwd, dy * scale);
-        cam.panTarget.x = THREE.MathUtils.clamp(cam.panTarget.x, -11, 11);
-        cam.panTarget.z = THREE.MathUtils.clamp(cam.panTarget.z, -15, 15);
-        cam.panTarget.y = 0;
+        cam.panTarget!.addScaledVector(right, -dx * scale);
+        cam.panTarget!.addScaledVector(fwd, dy * scale);
+        cam.panTarget!.x = THREE.MathUtils.clamp(cam.panTarget!.x, -11, 11);
+        cam.panTarget!.z = THREE.MathUtils.clamp(cam.panTarget!.z, -15, 15);
+        cam.panTarget!.y = 0;
       }
     };
     const onUp = (e: PointerEvent) => {
-      const wasTap = pointers.size === 1 && moved <= 7 && performance.now() - downAt < 450;
+      const disp = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      const dtMs = performance.now() - downAt;
+      // 點選判定：位移 <12px 且 <300ms；慢按但位移 <8px 也算
+      const wasTap = pointers.size === 1 && !panning
+        && ((disp < 12 && dtMs < 300) || (disp < 8 && dtMs < 650));
       pointers.delete(e.pointerId);
       if (!wasTap) return;
-      const rect = el.getBoundingClientRect();
-      const ndc = new THREE.Vector2(
-        ((e.clientX - rect.left) / rect.width) * 2 - 1,
-        -((e.clientY - rect.top) / rect.height) * 2 + 1,
-      );
-      const ray = new THREE.Raycaster();
-      ray.setFromCamera(ndc, camera);
-      const hits = ray.intersectObjects(hitMeshes, true);
-      for (const hit of hits) {
-        let o: THREE.Object3D | null = hit.object;
-        while (o && o.userData.tileIndex === undefined) o = o.parent;
-        if (o) {
-          propsRef.current.onSelectTile(o.userData.tileIndex as number);
-          break;
-        }
+      const tile = pickTile(e.clientX, e.clientY) ?? downTile;
+      if (tile !== null) {
+        showPreview(tile);
+        propsRef.current.onSelectTile(tile);
       }
-      void downPos;
     };
     const onWheel = (e: WheelEvent) => {
       if (propsRef.current.zoomMode !== "zoom") return;
@@ -926,13 +1100,17 @@ export function Board3D(props: Board3DProps) {
         });
         st.players.forEach((p, pi) => {
           let pawn = pawns.get(pi);
-          if (!pawn || pawn.color !== p.color) {
+          const avatarIdx = ((p.avatar % pr.avatarImgs.length) + pr.avatarImgs.length) % pr.avatarImgs.length;
+          if (!pawn || pawn.color !== p.color || pawn.avatar !== avatarIdx) {
             if (pawn) scene.remove(pawn.group);
-            const group = pawnMesh(p.color);
+            const rig = createPawnCharacter(avatarIdx, p.color, pr.pawnStyle ?? "generic");
+            const group = rig.group;
             scene.add(group);
             const pos0 = pr.displayPos[pi] ?? p.pos;
             pawn = {
-              group, tile: pos0, from: pawnPos(pos0, 0, 1), to: pawnPos(pos0, 0, 1),
+              group, body: rig.body, shadow: rig.shadow, avatar: avatarIdx,
+              happyUntil: 0, owned: -1,
+              tile: pos0, from: pawnPos(pos0, 0, 1), to: pawnPos(pos0, 0, 1),
               t0: nowMs, animating: false, squashUntil: 0, color: p.color,
             };
             group.position.copy(pawn.to);
@@ -984,6 +1162,33 @@ export function Board3D(props: Board3DProps) {
           } else {
             pawn.group.scale.set(1, 1, 1);
           }
+          // 買地開心跳：名下地產變多就跳兩下
+          const ownedNow = Object.values(st.owners).filter((o) => o === pi).length;
+          if (pawn.owned >= 0 && ownedNow > pawn.owned && !reduced) {
+            pawn.happyUntil = nowMs + 720;
+          }
+          pawn.owned = ownedNow;
+          if (!pawn.animating && nowMs < pawn.happyUntil) {
+            const hu = 1 - (pawn.happyUntil - nowMs) / 720;
+            pawn.group.position.y = PATH_H + Math.abs(Math.sin(hu * Math.PI * 2)) * 0.42;
+            pawn.body.rotation.z = Math.sin(hu * Math.PI * 4) * 0.14;
+          } else if (!reduced) {
+            // 待機呼吸搖擺（每隻相位不同）；跳步時身體前傾
+            const ph = pi * 1.7;
+            pawn.body.rotation.z = pawn.animating
+              ? Math.sin(Math.min(1, (nowMs - pawn.t0) / 170) * Math.PI) * 0.1
+              : Math.sin(nowMs / 520 + ph) * 0.045;
+            pawn.body.rotation.x = pawn.animating ? 0.16 : Math.sin(nowMs / 640 + ph) * 0.03;
+            const breathe = 1 + Math.sin(nowMs / 520 + ph) * 0.018;
+            pawn.body.scale.set(1, breathe, 1);
+          }
+          // 柔影留在地面：反向補償跳躍高度、縮小變淡
+          const lift = Math.max(0, pawn.group.position.y - PATH_H);
+          pawn.shadow.position.y = 0.02 - lift;
+          const shS = Math.max(0.55, 1 - lift * 0.45);
+          pawn.shadow.scale.set(shS, shS, 1);
+          (pawn.shadow.material as THREE.MeshBasicMaterial).opacity =
+            Math.max(0.12, 0.3 - lift * 0.18);
         });
         // 旋轉件（水車/風力）
         if (!reduced) for (const s of spinners) s.rotation.z += dt * 1.6;
@@ -1002,23 +1207,51 @@ export function Board3D(props: Board3DProps) {
           selRing.position.z = sp.z;
           selRing.visible = true;
         } else selRing.visible = false;
+        if (previewTile !== null && nowMs < previewUntil) {
+          previewRing.visible = true;
+          const s = 1 + Math.sin(nowMs / 70) * 0.05;
+          previewRing.scale.set(s, 1, s);
+          (previewRing.material as THREE.MeshBasicMaterial).opacity = 0.75;
+        } else {
+          previewRing.visible = false;
+          previewTile = null;
+        }
 
         // 鏡頭
         const focusPawn = pawns.get(pr.focusIdx);
         const desiredTarget = new THREE.Vector3();
         let desiredDist = cam.manualDist;
         const desiredDir = new THREE.Vector3();
-        if (pr.zoomMode === "full") {
+        // 一頁式棋盤容器較高窄：鏡頭距離依實際容器比例拉遠，
+        // 角色不貼邊、橫向視野維持約 8–12 格
+        const aspectComp = THREE.MathUtils.clamp(0.85 / (camera.aspect || 0.85), 1, 1.35);
+        if (nowMs < lineupUntil) {
+          if (lineupFront) {
+            // 正對鏡頭：水平視角、注視九隻中央，與實體圖同角度
+            desiredTarget.set(0, 2.55, 2.6);
+            desiredDist = lineupDist;
+            desiredDir.set(0, 0.02, 1).normalize();
+          } else {
+            desiredTarget.set(0, 0, 1.6);
+            desiredDist = lineupDist * aspectComp;
+            desiredDir.set(0.1, 0.62, 0.78).normalize();
+          }
+        } else if (pr.zoomMode === "full") {
           desiredTarget.set(0, 0, 0);
-          desiredDist = 39;
-          desiredDir.set(0, 1.02, 0.8).normalize();
+          desiredDist = 37 * aspectComp;
+          desiredDir.set(0, 1.15, 0.72).normalize();
         } else if (cam.panTarget && !pr.following) {
+          desiredDist = cam.manualDist * aspectComp;
           desiredTarget.copy(cam.panTarget);
-          desiredDir.set(0.22, 0.95, 1.05).normalize();
+          desiredDir.copy(FOLLOW_DIR);
         } else {
           desiredTarget.copy(focusPawn ? focusPawn.group.position : new THREE.Vector3(0, 0, 6));
           desiredTarget.y = 0;
-          desiredDir.set(0.22, 0.95, 1.05).normalize();
+          // 角色在邊/角落時鏡頭目標往棋盤中心收，島外天空不占畫面
+          desiredTarget.x = THREE.MathUtils.clamp(desiredTarget.x, -9.8, 9.8);
+          desiredTarget.z = THREE.MathUtils.clamp(desiredTarget.z, -9.8, 9.8);
+          desiredDist = cam.manualDist * aspectComp;
+          desiredDir.copy(FOLLOW_DIR);
         }
         const damp = 1 - Math.exp(-Math.min(0.25, rawDt) * (reduced ? 12 : 4.6));
         cam.target.lerp(desiredTarget, damp);
@@ -1027,37 +1260,27 @@ export function Board3D(props: Board3DProps) {
         camera.position.copy(cam.target).addScaledVector(cam.dir, cam.dist);
         const look = cam.target.clone();
         if (pr.zoomMode === "zoom") {
+          // 注視點只前移一點：角色在下三分之一、棋盤填滿畫面
           const fwd = new THREE.Vector3(-cam.dir.x, 0, -cam.dir.z).normalize();
-          look.addScaledVector(fwd, 2.35);
-          look.y += 0.35;
+          look.addScaledVector(fwd, 0.85);
+          look.y += 0.2;
         }
         camera.lookAt(look);
         camera.updateMatrixWorld();
+        // 閒置時真 3D 人物緩緩轉向鏡頭（臉看得見）；跳步時面向行進方向
+        pawns.forEach((pawn) => {
+          if (pawn.animating) return;
+          const want = Math.atan2(
+            camera.position.x - pawn.group.position.x,
+            camera.position.z - pawn.group.position.z);
+          let diff = want - pawn.group.rotation.y;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          pawn.group.rotation.y += diff * Math.min(1, dt * 3.5);
+        });
 
-        // 骰子動畫（畫面中央偏下，翻滾→彈跳定格裁判點數）
-        if (diceAnim.mode !== "idle") {
-          const t = (nowMs - diceAnim.t0) / 1000;
-          const center = camera.localToWorld(new THREE.Vector3(0, -1.35, -10.5));
-          diceGroup.position.copy(center);
-          diceMeshes.forEach((m, k) => {
-            m.position.set(k === 0 ? -0.72 : 0.72, 0, 0);
-            if (diceAnim.mode === "tumble") {
-              m.rotation.x += dt * (9 + k * 3);
-              m.rotation.y += dt * (7 - k * 2);
-              m.rotation.z += dt * 5;
-              m.position.y = Math.abs(Math.sin(t * 9 + k * 1.7)) * 0.55;
-            } else {
-              const q = faceQuat(diceAnim.faces[k] ?? 1);
-              const camQ = camera.quaternion.clone().multiply(q);
-              m.quaternion.slerp(camQ, Math.min(1, dt * 16));
-              m.position.y = Math.abs(Math.sin(Math.min(1, t / 0.45) * Math.PI)) * 0.4 * (1 - Math.min(1, t / 0.45));
-            }
-          });
-          if (diceAnim.mode === "settle" && t > 0.85) {
-            diceAnim.mode = "idle";
-            diceGroup.visible = false;
-          }
-        }
+        // 物理骰子推進（彈跳回呼音效在模組內觸發）
+        dicePhysics.update(dt);
 
         renderer.render(scene, camera);
 
@@ -1068,7 +1291,7 @@ export function Board3D(props: Board3DProps) {
           const { col, row } = tileCell(i);
           const p = cellPos(col, row);
           const isCorner = lotCell(i) === null;
-          const near = p.distanceTo(cam.target) < 8.6;
+          const near = p.distanceTo(cam.target) < 9.6;
           const show = pr.zoomMode === "full" ? isCorner : near;
           if (!show) { elx.style.opacity = "0"; return; }
           project(new THREE.Vector3(p.x, PATH_H + 0.12, p.z), elx, i % 2 === 0 ? 24 : 50);
@@ -1082,7 +1305,7 @@ export function Board3D(props: Board3DProps) {
             return;
           }
           const head = pawn.group.position.clone();
-          head.y += 2.05;
+          head.y += 2.3;
           project(head, elx, 0);
         });
         const turnPlayer = st.players[st.turn];
@@ -1092,7 +1315,7 @@ export function Board3D(props: Board3DProps) {
           const remain = (turnPlayer.pos - shown + 40) % 40;
           if (remain > 0 && remain <= 12 && st.phase === "playing") {
             const head = turnPawn.group.position.clone();
-            head.y += 2.75;
+            head.y += 2.8;
             project(head, bubbleRef.current, 0);
           } else bubbleRef.current.style.opacity = "0";
         }
@@ -1141,8 +1364,10 @@ export function Board3D(props: Board3DProps) {
           }
         }
       });
+      dicePhysics.dispose();
       for (const m of matCache.values()) m.dispose();
       matCache.clear();
+      disposeCharacterCaches();
       renderer.dispose();
       wrap.removeChild(renderer.domElement);
       rebuildRef.current = null;
@@ -1188,9 +1413,9 @@ export function Board3D(props: Board3DProps) {
             style={{ width: 26, height: 26, border: `3px solid ${p.color}` }}
           >
             <img
-              src={props.avatarImgs[((p.avatar % 8) + 8) % 8]}
+              src={props.avatarImgs[((p.avatar % props.avatarImgs.length) + props.avatarImgs.length) % props.avatarImgs.length]}
               alt="" draggable={false}
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              style={{ width: "100%", height: "100%", objectFit: "contain" }}
             />
           </span>
           {p.aiControlled && (

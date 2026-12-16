@@ -1,643 +1,705 @@
 {
- "pack": "monopoly-game-assets",
- "version": 4,
- "date": "2026-12-16",
- "license": "自製素材（PIL 向量繪製＋圖片生成等角圖集切片去背＋自製 Three.js 棋盤程式碼），無外部素材；隨藍圖散布供副本使用",
- "images": [
-  {
-   "file": "images/avatar-0.png",
-   "sha256": "4b3330d2112b0d686aadf24184f5b563c1ed5dfe267736e8d2edf139456dadea",
-   "bytes": 2633,
-   "width": 256,
-   "height": 256,
-   "use": "棋子頭像 0 兔子"
+  "pack": "monopoly-game-assets",
+  "version": 5,
+  "date": "2026-12-16",
+  "license": "自製素材（PIL 向量繪製＋圖片生成等角圖集切片去背＋自製 Three.js 棋盤/人物/骰子程式碼），無外部素材檔；Lovely 人物組為非官方粉絲二創、僅供非商業個人使用（CC BY-NC 4.0，見 characters3d.tsx 檔頭聲明）；隨藍圖散布供副本使用，嚴禁商業販售或營利",
+  "images": [
+    {
+      "file": "images/avatar-0.png",
+      "sha256": "4b3330d2112b0d686aadf24184f5b563c1ed5dfe267736e8d2edf139456dadea",
+      "bytes": 2633,
+      "width": 256,
+      "height": 256,
+      "use": "棋子頭像 0 兔子"
+    },
+    {
+      "file": "images/avatar-1.png",
+      "sha256": "223d18bc8985c1052f63991cf23dc788f1410a2eda9ddd12f3930d01714b9e92",
+      "bytes": 2948,
+      "width": 256,
+      "height": 256,
+      "use": "棋子頭像 1 小狗"
+    },
+    {
+      "file": "images/avatar-2.png",
+      "sha256": "58d28a4195690adfad98d59ccc6915a6c972d8c02da8036e7bfd74c1ee6d9cbe",
+      "bytes": 2845,
+      "width": 256,
+      "height": 256,
+      "use": "棋子頭像 2 桃子"
+    },
+    {
+      "file": "images/avatar-3.png",
+      "sha256": "0bf8f946ba3be325ff968d815fd924cf8f63cf0bdf0eb5c4c37164c75b73139f",
+      "bytes": 3052,
+      "width": 256,
+      "height": 256,
+      "use": "棋子頭像 3 倉鼠"
+    },
+    {
+      "file": "images/avatar-4.png",
+      "sha256": "b6cad6045f824e1d7519a58c349c9acd332c69f15ad31827893d0d03608ae82f",
+      "bytes": 3354,
+      "width": 256,
+      "height": 256,
+      "use": "棋子頭像 4 獨角獸"
+    },
+    {
+      "file": "images/avatar-5.png",
+      "sha256": "d130b5ff040f523500b45f12adb0a3b0e7ee4ee411243154ead5c3d00187f919",
+      "bytes": 2523,
+      "width": 256,
+      "height": 256,
+      "use": "棋子頭像 5 企鵝"
+    },
+    {
+      "file": "images/avatar-6.png",
+      "sha256": "c840f23b14e60b77d94295aa1bd267372f92824d6a0ed1e0d2f1adf788592b28",
+      "bytes": 2968,
+      "width": 256,
+      "height": 256,
+      "use": "棋子頭像 6 白心"
+    },
+    {
+      "file": "images/avatar-7.png",
+      "sha256": "d5094e48197192062744d049783b178d2039236ab0479bb57fad78caf907a34f",
+      "bytes": 2652,
+      "width": 256,
+      "height": 256,
+      "use": "棋子頭像 7 草莓"
+    },
+    {
+      "file": "images/card-chance.png",
+      "sha256": "f3e38c76313c4bfefdb4040a19df7e0fd834d8014c69fb9ed8cc62cd6ceb7172",
+      "bytes": 5907,
+      "width": 384,
+      "height": 512,
+      "use": "機會卡面"
+    },
+    {
+      "file": "images/card-fate.png",
+      "sha256": "f2f49d1763f30b7acb3bbe61a763d5b0560d5d3badf2ea75d9dd9985cbd4d43d",
+      "bytes": 3276,
+      "width": 384,
+      "height": 512,
+      "use": "命運卡面"
+    },
+    {
+      "file": "images/dice-1.png",
+      "sha256": "6f06eea5ce623a0fae551c1be5df8650021290b0f6f46c84e439dfb931876b71",
+      "bytes": 1262,
+      "width": 256,
+      "height": 256,
+      "use": "骰子面 1（紅點）"
+    },
+    {
+      "file": "images/dice-2.png",
+      "sha256": "fe5c1316ffe8d0429e8687b7131087d44fc69bd06cbd5d2429b313ae7e45b5e8",
+      "bytes": 1433,
+      "width": 256,
+      "height": 256,
+      "use": "骰子面 2"
+    },
+    {
+      "file": "images/dice-3.png",
+      "sha256": "f8039e094765666fe1b362dc4db2ccfa82ce823844b6b3951a5aa7ee51f9c2e0",
+      "bytes": 1545,
+      "width": 256,
+      "height": 256,
+      "use": "骰子面 3"
+    },
+    {
+      "file": "images/dice-4.png",
+      "sha256": "7da210e274355778561d8a22550075758d142e4f3e34c433b1ec8ca4ebae48fa",
+      "bytes": 1502,
+      "width": 256,
+      "height": 256,
+      "use": "骰子面 4"
+    },
+    {
+      "file": "images/dice-5.png",
+      "sha256": "4f3e73fb28d43b024700f0d43ecc080f98dad600876de7fdd8b60fbb0804f5a0",
+      "bytes": 1617,
+      "width": 256,
+      "height": 256,
+      "use": "骰子面 5"
+    },
+    {
+      "file": "images/dice-6.png",
+      "sha256": "926e68f15ab56f113791a29ecb903d52c7ac047d532ccdd892819fe18b123e97",
+      "bytes": 1648,
+      "width": 256,
+      "height": 256,
+      "use": "骰子面 6"
+    },
+    {
+      "file": "images/hotel.png",
+      "sha256": "798358fe507e4c5609543cf1311e5e1598dfeb7860141f3f1faf9fb2a8da62cf",
+      "bytes": 986,
+      "width": 256,
+      "height": 256,
+      "use": "飯店圖示"
+    },
+    {
+      "file": "images/house.png",
+      "sha256": "57169272ebf39f173c1c38e4182f5697dd0bbe40ed8ed416cd7af07e577ad228",
+      "bytes": 1062,
+      "width": 256,
+      "height": 256,
+      "use": "房屋圖示"
+    },
+    {
+      "file": "images/icon-chance.png",
+      "sha256": "1e67f76e1a53c3f0073da084a6bd0ecc3006ea00c115f75510c3cbe597b2716e",
+      "bytes": 2560,
+      "width": 256,
+      "height": 256,
+      "use": "機會格"
+    },
+    {
+      "file": "images/icon-electric.png",
+      "sha256": "507465ee960d71234750e921c7a2858b88f7545f0a1b2e5ad717db4050030099",
+      "bytes": 1268,
+      "width": 256,
+      "height": 256,
+      "use": "公用事業 電力"
+    },
+    {
+      "file": "images/icon-fate.png",
+      "sha256": "33b38f31eecdb6c6cce9a5d5f0d3ee0630d59ffa4f82398ce01321e09e52ae52",
+      "bytes": 1235,
+      "width": 256,
+      "height": 256,
+      "use": "命運格"
+    },
+    {
+      "file": "images/icon-gotojail.png",
+      "sha256": "e697b244fc052e27d44aed07962d2f751050ae4928287b8ecd100852acc73de2",
+      "bytes": 1310,
+      "width": 256,
+      "height": 256,
+      "use": "角落格 入獄"
+    },
+    {
+      "file": "images/icon-jail.png",
+      "sha256": "a2031e0e16860103d1f8fdd571edc5405bd051f465cdea58b0a5b4b8e933f216",
+      "bytes": 804,
+      "width": 256,
+      "height": 256,
+      "use": "角落格 監獄"
+    },
+    {
+      "file": "images/icon-parking.png",
+      "sha256": "791069df64e3fca6f8347b05f6a3e5eddcb194b92bf34abb485df5d56d489367",
+      "bytes": 2119,
+      "width": 256,
+      "height": 256,
+      "use": "角落格 免費停車"
+    },
+    {
+      "file": "images/icon-property.png",
+      "sha256": "74647a2daaf02c936bb3236657103fc77df9b36a8f6d0e236d9a3813fb66fe86",
+      "bytes": 1027,
+      "width": 256,
+      "height": 256,
+      "use": "地產格"
+    },
+    {
+      "file": "images/icon-start.png",
+      "sha256": "cc0c3af49353b4125d0f1a4014404d456999184bbe02d492dbb8a6b95e790035",
+      "bytes": 820,
+      "width": 256,
+      "height": 256,
+      "use": "角落格 起點"
+    },
+    {
+      "file": "images/icon-station.png",
+      "sha256": "884eb771f9af504602a1508e1a0cf9301f9eaae0f877090c4abd2957082d0f75",
+      "bytes": 1291,
+      "width": 256,
+      "height": 256,
+      "use": "車站格"
+    },
+    {
+      "file": "images/icon-tax.png",
+      "sha256": "ada329178c3d24464e9cf84b02a39321ec7bea055c8e99ae62634f7822453c89",
+      "bytes": 4276,
+      "width": 256,
+      "height": 256,
+      "use": "所得稅格"
+    },
+    {
+      "file": "images/icon-water.png",
+      "sha256": "41ae05936b8265a8c7633d4144b8d7e9aeabb3d886c9591ae9d1b24dccf5f764",
+      "bytes": 1108,
+      "width": 256,
+      "height": 256,
+      "use": "公用事業 水力"
+    },
+    {
+      "file": "images/iso-castle.png",
+      "sha256": "f7dc2c30845e059658a7b8c9817ac4a9fd84e854208459f0005d8ea57320e34d",
+      "bytes": 44015,
+      "width": 320,
+      "height": 364,
+      "use": "等角棋盤：起點城堡"
+    },
+    {
+      "file": "images/iso-cottage-a.png",
+      "sha256": "83b79348cabfa74a9f7ba2cc9975fdf0bf47af080aeb4e3df4faaf4eaa799865",
+      "bytes": 40675,
+      "width": 320,
+      "height": 341,
+      "use": "等角棋盤：A 溪櫻區小屋（綠屋頂）"
+    },
+    {
+      "file": "images/iso-cottage-b.png",
+      "sha256": "838eaa08b360bfdcb9a1afeee71438ac7a37f826275c8195ccb19deddacd05b2",
+      "bytes": 40580,
+      "width": 320,
+      "height": 334,
+      "use": "等角棋盤：B 海星區小屋（藍屋頂）"
+    },
+    {
+      "file": "images/iso-cottage-c.png",
+      "sha256": "b1745f36c8b13bffcb5cbaa95a9ff617bd8da57f5965715041ad05ff67174bb5",
+      "bytes": 38486,
+      "width": 320,
+      "height": 343,
+      "use": "等角棋盤：C 雲彩區小屋（紫屋頂）"
+    },
+    {
+      "file": "images/iso-cottage-d.png",
+      "sha256": "95ea78fa7d3fc3db6a684a60443164a018b2224d79d2217fc18bba2c080aa048",
+      "bytes": 38984,
+      "width": 320,
+      "height": 325,
+      "use": "等角棋盤：D 極光區小屋（橘屋頂）"
+    },
+    {
+      "file": "images/iso-cottage-e.png",
+      "sha256": "9d3f5392bf9b8aed9ffbbe78b28bf6878f855fd4859ead51ef6533ffac316888",
+      "bytes": 39598,
+      "width": 320,
+      "height": 327,
+      "use": "等角棋盤：E 霓虹區小屋（紅屋頂）"
+    },
+    {
+      "file": "images/iso-station.png",
+      "sha256": "d33a361951a5b48e652cd098a5c5ace20de048c4a5e3d5e1613d6eec308bb011",
+      "bytes": 37988,
+      "width": 320,
+      "height": 319,
+      "use": "等角棋盤：車站小屋"
+    },
+    {
+      "file": "images/iso-watermill.png",
+      "sha256": "a06cf2cc7ac34fd48a1109464e598aa52d691bba52f2fcba94511371ce029034",
+      "bytes": 35145,
+      "width": 320,
+      "height": 302,
+      "use": "等角棋盤：自來水公司水車小屋"
+    },
+    {
+      "file": "images/iso-power.png",
+      "sha256": "36a7dc433a31ee838eeebd798abeaf95eb6d0dc685a2308274d5d9f8376344a1",
+      "bytes": 40806,
+      "width": 320,
+      "height": 374,
+      "use": "等角棋盤：電力公司風力發電小屋"
+    },
+    {
+      "file": "images/iso-signpost.png",
+      "sha256": "9d3b0dcd3c5ce4b5da979e336450645847d828df93b4de593d9fc889f3b39396",
+      "bytes": 35404,
+      "width": 309,
+      "height": 586,
+      "use": "等角棋盤：機會路標"
+    },
+    {
+      "file": "images/iso-tent.png",
+      "sha256": "fdd25bb2ccc2e7f1a9a779e1ed7afc24e89b421d72c5b9c5df5ddbde2cf3611d",
+      "bytes": 29801,
+      "width": 320,
+      "height": 294,
+      "use": "等角棋盤：命運帳篷"
+    },
+    {
+      "file": "images/iso-jail.png",
+      "sha256": "52accfc5896a3c1f85c7d1bc09d084f93aca1e260b9aaac10fea9da111a59a6e",
+      "bytes": 47351,
+      "width": 320,
+      "height": 437,
+      "use": "等角棋盤：監獄石塔"
+    },
+    {
+      "file": "images/iso-camp.png",
+      "sha256": "dd6c19c8eaa833e93cd9cb1a83f6dffb2d0e32c42fb14a5a4aadc0c196709e63",
+      "bytes": 31382,
+      "width": 320,
+      "height": 328,
+      "use": "等角棋盤：入獄柵欄營地"
+    },
+    {
+      "file": "images/iso-fountain.png",
+      "sha256": "6383dc68165b58f3b7c7d01529b5fb0cc548acdf48d6d44c9f440fdea1436dcb",
+      "bytes": 33833,
+      "width": 320,
+      "height": 300,
+      "use": "等角棋盤：免費停車噴泉廣場"
+    },
+    {
+      "file": "images/iso-market.png",
+      "sha256": "a305518769d31fc29e5a62c1f8f5e6789e06f068b8435ca2d6eb5588af7fb1ac",
+      "bytes": 38808,
+      "width": 320,
+      "height": 350,
+      "use": "等角棋盤：稅市集攤"
+    },
+    {
+      "file": "images/iso-house.png",
+      "sha256": "16e801c3c7c4bda204a99e41b648a47581565507d0aa730a63d330fbad1c1ee8",
+      "bytes": 38412,
+      "width": 320,
+      "height": 307,
+      "use": "等角棋盤：房屋小屋（1-4 棟）"
+    },
+    {
+      "file": "images/iso-hotel.png",
+      "sha256": "8eca186e52bd6aeae5efa9f304ede8d13daad5c40eaf1a2d01edafd822ef7c2a",
+      "bytes": 38654,
+      "width": 320,
+      "height": 291,
+      "use": "等角棋盤：飯店大屋"
+    },
+    {
+      "file": "images/iso-farm.png",
+      "sha256": "ed4654d1d63af58d300469c73280dc3216f4e901131add14e2ceed5570a54d32",
+      "bytes": 29841,
+      "width": 320,
+      "height": 234,
+      "use": "等角棋盤：城鎮造景農田"
+    },
+    {
+      "file": "images/iso-grass.png",
+      "sha256": "4d680dcff52d9f46bc15c377a95c4d9747d0d83a145f72d32baf99075b97970f",
+      "bytes": 15793,
+      "width": 320,
+      "height": 247,
+      "use": "等角棋盤：草地地塊材質"
+    },
+    {
+      "file": "images/iso-path.png",
+      "sha256": "53e5a7e3466ad1f622c18754f06ed7930f06e04626a2691e325675dd423b85f0",
+      "bytes": 17896,
+      "width": 320,
+      "height": 247,
+      "use": "等角棋盤：泥土小徑地塊材質"
+    },
+    {
+      "file": "images/iso-wheat.png",
+      "sha256": "af6814ba1411beebe5ddb4028de58a708ca02bcde7183f91598b082d74741955",
+      "bytes": 33406,
+      "width": 320,
+      "height": 278,
+      "use": "等角棋盤：麥田地塊材質"
+    },
+    {
+      "file": "images/iso-pines.png",
+      "sha256": "2d66f83633ba81bfb5de8e4b4f8c8ccd9a965863c95858c292d4d53fd4d2bd30",
+      "bytes": 29399,
+      "width": 320,
+      "height": 338,
+      "use": "等角棋盤：造景松樹林"
+    },
+    {
+      "file": "images/iso-river.png",
+      "sha256": "678048beb638477245b2875b1c2fba41b60acf0ae74a9699e21d96576bfaf5a8",
+      "bytes": 20256,
+      "width": 320,
+      "height": 249,
+      "use": "等角棋盤：河流地塊材質"
+    },
+    {
+      "file": "images/iso-plaza.png",
+      "sha256": "5a554cccac53bffa83fe2a0f52de400f8165209edb455e9f3aab5d15a7458d8e",
+      "bytes": 19166,
+      "width": 320,
+      "height": 249,
+      "use": "等角棋盤：石板廣場地塊材質"
+    },
+    {
+      "file": "images/iso-trees.png",
+      "sha256": "b8f0aedd59e6c060bb161627427574cc5e4f0e1e146913ad5b6c335436458ea2",
+      "bytes": 27135,
+      "width": 320,
+      "height": 255,
+      "use": "等角棋盤：造景圓葉樹"
+    },
+    {
+      "file": "images/iso-rocks.png",
+      "sha256": "0b5e7270ce0873ed83d5a74061a476255b174e037698cf3b22acf242ed33fbf0",
+      "bytes": 23299,
+      "width": 320,
+      "height": 224,
+      "use": "等角棋盤：造景岩石"
+    },
+    {
+      "file": "images/iso-bridge.png",
+      "sha256": "d145202fd4312f403de574a60e523c4a2aa5afc495c7b4f0aeccad742fd72b32",
+      "bytes": 20647,
+      "width": 320,
+      "height": 239,
+      "use": "等角棋盤：造景木橋"
+    },
+    {
+      "file": "images/iso-pawn-0.png",
+      "sha256": "393c791a00a7df1f35180960a35fefacf14de309d743b74341f534ae04547948",
+      "bytes": 26379,
+      "width": 256,
+      "height": 330,
+      "use": "等角棋盤：騎士棋子（玩家色 0 紅）"
+    },
+    {
+      "file": "images/iso-pawn-1.png",
+      "sha256": "15f0502ab8d76a2e549d37d60ef0b7bca7bc5795906acbc28ad7c1a27d3a5188",
+      "bytes": 26340,
+      "width": 256,
+      "height": 330,
+      "use": "等角棋盤：騎士棋子（玩家色 1 藍）"
+    },
+    {
+      "file": "images/iso-pawn-2.png",
+      "sha256": "05c16624c13cdffbcee9b167f6d2eb2c8a50f2a56b93d7c31199bf68a3d19928",
+      "bytes": 25644,
+      "width": 256,
+      "height": 329,
+      "use": "等角棋盤：騎士棋子（玩家色 2 綠）"
+    },
+    {
+      "file": "images/iso-pawn-3.png",
+      "sha256": "d55a53d07a710ce6a24750aa8b6c806bd5445bb33868fbb750fd2ca5313367ca",
+      "bytes": 26204,
+      "width": 256,
+      "height": 329,
+      "use": "等角棋盤：騎士棋子（玩家色 3 橘）"
+    },
+    {
+      "file": "images/avatar-8.png",
+      "sha256": "6772ec102cf84f8d718d02cf3ca6a33d2067574a11f9917638a8b539c292468e",
+      "bytes": 2850,
+      "width": 256,
+      "height": 256,
+      "use": "棋子頭像 8 鹿"
+    }
+  ],
+  "audio": {
+    "type": "procedural-web-audio",
+    "files": [],
+    "note": "音效為 Web Audio 程序化合成、無音檔；音樂包規格即下表合成參數，副本照表實作即同聲。首次互動才初始化 AudioContext；靜音開關 localStorage mono-sound 預設開；頁面隱藏 suspend、回來 resume；觸發看 state/log 變化（遠端動作也響）。",
+    "masterGain": 0.55,
+    "maxVoices": 6,
+    "envelope": "gain 0→peak 12ms linear，→0.0008 exponential 至 dur 結尾",
+    "sounds": [
+      {
+        "kind": "click",
+        "trigger": "按鈕點擊",
+        "throttleMs": 70,
+        "synth": "triangle 660→520Hz dur0.06 gain0.06"
+      },
+      {
+        "kind": "diceRoll",
+        "trigger": "骰子滾動動畫",
+        "throttleMs": 400,
+        "synth": "noise bandpass 1800-2700Hz Q2.2，6 連敲間隔0.075 dur0.045 gain0.11"
+      },
+      {
+        "kind": "diceLand",
+        "trigger": "骰子落定",
+        "throttleMs": 400,
+        "synth": "sine 190→95Hz dur0.13 gain0.16＋noise 900Hz＋sine 165→85Hz at0.11"
+      },
+      {
+        "kind": "step",
+        "trigger": "棋子逐格移動每格",
+        "throttleMs": 90,
+        "synth": "sine 880→740Hz dur0.045 gain0.035"
+      },
+      {
+        "kind": "buy",
+        "trigger": "買地成功",
+        "throttleMs": 250,
+        "synth": "square coin 1319Hz＋1760Hz(at0.09) dur0.14 gain0.045＋noise highpass5200Hz"
+      },
+      {
+        "kind": "build",
+        "trigger": "建房",
+        "throttleMs": 250,
+        "synth": "triangle 240→140Hz dur0.1 gain0.12 兩下間隔0.13"
+      },
+      {
+        "kind": "rent",
+        "trigger": "付租金/扣款",
+        "throttleMs": 300,
+        "synth": "triangle 523Hz dur0.12→349Hz(at0.11) dur0.18 gain0.09"
+      },
+      {
+        "kind": "card",
+        "trigger": "抽機會/命運卡",
+        "throttleMs": 300,
+        "synth": "noise bandpass 500→2400Hz dur0.2 gain0.09＋sine 1047Hz at0.16"
+      },
+      {
+        "kind": "jail",
+        "trigger": "入獄",
+        "throttleMs": 400,
+        "synth": "square 220Hz dur0.42＋331Hz dur0.34＋sine 110→55Hz dur0.3 gain0.16＋noise highpass3000Hz"
+      },
+      {
+        "kind": "salary",
+        "trigger": "經過/回到起點領薪",
+        "throttleMs": 300,
+        "synth": "square coin 988→1319→1568Hz 間隔0.08"
+      },
+      {
+        "kind": "myTurn",
+        "trigger": "輪到自己",
+        "throttleMs": 800,
+        "synth": "triangle 784Hz dur0.14→1047Hz(at0.13) dur0.2 gain0.09"
+      },
+      {
+        "kind": "win",
+        "trigger": "勝利",
+        "throttleMs": 1500,
+        "synth": "triangle [523,659,784,1047,784,1047]Hz 間隔0.16 dur0.24 gain0.1"
+      }
+    ]
   },
-  {
-   "file": "images/avatar-1.png",
-   "sha256": "223d18bc8985c1052f63991cf23dc788f1410a2eda9ddd12f3930d01714b9e92",
-   "bytes": 2948,
-   "width": 256,
-   "height": 256,
-   "use": "棋子頭像 1 小狗"
+  "totalImageBytes": 1055208,
+  "imageCount": 61,
+  "storage": "base64-text",
+  "decode": "Each .png.b64 file is base64 text; decode (base64 -d) to the .png file, then verify SHA-256 of the decoded PNG against this manifest.",
+  "three": {
+    "engine": "three (npm) + @types/three, no CDN",
+    "style": "Low-Poly block, flat shading, MeshStandardMaterial roughness 0.6-0.95",
+    "layering": "Three.js renders 3D world only; all game UI is HTML+CSS overlay; steps bubble/name labels/avatar badges are HTML overlay projected",
+    "board": {
+      "grid": "11x11 ring, 40 tiles, corners start/jail/parking/gojail",
+      "cell": 2.12,
+      "tileSize": 2,
+      "pathBlockHeight": 0.55,
+      "lotBlockHeight": 0.85,
+      "islandHeight": 1.7
+    },
+    "tileTopTexture": {
+      "type": "CanvasTexture 256x256",
+      "content": "group color band + icon + price",
+      "anisotropy": 4
+    },
+    "buildings": {
+      "house": "walls box + 4-sided cone roof, roof color by group A #7ac74f B #4db6e2 C #b388ff D #ffb74d E #ef5350",
+      "levels": "0 cottage 1.05w/0.78h, 1-2 house 1.18w/0.95h+chimney, 3-4 two-story 1.3w/1.25h, 5 hotel 1.25w/1.9h gold sign",
+      "special": "castle/station/watermill(spin)/windmill(spin)/signpost/tent/market stall/jail tower/camp fence/fountain, simple geometry assembly",
+      "onSale": "pole + CanvasTexture board ON SALE red on white"
+    },
+    "pawn": {
+      "module": "code/characters3d.tsx",
+      "interface": "createPawnCharacter(index, baseColor, style)",
+      "sets": [
+        "generic（預設）",
+        "lovely（fan-art-NC，顯示聲明）",
+        "own（使用者自備圖）"
+      ],
+      "hop": "跳步拋物線＋落地壓縮，shadow 貼地縮小變淡"
+    },
+    "dice": {
+      "sizeRatioOfTile": 0.4,
+      "module": "code/dice-physics.ts（cannon-es）",
+      "landing": "角色前方相鄰格，完整入鏡",
+      "settle": "定格頂面與裁判點數一致，停留約 0.5 秒後淡出縮小",
+      "bounces": "2–3 次，onBounce 接音效音量遞減"
+    },
+    "camera": {
+      "type": "PerspectiveCamera fov42",
+      "followDist": 11.8,
+      "followDir": [
+        0.14,
+        0.82,
+        0.56
+      ],
+      "pitchDeg": 55,
+      "fullDist": 37,
+      "pinchRange": "follow magnification 0.8-1.6x",
+      "lookOffset": "forward 0.85, character lower third, board >=60% of frame height"
+    },
+    "lighting": {
+      "sun": "DirectionalLight #fff2d9 2.6 castShadow PCF 1536px, shadow camera +-17",
+      "hemi": "#dff2ff/#6a9a4a 1.05",
+      "fill": "#cfe8ff 0.55",
+      "toneMapping": "ACESFilmic 1.08",
+      "pixelRatioCap": 2,
+      "pixelRatioUsed": 1.75
+    },
+    "skillsUsed": [
+      "mengto-threejs"
+    ],
+    "tap": {
+      "hitBoxScale": 1.4,
+      "tapDispPx": 12,
+      "tapTimeMs": 300,
+      "dragThresholdPx": 14,
+      "feedback": "pointerdown immediate highlight, <100ms",
+      "buttonHotAreaPx": 48
+    }
   },
-  {
-   "file": "images/avatar-2.png",
-   "sha256": "58d28a4195690adfad98d59ccc6915a6c972d8c02da8036e7bfd74c1ee6d9cbe",
-   "bytes": 2845,
-   "width": 256,
-   "height": 256,
-   "use": "棋子頭像 2 桃子"
-  },
-  {
-   "file": "images/avatar-3.png",
-   "sha256": "0bf8f946ba3be325ff968d815fd924cf8f63cf0bdf0eb5c4c37164c75b73139f",
-   "bytes": 3052,
-   "width": 256,
-   "height": 256,
-   "use": "棋子頭像 3 倉鼠"
-  },
-  {
-   "file": "images/avatar-4.png",
-   "sha256": "b6cad6045f824e1d7519a58c349c9acd332c69f15ad31827893d0d03608ae82f",
-   "bytes": 3354,
-   "width": 256,
-   "height": 256,
-   "use": "棋子頭像 4 獨角獸"
-  },
-  {
-   "file": "images/avatar-5.png",
-   "sha256": "d130b5ff040f523500b45f12adb0a3b0e7ee4ee411243154ead5c3d00187f919",
-   "bytes": 2523,
-   "width": 256,
-   "height": 256,
-   "use": "棋子頭像 5 企鵝"
-  },
-  {
-   "file": "images/avatar-6.png",
-   "sha256": "c840f23b14e60b77d94295aa1bd267372f92824d6a0ed1e0d2f1adf788592b28",
-   "bytes": 2968,
-   "width": 256,
-   "height": 256,
-   "use": "棋子頭像 6 白心"
-  },
-  {
-   "file": "images/avatar-7.png",
-   "sha256": "d5094e48197192062744d049783b178d2039236ab0479bb57fad78caf907a34f",
-   "bytes": 2652,
-   "width": 256,
-   "height": 256,
-   "use": "棋子頭像 7 草莓"
-  },
-  {
-   "file": "images/card-chance.png",
-   "sha256": "f3e38c76313c4bfefdb4040a19df7e0fd834d8014c69fb9ed8cc62cd6ceb7172",
-   "bytes": 5907,
-   "width": 384,
-   "height": 512,
-   "use": "機會卡面"
-  },
-  {
-   "file": "images/card-fate.png",
-   "sha256": "f2f49d1763f30b7acb3bbe61a763d5b0560d5d3badf2ea75d9dd9985cbd4d43d",
-   "bytes": 3276,
-   "width": 384,
-   "height": 512,
-   "use": "命運卡面"
-  },
-  {
-   "file": "images/dice-1.png",
-   "sha256": "6f06eea5ce623a0fae551c1be5df8650021290b0f6f46c84e439dfb931876b71",
-   "bytes": 1262,
-   "width": 256,
-   "height": 256,
-   "use": "骰子面 1（紅點）"
-  },
-  {
-   "file": "images/dice-2.png",
-   "sha256": "fe5c1316ffe8d0429e8687b7131087d44fc69bd06cbd5d2429b313ae7e45b5e8",
-   "bytes": 1433,
-   "width": 256,
-   "height": 256,
-   "use": "骰子面 2"
-  },
-  {
-   "file": "images/dice-3.png",
-   "sha256": "f8039e094765666fe1b362dc4db2ccfa82ce823844b6b3951a5aa7ee51f9c2e0",
-   "bytes": 1545,
-   "width": 256,
-   "height": 256,
-   "use": "骰子面 3"
-  },
-  {
-   "file": "images/dice-4.png",
-   "sha256": "7da210e274355778561d8a22550075758d142e4f3e34c433b1ec8ca4ebae48fa",
-   "bytes": 1502,
-   "width": 256,
-   "height": 256,
-   "use": "骰子面 4"
-  },
-  {
-   "file": "images/dice-5.png",
-   "sha256": "4f3e73fb28d43b024700f0d43ecc080f98dad600876de7fdd8b60fbb0804f5a0",
-   "bytes": 1617,
-   "width": 256,
-   "height": 256,
-   "use": "骰子面 5"
-  },
-  {
-   "file": "images/dice-6.png",
-   "sha256": "926e68f15ab56f113791a29ecb903d52c7ac047d532ccdd892819fe18b123e97",
-   "bytes": 1648,
-   "width": 256,
-   "height": 256,
-   "use": "骰子面 6"
-  },
-  {
-   "file": "images/hotel.png",
-   "sha256": "798358fe507e4c5609543cf1311e5e1598dfeb7860141f3f1faf9fb2a8da62cf",
-   "bytes": 986,
-   "width": 256,
-   "height": 256,
-   "use": "飯店圖示"
-  },
-  {
-   "file": "images/house.png",
-   "sha256": "57169272ebf39f173c1c38e4182f5697dd0bbe40ed8ed416cd7af07e577ad228",
-   "bytes": 1062,
-   "width": 256,
-   "height": 256,
-   "use": "房屋圖示"
-  },
-  {
-   "file": "images/icon-chance.png",
-   "sha256": "1e67f76e1a53c3f0073da084a6bd0ecc3006ea00c115f75510c3cbe597b2716e",
-   "bytes": 2560,
-   "width": 256,
-   "height": 256,
-   "use": "機會格"
-  },
-  {
-   "file": "images/icon-electric.png",
-   "sha256": "507465ee960d71234750e921c7a2858b88f7545f0a1b2e5ad717db4050030099",
-   "bytes": 1268,
-   "width": 256,
-   "height": 256,
-   "use": "公用事業 電力"
-  },
-  {
-   "file": "images/icon-fate.png",
-   "sha256": "33b38f31eecdb6c6cce9a5d5f0d3ee0630d59ffa4f82398ce01321e09e52ae52",
-   "bytes": 1235,
-   "width": 256,
-   "height": 256,
-   "use": "命運格"
-  },
-  {
-   "file": "images/icon-gotojail.png",
-   "sha256": "e697b244fc052e27d44aed07962d2f751050ae4928287b8ecd100852acc73de2",
-   "bytes": 1310,
-   "width": 256,
-   "height": 256,
-   "use": "角落格 入獄"
-  },
-  {
-   "file": "images/icon-jail.png",
-   "sha256": "a2031e0e16860103d1f8fdd571edc5405bd051f465cdea58b0a5b4b8e933f216",
-   "bytes": 804,
-   "width": 256,
-   "height": 256,
-   "use": "角落格 監獄"
-  },
-  {
-   "file": "images/icon-parking.png",
-   "sha256": "791069df64e3fca6f8347b05f6a3e5eddcb194b92bf34abb485df5d56d489367",
-   "bytes": 2119,
-   "width": 256,
-   "height": 256,
-   "use": "角落格 免費停車"
-  },
-  {
-   "file": "images/icon-property.png",
-   "sha256": "74647a2daaf02c936bb3236657103fc77df9b36a8f6d0e236d9a3813fb66fe86",
-   "bytes": 1027,
-   "width": 256,
-   "height": 256,
-   "use": "地產格"
-  },
-  {
-   "file": "images/icon-start.png",
-   "sha256": "cc0c3af49353b4125d0f1a4014404d456999184bbe02d492dbb8a6b95e790035",
-   "bytes": 820,
-   "width": 256,
-   "height": 256,
-   "use": "角落格 起點"
-  },
-  {
-   "file": "images/icon-station.png",
-   "sha256": "884eb771f9af504602a1508e1a0cf9301f9eaae0f877090c4abd2957082d0f75",
-   "bytes": 1291,
-   "width": 256,
-   "height": 256,
-   "use": "車站格"
-  },
-  {
-   "file": "images/icon-tax.png",
-   "sha256": "ada329178c3d24464e9cf84b02a39321ec7bea055c8e99ae62634f7822453c89",
-   "bytes": 4276,
-   "width": 256,
-   "height": 256,
-   "use": "所得稅格"
-  },
-  {
-   "file": "images/icon-water.png",
-   "sha256": "41ae05936b8265a8c7633d4144b8d7e9aeabb3d886c9591ae9d1b24dccf5f764",
-   "bytes": 1108,
-   "width": 256,
-   "height": 256,
-   "use": "公用事業 水力"
-  },
-  {
-   "file": "images/iso-castle.png",
-   "sha256": "f7dc2c30845e059658a7b8c9817ac4a9fd84e854208459f0005d8ea57320e34d",
-   "bytes": 44015,
-   "width": 320,
-   "height": 364,
-   "use": "等角棋盤：起點城堡"
-  },
-  {
-   "file": "images/iso-cottage-a.png",
-   "sha256": "83b79348cabfa74a9f7ba2cc9975fdf0bf47af080aeb4e3df4faaf4eaa799865",
-   "bytes": 40675,
-   "width": 320,
-   "height": 341,
-   "use": "等角棋盤：A 溪櫻區小屋（綠屋頂）"
-  },
-  {
-   "file": "images/iso-cottage-b.png",
-   "sha256": "838eaa08b360bfdcb9a1afeee71438ac7a37f826275c8195ccb19deddacd05b2",
-   "bytes": 40580,
-   "width": 320,
-   "height": 334,
-   "use": "等角棋盤：B 海星區小屋（藍屋頂）"
-  },
-  {
-   "file": "images/iso-cottage-c.png",
-   "sha256": "b1745f36c8b13bffcb5cbaa95a9ff617bd8da57f5965715041ad05ff67174bb5",
-   "bytes": 38486,
-   "width": 320,
-   "height": 343,
-   "use": "等角棋盤：C 雲彩區小屋（紫屋頂）"
-  },
-  {
-   "file": "images/iso-cottage-d.png",
-   "sha256": "95ea78fa7d3fc3db6a684a60443164a018b2224d79d2217fc18bba2c080aa048",
-   "bytes": 38984,
-   "width": 320,
-   "height": 325,
-   "use": "等角棋盤：D 極光區小屋（橘屋頂）"
-  },
-  {
-   "file": "images/iso-cottage-e.png",
-   "sha256": "9d3f5392bf9b8aed9ffbbe78b28bf6878f855fd4859ead51ef6533ffac316888",
-   "bytes": 39598,
-   "width": 320,
-   "height": 327,
-   "use": "等角棋盤：E 霓虹區小屋（紅屋頂）"
-  },
-  {
-   "file": "images/iso-station.png",
-   "sha256": "d33a361951a5b48e652cd098a5c5ace20de048c4a5e3d5e1613d6eec308bb011",
-   "bytes": 37988,
-   "width": 320,
-   "height": 319,
-   "use": "等角棋盤：車站小屋"
-  },
-  {
-   "file": "images/iso-watermill.png",
-   "sha256": "a06cf2cc7ac34fd48a1109464e598aa52d691bba52f2fcba94511371ce029034",
-   "bytes": 35145,
-   "width": 320,
-   "height": 302,
-   "use": "等角棋盤：自來水公司水車小屋"
-  },
-  {
-   "file": "images/iso-power.png",
-   "sha256": "36a7dc433a31ee838eeebd798abeaf95eb6d0dc685a2308274d5d9f8376344a1",
-   "bytes": 40806,
-   "width": 320,
-   "height": 374,
-   "use": "等角棋盤：電力公司風力發電小屋"
-  },
-  {
-   "file": "images/iso-signpost.png",
-   "sha256": "9d3b0dcd3c5ce4b5da979e336450645847d828df93b4de593d9fc889f3b39396",
-   "bytes": 35404,
-   "width": 309,
-   "height": 586,
-   "use": "等角棋盤：機會路標"
-  },
-  {
-   "file": "images/iso-tent.png",
-   "sha256": "fdd25bb2ccc2e7f1a9a779e1ed7afc24e89b421d72c5b9c5df5ddbde2cf3611d",
-   "bytes": 29801,
-   "width": 320,
-   "height": 294,
-   "use": "等角棋盤：命運帳篷"
-  },
-  {
-   "file": "images/iso-jail.png",
-   "sha256": "52accfc5896a3c1f85c7d1bc09d084f93aca1e260b9aaac10fea9da111a59a6e",
-   "bytes": 47351,
-   "width": 320,
-   "height": 437,
-   "use": "等角棋盤：監獄石塔"
-  },
-  {
-   "file": "images/iso-camp.png",
-   "sha256": "dd6c19c8eaa833e93cd9cb1a83f6dffb2d0e32c42fb14a5a4aadc0c196709e63",
-   "bytes": 31382,
-   "width": 320,
-   "height": 328,
-   "use": "等角棋盤：入獄柵欄營地"
-  },
-  {
-   "file": "images/iso-fountain.png",
-   "sha256": "6383dc68165b58f3b7c7d01529b5fb0cc548acdf48d6d44c9f440fdea1436dcb",
-   "bytes": 33833,
-   "width": 320,
-   "height": 300,
-   "use": "等角棋盤：免費停車噴泉廣場"
-  },
-  {
-   "file": "images/iso-market.png",
-   "sha256": "a305518769d31fc29e5a62c1f8f5e6789e06f068b8435ca2d6eb5588af7fb1ac",
-   "bytes": 38808,
-   "width": 320,
-   "height": 350,
-   "use": "等角棋盤：稅市集攤"
-  },
-  {
-   "file": "images/iso-house.png",
-   "sha256": "16e801c3c7c4bda204a99e41b648a47581565507d0aa730a63d330fbad1c1ee8",
-   "bytes": 38412,
-   "width": 320,
-   "height": 307,
-   "use": "等角棋盤：房屋小屋（1-4 棟）"
-  },
-  {
-   "file": "images/iso-hotel.png",
-   "sha256": "8eca186e52bd6aeae5efa9f304ede8d13daad5c40eaf1a2d01edafd822ef7c2a",
-   "bytes": 38654,
-   "width": 320,
-   "height": 291,
-   "use": "等角棋盤：飯店大屋"
-  },
-  {
-   "file": "images/iso-farm.png",
-   "sha256": "ed4654d1d63af58d300469c73280dc3216f4e901131add14e2ceed5570a54d32",
-   "bytes": 29841,
-   "width": 320,
-   "height": 234,
-   "use": "等角棋盤：城鎮造景農田"
-  },
-  {
-   "file": "images/iso-grass.png",
-   "sha256": "4d680dcff52d9f46bc15c377a95c4d9747d0d83a145f72d32baf99075b97970f",
-   "bytes": 15793,
-   "width": 320,
-   "height": 247,
-   "use": "等角棋盤：草地地塊材質"
-  },
-  {
-   "file": "images/iso-path.png",
-   "sha256": "53e5a7e3466ad1f622c18754f06ed7930f06e04626a2691e325675dd423b85f0",
-   "bytes": 17896,
-   "width": 320,
-   "height": 247,
-   "use": "等角棋盤：泥土小徑地塊材質"
-  },
-  {
-   "file": "images/iso-wheat.png",
-   "sha256": "af6814ba1411beebe5ddb4028de58a708ca02bcde7183f91598b082d74741955",
-   "bytes": 33406,
-   "width": 320,
-   "height": 278,
-   "use": "等角棋盤：麥田地塊材質"
-  },
-  {
-   "file": "images/iso-pines.png",
-   "sha256": "2d66f83633ba81bfb5de8e4b4f8c8ccd9a965863c95858c292d4d53fd4d2bd30",
-   "bytes": 29399,
-   "width": 320,
-   "height": 338,
-   "use": "等角棋盤：造景松樹林"
-  },
-  {
-   "file": "images/iso-river.png",
-   "sha256": "678048beb638477245b2875b1c2fba41b60acf0ae74a9699e21d96576bfaf5a8",
-   "bytes": 20256,
-   "width": 320,
-   "height": 249,
-   "use": "等角棋盤：河流地塊材質"
-  },
-  {
-   "file": "images/iso-plaza.png",
-   "sha256": "5a554cccac53bffa83fe2a0f52de400f8165209edb455e9f3aab5d15a7458d8e",
-   "bytes": 19166,
-   "width": 320,
-   "height": 249,
-   "use": "等角棋盤：石板廣場地塊材質"
-  },
-  {
-   "file": "images/iso-trees.png",
-   "sha256": "b8f0aedd59e6c060bb161627427574cc5e4f0e1e146913ad5b6c335436458ea2",
-   "bytes": 27135,
-   "width": 320,
-   "height": 255,
-   "use": "等角棋盤：造景圓葉樹"
-  },
-  {
-   "file": "images/iso-rocks.png",
-   "sha256": "0b5e7270ce0873ed83d5a74061a476255b174e037698cf3b22acf242ed33fbf0",
-   "bytes": 23299,
-   "width": 320,
-   "height": 224,
-   "use": "等角棋盤：造景岩石"
-  },
-  {
-   "file": "images/iso-bridge.png",
-   "sha256": "d145202fd4312f403de574a60e523c4a2aa5afc495c7b4f0aeccad742fd72b32",
-   "bytes": 20647,
-   "width": 320,
-   "height": 239,
-   "use": "等角棋盤：造景木橋"
-  },
-  {
-   "file": "images/iso-pawn-0.png",
-   "sha256": "393c791a00a7df1f35180960a35fefacf14de309d743b74341f534ae04547948",
-   "bytes": 26379,
-   "width": 256,
-   "height": 330,
-   "use": "等角棋盤：騎士棋子（玩家色 0 紅）"
-  },
-  {
-   "file": "images/iso-pawn-1.png",
-   "sha256": "15f0502ab8d76a2e549d37d60ef0b7bca7bc5795906acbc28ad7c1a27d3a5188",
-   "bytes": 26340,
-   "width": 256,
-   "height": 330,
-   "use": "等角棋盤：騎士棋子（玩家色 1 藍）"
-  },
-  {
-   "file": "images/iso-pawn-2.png",
-   "sha256": "05c16624c13cdffbcee9b167f6d2eb2c8a50f2a56b93d7c31199bf68a3d19928",
-   "bytes": 25644,
-   "width": 256,
-   "height": 329,
-   "use": "等角棋盤：騎士棋子（玩家色 2 綠）"
-  },
-  {
-   "file": "images/iso-pawn-3.png",
-   "sha256": "d55a53d07a710ce6a24750aa8b6c806bd5445bb33868fbb750fd2ca5313367ca",
-   "bytes": 26204,
-   "width": 256,
-   "height": 329,
-   "use": "等角棋盤：騎士棋子（玩家色 3 橘）"
+  "code": [
+    {
+      "path": "code/board3d.tsx",
+      "bytes": 60049,
+      "sha256": "3866ee73149ee293bb1c57aa178144cd366861312775cd01cf5b484abb76cd57",
+      "purpose": "Three.js 真 3D 棋盤渲染模組（場景/格子/建築/鏡頭/overlay 投影），與圖像同屬棋盤素材包；空間直接使用同一份程式碼，介面見藍圖棋盤美術章節",
+      "interface": "Board3D(props) + DiceAnimator.rollDice(values:[number,number]):Promise<void>（定格後 resolve）；props.pawnStyle 選棋子人物組",
+      "deps": "three@0.180.0、react（npm 引入，不用 CDN）"
+    },
+    {
+      "path": "code/characters3d.tsx",
+      "bytes": 25238,
+      "sha256": "1e2b25fc09c1ddf7e966d408589ef2913f653ab5488a0489a1b28789cf763ad1",
+      "purpose": "棋子人物模組：通用棋子（原創）＋Lovely 粉絲版棋子（自製幾何建模程式碼，不含第三方模型檔或官方圖像）；問卷棋子步驟讓使用者選人物組",
+      "interface": "createPawnCharacter(index, baseColor, style):CharacterRig；createCharacter(index, baseColor)（Lovely 粉絲版）；createGenericCharacter(index, baseColor)；disposeCharacterCaches()",
+      "deps": "three@0.180.0",
+      "license": "fan-art-NC：Lovely 人物組為非官方粉絲二創（Fanart），角色設計與原始智慧財產權歸 JYP Entertainment 及相關版權方所有；僅供個人學習、非商業性質之粉絲專案使用（CC BY-NC 4.0 姓名標示-非商業性），嚴禁商業販售、募資或營利；通用人物組為原創設計"
+    },
+    {
+      "path": "code/dice-physics.ts",
+      "bytes": 26492,
+      "sha256": "3a494f694cbaa68191238cb1290d30016c861d83674347205962cd3c77297590",
+      "purpose": "3D 物理骰子模組（cannon-es 真實剛體）：0.4 格寬、拋入角色前方相鄰格、彈跳 2–3 次、對稱預旋轉控點定格與裁判一致、停留後淡出",
+      "interface": "DicePhysics(scene, opts)；rollDice(values):Promise；onBounce 回呼；verifySingleSimulation(pair) 自測",
+      "deps": "three@0.180.0、cannon-es（npm 引入，不用 CDN）"
+    }
+  ],
+  "characters": {
+    "sets": [
+      {
+        "id": "generic",
+        "name": "通用棋子",
+        "default": true,
+        "note": "原創設計，索引 0–8 對照協定頭像粉彩色"
+      },
+      {
+        "id": "lovely",
+        "name": "Lovely 粉絲版棋子",
+        "license": "fan-art-NC",
+        "note": "非官方粉絲二創（Fanart），自製建模程式碼，不含第三方模型檔或官方圖像；選此組須顯示非商業聲明"
+      },
+      {
+        "id": "own",
+        "name": "使用我自己的角色圖",
+        "note": "使用者上傳、權利自負，圖片只存該使用者空間、不進素材包、不上傳藍圖 repo"
+      }
+    ],
+    "interface": "createPawnCharacter(index, baseColor, style):CharacterRig（group/body/shadow）",
+    "indexRange": "0–8（8＝鹿🦌，底色 #e3f2fd）"
   }
- ],
- "audio": {
-  "type": "procedural-web-audio",
-  "files": [],
-  "note": "音效為 Web Audio 程序化合成、無音檔；音樂包規格即下表合成參數，副本照表實作即同聲。首次互動才初始化 AudioContext；靜音開關 localStorage mono-sound 預設開；頁面隱藏 suspend、回來 resume；觸發看 state/log 變化（遠端動作也響）。",
-  "masterGain": 0.55,
-  "maxVoices": 6,
-  "envelope": "gain 0→peak 12ms linear，→0.0008 exponential 至 dur 結尾",
-  "sounds": [
-   {
-    "kind": "click",
-    "trigger": "按鈕點擊",
-    "throttleMs": 70,
-    "synth": "triangle 660→520Hz dur0.06 gain0.06"
-   },
-   {
-    "kind": "diceRoll",
-    "trigger": "骰子滾動動畫",
-    "throttleMs": 400,
-    "synth": "noise bandpass 1800-2700Hz Q2.2，6 連敲間隔0.075 dur0.045 gain0.11"
-   },
-   {
-    "kind": "diceLand",
-    "trigger": "骰子落定",
-    "throttleMs": 400,
-    "synth": "sine 190→95Hz dur0.13 gain0.16＋noise 900Hz＋sine 165→85Hz at0.11"
-   },
-   {
-    "kind": "step",
-    "trigger": "棋子逐格移動每格",
-    "throttleMs": 90,
-    "synth": "sine 880→740Hz dur0.045 gain0.035"
-   },
-   {
-    "kind": "buy",
-    "trigger": "買地成功",
-    "throttleMs": 250,
-    "synth": "square coin 1319Hz＋1760Hz(at0.09) dur0.14 gain0.045＋noise highpass5200Hz"
-   },
-   {
-    "kind": "build",
-    "trigger": "建房",
-    "throttleMs": 250,
-    "synth": "triangle 240→140Hz dur0.1 gain0.12 兩下間隔0.13"
-   },
-   {
-    "kind": "rent",
-    "trigger": "付租金/扣款",
-    "throttleMs": 300,
-    "synth": "triangle 523Hz dur0.12→349Hz(at0.11) dur0.18 gain0.09"
-   },
-   {
-    "kind": "card",
-    "trigger": "抽機會/命運卡",
-    "throttleMs": 300,
-    "synth": "noise bandpass 500→2400Hz dur0.2 gain0.09＋sine 1047Hz at0.16"
-   },
-   {
-    "kind": "jail",
-    "trigger": "入獄",
-    "throttleMs": 400,
-    "synth": "square 220Hz dur0.42＋331Hz dur0.34＋sine 110→55Hz dur0.3 gain0.16＋noise highpass3000Hz"
-   },
-   {
-    "kind": "salary",
-    "trigger": "經過/回到起點領薪",
-    "throttleMs": 300,
-    "synth": "square coin 988→1319→1568Hz 間隔0.08"
-   },
-   {
-    "kind": "myTurn",
-    "trigger": "輪到自己",
-    "throttleMs": 800,
-    "synth": "triangle 784Hz dur0.14→1047Hz(at0.13) dur0.2 gain0.09"
-   },
-   {
-    "kind": "win",
-    "trigger": "勝利",
-    "throttleMs": 1500,
-    "synth": "triangle [523,659,784,1047,784,1047]Hz 間隔0.16 dur0.24 gain0.1"
-   }
-  ]
- },
- "totalImageBytes": 1052358,
- "imageCount": 60,
- "storage": "base64-text",
- "decode": "Each .png.b64 file is base64 text; decode (base64 -d) to the .png file, then verify SHA-256 of the decoded PNG against this manifest.",
- "three": {
-  "engine": "three (npm) + @types/three, no CDN",
-  "style": "Low-Poly block, flat shading, MeshStandardMaterial roughness 0.6-0.95",
-  "layering": "Three.js renders 3D world only; all game UI is HTML+CSS overlay; steps bubble/name labels/avatar badges are HTML overlay projected",
-  "board": {
-   "grid": "11x11 ring, 40 tiles, corners start/jail/parking/gojail",
-   "cell": 2.12,
-   "tileSize": 2,
-   "pathBlockHeight": 0.55,
-   "lotBlockHeight": 0.85,
-   "islandHeight": 1.7
-  },
-  "tileTopTexture": {
-   "type": "CanvasTexture 256x256",
-   "content": "group color band + icon + price",
-   "anisotropy": 4
-  },
-  "buildings": {
-   "house": "walls box + 4-sided cone roof, roof color by group A #7ac74f B #4db6e2 C #b388ff D #ffb74d E #ef5350",
-   "levels": "0 cottage 1.05w/0.78h, 1-2 house 1.18w/0.95h+chimney, 3-4 two-story 1.3w/1.25h, 5 hotel 1.25w/1.9h gold sign",
-   "special": "castle/station/watermill(spin)/windmill(spin)/signpost/tent/market stall/jail tower/camp fence/fountain, simple geometry assembly",
-   "onSale": "pole + CanvasTexture board ON SALE red on white"
-  },
-  "pawn": {
-   "body": "CapsuleGeometry r0.31 len0.5",
-   "head": "Icosahedron r0.32 skin #ffd9b3",
-   "cap": "player color",
-   "base": "cylinder r0.44-0.5 h0.14 player color",
-   "hop": "parabola 0.55 height 170ms + landing squash"
-  },
-  "dice": {
-   "size": 0.95,
-   "faces": "CanvasTexture pips, 1 red, opposite sums 7",
-   "animation": "tumble+bounce+settle to referee faces, animation only presents result"
-  },
-  "camera": {
-   "type": "PerspectiveCamera fov42",
-   "followDist": 14.2,
-   "followDir": [
-    0.22,
-    0.95,
-    1.05
-   ],
-   "fullDist": 39,
-   "pinchRange": "follow magnification 0.8-1.6x",
-   "lookOffset": "character lower-center"
-  },
-  "lighting": {
-   "sun": "DirectionalLight #fff2d9 2.6 castShadow PCF 1536px, shadow camera +-17",
-   "hemi": "#dff2ff/#6a9a4a 1.05",
-   "fill": "#cfe8ff 0.55",
-   "toneMapping": "ACESFilmic 1.08",
-   "pixelRatioCap": 2,
-   "pixelRatioUsed": 1.75
-  },
-  "skillsUsed": [
-   "mengto-threejs"
-  ]
- },
- "code": [
-  {
-   "path": "code/board3d.tsx",
-   "bytes": 48129,
-   "sha256": "f3b7c1a1e214bcbee161ff94873998d41dfb432a2bb4ed41b92d1fa81dcf7c5e",
-   "purpose": "Three.js 真 3D 棋盤渲染模組（場景/格子/建築/角色/骰子/鏡頭/overlay 投影），與圖像同屬棋盤素材包；空間直接使用同一份程式碼，介面見藍圖棋盤美術章節",
-   "interface": "Board3D(props: {tiles, owners, houses, players, turn, dice, diceRollKey, walk, mode, followPaused, panRequest, onSelect, onUserPan, onCameraInfo})",
-   "deps": "three@0.180.0（npm 引入，不用 CDN）"
-  }
- ]
 }
