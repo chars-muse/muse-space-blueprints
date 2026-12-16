@@ -663,8 +663,8 @@
     },
     {
       "path": "code/characters3d.tsx",
-      "bytes": 25238,
-      "sha256": "1e2b25fc09c1ddf7e966d408589ef2913f653ab5488a0489a1b28789cf763ad1",
+      "bytes": 12053,
+      "sha256": "169bfa39097ae8887e103ee00ad03ccd65a9f37ec142ccc8460aff37ff87cae6",
       "purpose": "棋子人物模組：通用棋子（原創）＋Lovely 粉絲版棋子（自製幾何建模程式碼，不含第三方模型檔或官方圖像）；問卷棋子步驟讓使用者選人物組",
       "interface": "createPawnCharacter(index, baseColor, style):CharacterRig；createCharacter(index, baseColor)（Lovely 粉絲版）；createGenericCharacter(index, baseColor)；disposeCharacterCaches()",
       "deps": "three@0.180.0",
