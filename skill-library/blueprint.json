@@ -1,0 +1,26 @@
+{
+  "blueprint": "skill-library",
+  "hasAssetPack": true,
+  "imagePack": {
+    "hasAssetPack": true,
+    "path": "assets/pixel/",
+    "manifest": "assets/manifest.json",
+    "version": "2026-12-16",
+    "fileCount": 452,
+    "totalBytes": 3400816,
+    "packFingerprintShort": "2a009041",
+    "defaultUse": true,
+    "note": "問卷獨立一步問是否使用原版圖像素材包，預設使用；逐檔 SHA-256 驗證通過才入庫。"
+  },
+  "musicPack": {
+    "hasAssetPack": true,
+    "path": "assets/audio/",
+    "manifest": "assets/manifest.json",
+    "version": "2026-12-16",
+    "fileCount": 35,
+    "totalBytes": 4205184,
+    "packFingerprintShort": "149b2769",
+    "defaultUse": true,
+    "note": "問卷獨立一步問是否使用原版音樂素材包，預設使用；逐檔 SHA-256 驗證通過才入庫，選原版卻自行換曲視同未完成。"
+  }
+}

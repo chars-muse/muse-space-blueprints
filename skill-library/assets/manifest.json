@@ -1,0 +1,2538 @@
+{
+  "name": "skill-library-original-asset-packs",
+  "version": "2026-12-16",
+  "hasAssetPack": true,
+  "description": "技能庫原版素材包分圖像與音樂兩包，問卷分開各問一步，預設使用原版。",
+  "licenseNote": "只放自製素材（像素圖為程式繪製/影像生成後加工；音樂為自製程序化作曲渲染）。真人形象、官方圖、語音、第三方音樂一律不入包。",
+  "fingerprintMethod": "每包對依 path 排序的 '<path> <sha256>' 逐行清單（每行結尾換行）計算 SHA-256，前 8 碼為包指紋短碼",
+  "excluded": [
+    "頭像影片與海報",
+    "像素頭像 GIF",
+    "全部語音 MP3（頭像語音、商店老闆喊話）"
+  ],
+  "imagePack": {
+    "name": "skill-library-original-image-pack",
+    "description": "原版圖像素材包：自製像素 PNG（BOSS/小怪/商店老闆精靈幀、裝備道具圖示、徽章）。不含頭像影片/海報、像素頭像 GIF。",
+    "fileCount": 452,
+    "totalBytes": 3400816,
+    "packFingerprint": "2a00904188bbbf66fdc22532e6e4be6eb1ecd9a731cd6d362b7a1123e04396f3",
+    "packFingerprintShort": "2a009041",
+    "files": [
+      {
+        "path": "assets/pixel/backpack.png",
+        "bytes": 194,
+        "sha256": "1611232aac37d2331cd29dea9d7e5df240ab630074e9e19429b1140fb5735a2c"
+      },
+      {
+        "path": "assets/pixel/badge-bronze.png",
+        "bytes": 404,
+        "sha256": "6273111f1310e72916e931e6511e9263fe2cbc633a74bf03a33b6ed01b5175a7"
+      },
+      {
+        "path": "assets/pixel/badge-gold.png",
+        "bytes": 442,
+        "sha256": "2db95314c2685221a210ee960b7e78fa4096ad6299e596e99bf043f597ac8df6"
+      },
+      {
+        "path": "assets/pixel/badge-legend.png",
+        "bytes": 500,
+        "sha256": "336d819da777f03e030d8b7e3abc50d3f8afa805bfa26765a8567c62fed91437"
+      },
+      {
+        "path": "assets/pixel/badge-silver.png",
+        "bytes": 382,
+        "sha256": "c948e1dab96437c49d3ebf1923b894e6ea0cd45580d30eb7c2d38be5ecf66e32"
+      },
+      {
+        "path": "assets/pixel/bag.png",
+        "bytes": 184,
+        "sha256": "b483df27de62ff7592fe86a52269d4ca8a6228d288f2b93fbe9dbcd344b30064"
+      },
+      {
+        "path": "assets/pixel/book.png",
+        "bytes": 159,
+        "sha256": "92fc9c2b767bb389edcb3d18546a432004a782c5a8ff4a22e6143dbb9592beca"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-attack-0.png",
+        "bytes": 10796,
+        "sha256": "901d91ae1ec682fea5af9eee66b984b35fbf46f143c441ec7b1130cb705f5883"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-attack-1.png",
+        "bytes": 11068,
+        "sha256": "8d65ac9f0635563a928a4b59cccbc11e88d6c5ea8b824c610e6ae3b87e7e26f8"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-attack-2.png",
+        "bytes": 10962,
+        "sha256": "ea142335faa5e864006e707c2988c05e1502c04d26c9784def5ec9527a63134c"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-attack-3.png",
+        "bytes": 11219,
+        "sha256": "0ccfdbce013dd0ec8f86bc46f3c2c043bbd6d9e9cf3ff4afb0b6cfd3132d3646"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-attack.png",
+        "bytes": 1039,
+        "sha256": "5e2aced470f13d28a436c93eba764d5553e82fe9e2a0d68e815cf91795c46e20"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-breathe.png",
+        "bytes": 984,
+        "sha256": "163ec443aba61b9aafa33ae0e28cafd161fcdc131b3d2ca2772bec0b169e681a"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-enrage-0.png",
+        "bytes": 11021,
+        "sha256": "d8dbab594fe9415203b6ad4cc6ea270980d34837c3cdd153664a3948816df4f6"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-enrage-1.png",
+        "bytes": 11009,
+        "sha256": "7e68694254324e82b9c97c0e10c2b89b703f2eb153b7d89ce9183e01c0d4b0d6"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-hurt-0.png",
+        "bytes": 10694,
+        "sha256": "81a4e28093c1c806733c15e37a214e9b2cff849d30f33463eddfee9b30580911"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-hurt-1.png",
+        "bytes": 11027,
+        "sha256": "337018d4490d1d1aca7be8d0c28cf951d3bd1f101415957538f658168916fd22"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-idle-0.png",
+        "bytes": 10883,
+        "sha256": "4080b986630fefdd4ffcac8aa3b0f3b8eb5ad0d68d7a75de1fe12bbf7e7a3b66"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-idle-1.png",
+        "bytes": 11136,
+        "sha256": "71c7dd5ad4b515eb13ac57311790e78f3f3fd592eddbd31322ac796fd5ff6dcb"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-idle-2.png",
+        "bytes": 11383,
+        "sha256": "6290348bafcdeb8352a1828f895e910b072f56d82529d26e18106b3432f6a0cf"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-idle-3.png",
+        "bytes": 11346,
+        "sha256": "c77f8067c3c4fed080ca0721c2cfdaa1c22ed593c6416677663040e2ebfbfda4"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-idle-4.png",
+        "bytes": 11136,
+        "sha256": "71c7dd5ad4b515eb13ac57311790e78f3f3fd592eddbd31322ac796fd5ff6dcb"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-idle-5.png",
+        "bytes": 10879,
+        "sha256": "6d18a2dc5f670d87f7acdd0e3048b46b186827b073a50f3643c4f51c35f73cf5"
+      },
+      {
+        "path": "assets/pixel/boss-abyss-idle.png",
+        "bytes": 986,
+        "sha256": "736b80b8905f6d77a400bcc198e8bdaca3fc3c985cfa5f8542982ff68293119e"
+      },
+      {
+        "path": "assets/pixel/boss-frost-attack-0.png",
+        "bytes": 13512,
+        "sha256": "2490e5cf7d53c14ca0cde0c2fd6ebb7bb91fbb49368d40fd98b04a9d80899dc8"
+      },
+      {
+        "path": "assets/pixel/boss-frost-attack-1.png",
+        "bytes": 13211,
+        "sha256": "af57324c3b390d495adae31605ec08005b1a501cd4a93f5360bf0107137ba7f0"
+      },
+      {
+        "path": "assets/pixel/boss-frost-attack-2.png",
+        "bytes": 13025,
+        "sha256": "7d92270edc45e6d09b5ee29a65eabce3a3490482ebec22456c4efbcd20c79e8a"
+      },
+      {
+        "path": "assets/pixel/boss-frost-attack-3.png",
+        "bytes": 12666,
+        "sha256": "29c616eac176bbd8f30a0fd0bb051dd84e3cad214dfbd5bbe097356e51bba81e"
+      },
+      {
+        "path": "assets/pixel/boss-frost-attack.png",
+        "bytes": 1098,
+        "sha256": "588f74fe835163434359158a94a87bf1da29d647eed8d745357a8287e9fd00e3"
+      },
+      {
+        "path": "assets/pixel/boss-frost-breathe.png",
+        "bytes": 1058,
+        "sha256": "3dfbc5988dab223b5b9980149ba2d43366aaa63fd49db25b88828c612e688a47"
+      },
+      {
+        "path": "assets/pixel/boss-frost-enrage-0.png",
+        "bytes": 12210,
+        "sha256": "307a25875f080084bd32978221da0df8cc00f67be3664b706312b5fd41e6b65c"
+      },
+      {
+        "path": "assets/pixel/boss-frost-enrage-1.png",
+        "bytes": 12091,
+        "sha256": "8aba1ae3a11ef8124d9cba46d8662f28f1d6062782684093bd1ec6d7a22d86ce"
+      },
+      {
+        "path": "assets/pixel/boss-frost-hurt-0.png",
+        "bytes": 12018,
+        "sha256": "548f824fba570995f972f69ad816f12170304de1586b94cd61bf3e41da9fdfd8"
+      },
+      {
+        "path": "assets/pixel/boss-frost-hurt-1.png",
+        "bytes": 13168,
+        "sha256": "53d6fd1309ff6971f356af2722d9de2c3cd33349a8098b766a79f2fbc5b3a5e1"
+      },
+      {
+        "path": "assets/pixel/boss-frost-idle-0.png",
+        "bytes": 13424,
+        "sha256": "d0309ba0d1d5782f73e55930fbb13938de88115720e58e002e800683226d797c"
+      },
+      {
+        "path": "assets/pixel/boss-frost-idle-1.png",
+        "bytes": 13383,
+        "sha256": "55bb388ca30c4b80c29dc879e4fb72b1adfc945d8f5d403b94dc22b99a383ef9"
+      },
+      {
+        "path": "assets/pixel/boss-frost-idle-2.png",
+        "bytes": 13205,
+        "sha256": "8f0c27e8f069aa70eec42a5b617cbd1c33d50b1642d7e4dbb10a8ad248d960af"
+      },
+      {
+        "path": "assets/pixel/boss-frost-idle-3.png",
+        "bytes": 13195,
+        "sha256": "bcb6e47c453c0ee1a6d15a66408f4be8f32823b4be2f957c3d6d3ecb1fbdd7a8"
+      },
+      {
+        "path": "assets/pixel/boss-frost-idle-4.png",
+        "bytes": 13391,
+        "sha256": "9d9b84ae1de7ba36aa395b078ff706ccd42dec3eb3325a9420391809f13096d1"
+      },
+      {
+        "path": "assets/pixel/boss-frost-idle-5.png",
+        "bytes": 13346,
+        "sha256": "a32e1f7d1151611f09b6a6cbc47aede028a0d52136653ef5005016a461050ed2"
+      },
+      {
+        "path": "assets/pixel/boss-frost-idle.png",
+        "bytes": 1065,
+        "sha256": "a9f1720f8e8f341d2d47b4298757c85c061010fa2864abc78ad35b4bd88dce6c"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-attack-0.png",
+        "bytes": 13721,
+        "sha256": "bf5b058d2e3d73d02fd4a4157bdf38a36c754a57c7d3b863ef8d7cc5d85ba153"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-attack-1.png",
+        "bytes": 13738,
+        "sha256": "577e23e63c08a8fab5c4dfd06cc1575b9db8cb95498d68d7804723f456ae83c4"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-attack-2.png",
+        "bytes": 13588,
+        "sha256": "c730400f103db82233426a080926b67534592d34eeac40f251e87c46b0943a55"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-attack-3.png",
+        "bytes": 13436,
+        "sha256": "ca1bbdcf4c34c97d9e317232cde261d6c91e25fca92efbbbf25792a3a46239d8"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-attack.png",
+        "bytes": 1424,
+        "sha256": "bea9983fd4ccdf5db68021608e018986dc1465cd1e3e50fb491829e296bba399"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-breathe.png",
+        "bytes": 1303,
+        "sha256": "4dfa46b2cdbe5d8cec5d8385f2a3259cc2284170bac1850de75c99e1a8a6ba48"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-enrage-0.png",
+        "bytes": 13231,
+        "sha256": "13269a0a1596cd13c1dc2e2582281aa88c74293bce7f475ed7d066b567cc36b3"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-enrage-1.png",
+        "bytes": 13195,
+        "sha256": "003cab9cc08b43e4dd52adb0da766e81a67a197a104d5b0d793f96c26bd7ebe5"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-hurt-0.png",
+        "bytes": 12876,
+        "sha256": "69aa4075099f9819ec2b863080500476a376fe923f5284b7a3cc7ef31fa07550"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-hurt-1.png",
+        "bytes": 13705,
+        "sha256": "0ed206a9778e16b2e8b7e1160fdca51a817de6ea96640262e7460bfe4ac10c6b"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-idle-0.png",
+        "bytes": 13615,
+        "sha256": "f02cb813c49185fb65e755dc764a06dc18f759c0e6328ea76995f45d0827ee91"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-idle-1.png",
+        "bytes": 13733,
+        "sha256": "a962c769735a5c1f9a6aabeb76532b9f2fce598a19673417d0d138ffa69c6442"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-idle-2.png",
+        "bytes": 13774,
+        "sha256": "4429238d739808c85b27750acff2d18f56ed6017b6c035f4e7e6365d3cba956c"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-idle-3.png",
+        "bytes": 13809,
+        "sha256": "78e88814b3548cc496e892d8c759d8ff72471ea98fd77991d823dfb3e9aae0f8"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-idle-4.png",
+        "bytes": 13728,
+        "sha256": "66b44ca07a54a3cd5366de0da3a9563e7e42df08a742eefa9bfe2289009faeec"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-idle-5.png",
+        "bytes": 13632,
+        "sha256": "d2a641f7b84a145504c7ceecb681443be62a3b6c322c9c70431130bdb2d1009e"
+      },
+      {
+        "path": "assets/pixel/boss-ghost-idle.png",
+        "bytes": 1309,
+        "sha256": "67204b5a16a8483b4c2f78c07fbaffa6ae385ae743debb36bb4a77a6567fbb7e"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-attack-0.png",
+        "bytes": 11333,
+        "sha256": "be729b44f9931a2ebd5e07ae79cb917e995b0b12678e2051feb0ac3fd4326940"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-attack-1.png",
+        "bytes": 11362,
+        "sha256": "e2936e77af97d8878e922f3ad351e97daab89592a393d1535059c3aaa8917ad0"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-attack-2.png",
+        "bytes": 11084,
+        "sha256": "9f17e89249601c1e6c47182ba0e7db8d76028e836088c09b9fada44157ac04e6"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-attack-3.png",
+        "bytes": 11046,
+        "sha256": "a2c4fa5e403527e65a4bf1ec1d98e606bbcb01b399299ea816d746f5169119cd"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-attack.png",
+        "bytes": 1083,
+        "sha256": "3ac0cf71f058ed31808aeb6142fd6a66d1b781d329d480f00e9a29e1a326479e"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-breathe.png",
+        "bytes": 945,
+        "sha256": "402af98ace588d41ccc29d10d72cf192bdc467003357aa167554facddc1ea93a"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-enrage-0.png",
+        "bytes": 11555,
+        "sha256": "046f835d13757133c1d0b9a2c1cd3bcf2001fdddbe24f6e723caf82d6cc48991"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-enrage-1.png",
+        "bytes": 11565,
+        "sha256": "28deae76ed35ddc346a8a998179338007f32c87d7813ef56655dab34377bed86"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-hurt-0.png",
+        "bytes": 7565,
+        "sha256": "625b85dc483491051263d1473beddfcba3dfb5347dc998bf0b11050914a94dd1"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-hurt-1.png",
+        "bytes": 10098,
+        "sha256": "029226663354699c0c1bc8f0d53b08dc9ff754dd656f006b2d67c2b7dc667e09"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-idle-0.png",
+        "bytes": 11346,
+        "sha256": "40c6acef09dd70bbfbe77c16fa3c8451ae44b663ec60865ae05b3f361bfeb926"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-idle-1.png",
+        "bytes": 11340,
+        "sha256": "6559fd98ac68963adac10a7b4a8dc8a08a5029e9806dd69bd4758aab45fd0e89"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-idle-2.png",
+        "bytes": 11361,
+        "sha256": "6520ecd44fed92d9029e12420c1710325ee03c3c0bc6771b2d8f2259110626d7"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-idle-3.png",
+        "bytes": 11361,
+        "sha256": "6520ecd44fed92d9029e12420c1710325ee03c3c0bc6771b2d8f2259110626d7"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-idle-4.png",
+        "bytes": 11340,
+        "sha256": "6559fd98ac68963adac10a7b4a8dc8a08a5029e9806dd69bd4758aab45fd0e89"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-idle-5.png",
+        "bytes": 11346,
+        "sha256": "40c6acef09dd70bbfbe77c16fa3c8451ae44b663ec60865ae05b3f361bfeb926"
+      },
+      {
+        "path": "assets/pixel/boss-guardian-idle.png",
+        "bytes": 922,
+        "sha256": "765055a0235ed008a859974a90dfc05de8d69b3b405d5e764469525f38c7199c"
+      },
+      {
+        "path": "assets/pixel/boss-king-attack-0.png",
+        "bytes": 12656,
+        "sha256": "6127f69c4937b0edeced2c5557598f9bf21e5bdbd6dfe8687fc376887bf96ade"
+      },
+      {
+        "path": "assets/pixel/boss-king-attack-1.png",
+        "bytes": 12788,
+        "sha256": "35039258bd78f2d501fa6ef15311ff745401eac2c22c2f97bdaf2b08ea29a54d"
+      },
+      {
+        "path": "assets/pixel/boss-king-attack-2.png",
+        "bytes": 12704,
+        "sha256": "10f407119fd23163dd8d2b960c1e1a315038e1cc4b614332b742df2f58e1d9a7"
+      },
+      {
+        "path": "assets/pixel/boss-king-attack-3.png",
+        "bytes": 12734,
+        "sha256": "cafb3c4b0b60a081a249bd3341b87027f06d17dce97a21efd7bd7769a2638394"
+      },
+      {
+        "path": "assets/pixel/boss-king-attack.png",
+        "bytes": 1087,
+        "sha256": "8a165e6e815d5851b0542f02c89c42d1a72808a37964835c33d46d51090acb17"
+      },
+      {
+        "path": "assets/pixel/boss-king-breathe.png",
+        "bytes": 978,
+        "sha256": "1afee80ee78d1c268f00d993934578b252ceaf4abfe590c01c2f8eed7194ffc0"
+      },
+      {
+        "path": "assets/pixel/boss-king-enrage-0.png",
+        "bytes": 14317,
+        "sha256": "c33900bfcf9c7c5ed9cf42b23357d04bd0b1a9a04ac3a9cd1eb385bd23c7b394"
+      },
+      {
+        "path": "assets/pixel/boss-king-enrage-1.png",
+        "bytes": 14303,
+        "sha256": "fd05cd99b3c550d9503070ea011377b23aad8c1b60f2d2c98a0e753916e78484"
+      },
+      {
+        "path": "assets/pixel/boss-king-hurt-0.png",
+        "bytes": 8646,
+        "sha256": "a06e549e59646e477ef6144b8206cbccdcf912400c6c725efa876c0708d7bd37"
+      },
+      {
+        "path": "assets/pixel/boss-king-hurt-1.png",
+        "bytes": 10947,
+        "sha256": "5dab18d97ece63ad708ebc4b447b3a1ad81e51a75307053afa019be82b560cbc"
+      },
+      {
+        "path": "assets/pixel/boss-king-idle-0.png",
+        "bytes": 12624,
+        "sha256": "84cd027043f675da0bfec6ac30d4b2e609f1ea9b1c75d9be07bf0eef89609684"
+      },
+      {
+        "path": "assets/pixel/boss-king-idle-1.png",
+        "bytes": 12627,
+        "sha256": "e683b8f9c3f2c05deabc8a63496c93672e10a335e5237841f0ca80b90f8ce528"
+      },
+      {
+        "path": "assets/pixel/boss-king-idle-2.png",
+        "bytes": 12665,
+        "sha256": "9c8fe4c25cce088b644408f922405c42d37e14074d45116e06281fddeb430cfc"
+      },
+      {
+        "path": "assets/pixel/boss-king-idle-3.png",
+        "bytes": 12665,
+        "sha256": "9c8fe4c25cce088b644408f922405c42d37e14074d45116e06281fddeb430cfc"
+      },
+      {
+        "path": "assets/pixel/boss-king-idle-4.png",
+        "bytes": 12627,
+        "sha256": "e683b8f9c3f2c05deabc8a63496c93672e10a335e5237841f0ca80b90f8ce528"
+      },
+      {
+        "path": "assets/pixel/boss-king-idle-5.png",
+        "bytes": 12624,
+        "sha256": "84cd027043f675da0bfec6ac30d4b2e609f1ea9b1c75d9be07bf0eef89609684"
+      },
+      {
+        "path": "assets/pixel/boss-king-idle.png",
+        "bytes": 960,
+        "sha256": "74e8fe67e6104f1128c1369da80e063ae441524e74668f4765ba0b1a1d2bc9f3"
+      },
+      {
+        "path": "assets/pixel/boss-legend-attack-0.png",
+        "bytes": 14199,
+        "sha256": "9e4723d88ae4a1c1dbae359b72c1f02b701f43f1ce5cea7f619298471d2a55fc"
+      },
+      {
+        "path": "assets/pixel/boss-legend-attack-1.png",
+        "bytes": 14314,
+        "sha256": "bd6c36d2e12fc23e7f913716f2842bee9dd43559843e4893d8448cd9ada7dcb9"
+      },
+      {
+        "path": "assets/pixel/boss-legend-attack-2.png",
+        "bytes": 14406,
+        "sha256": "6d85b1538f6b938c0b7d91714efd0c55d68d528d3fbc4da34826816245e25409"
+      },
+      {
+        "path": "assets/pixel/boss-legend-attack-3.png",
+        "bytes": 14548,
+        "sha256": "ead17e4b52119e6ea8da7256b6629a6878c136adc29dffb06bd934acb6a23155"
+      },
+      {
+        "path": "assets/pixel/boss-legend-attack.png",
+        "bytes": 1119,
+        "sha256": "0a88dad9e9a050dd788f09afb8e0c3fc8e7ec4ee2c5d7e3766215967df411dd5"
+      },
+      {
+        "path": "assets/pixel/boss-legend-breathe.png",
+        "bytes": 988,
+        "sha256": "f4b641a477fc1c99458a4fa6c0e250f6443f09577acfd9d1be73e86c789823eb"
+      },
+      {
+        "path": "assets/pixel/boss-legend-enrage-0.png",
+        "bytes": 14504,
+        "sha256": "c9176bb15fa698e5ca3fbe21ea7dac304d711f6cd886ffe5991c987df97bf708"
+      },
+      {
+        "path": "assets/pixel/boss-legend-enrage-1.png",
+        "bytes": 14502,
+        "sha256": "56e355a280f986f08ff3a580ad15a790e665722a753562bb5cdafb6de0f44fd5"
+      },
+      {
+        "path": "assets/pixel/boss-legend-hurt-0.png",
+        "bytes": 13053,
+        "sha256": "b2628507fcb2b027f8b688c15714adcd01c8148bd07eea54337038207d4b3ef0"
+      },
+      {
+        "path": "assets/pixel/boss-legend-hurt-1.png",
+        "bytes": 14046,
+        "sha256": "3a81e9694c291d4bc8aab25173f01424cf0f0a00de0b4d44bdbc0c0a23d46703"
+      },
+      {
+        "path": "assets/pixel/boss-legend-idle-0.png",
+        "bytes": 14124,
+        "sha256": "757d061b77b10ebb926d6be68e1bd86243e753b8e517353855839276cea43db6"
+      },
+      {
+        "path": "assets/pixel/boss-legend-idle-1.png",
+        "bytes": 14372,
+        "sha256": "4f62ce986ef23ecaadc79260ef8636c21dd5df6edc300e5e62ea1bd792bc6ee1"
+      },
+      {
+        "path": "assets/pixel/boss-legend-idle-2.png",
+        "bytes": 14695,
+        "sha256": "6af00eede5cec29f37ebc6836cb08ea78bff512f10f358e803300f91e1385f59"
+      },
+      {
+        "path": "assets/pixel/boss-legend-idle-3.png",
+        "bytes": 14694,
+        "sha256": "77edbda75e7c5d13aec206c3f657524ec91424dcac0f2c028dd053d9ef69627b"
+      },
+      {
+        "path": "assets/pixel/boss-legend-idle-4.png",
+        "bytes": 14372,
+        "sha256": "4f62ce986ef23ecaadc79260ef8636c21dd5df6edc300e5e62ea1bd792bc6ee1"
+      },
+      {
+        "path": "assets/pixel/boss-legend-idle-5.png",
+        "bytes": 14131,
+        "sha256": "639379b65a589e4ac9bba9da848101130b5d24c30ba3d12172dacabe2efa9a00"
+      },
+      {
+        "path": "assets/pixel/boss-legend-idle.png",
+        "bytes": 971,
+        "sha256": "0bf832fb87bcb9e5a34e0f3890c07157abb465d65ccc78d41973e2c038a0d363"
+      },
+      {
+        "path": "assets/pixel/boss-magma-attack-0.png",
+        "bytes": 11355,
+        "sha256": "a10999d1d0b4f26646c6a6a8be615b072d476f35f97093be71f0a3f9ae369324"
+      },
+      {
+        "path": "assets/pixel/boss-magma-attack-1.png",
+        "bytes": 11407,
+        "sha256": "7a95ea8e692d9ed96ab6a4d802d06567292932119ca5e69d1ac01c37243880f9"
+      },
+      {
+        "path": "assets/pixel/boss-magma-attack-2.png",
+        "bytes": 11291,
+        "sha256": "add2e00dde1bca00b4d109fd5fc45212937c411c9723eaf6da2c76556d6fa6c0"
+      },
+      {
+        "path": "assets/pixel/boss-magma-attack-3.png",
+        "bytes": 11294,
+        "sha256": "7fe53f5591e1371ef9d3cbaefa33467b2d50d861f428c919b2348e47fccfceb7"
+      },
+      {
+        "path": "assets/pixel/boss-magma-attack.png",
+        "bytes": 1150,
+        "sha256": "d6fcf34e05e77c9ca04cb00d84fe1d5b8631bad011e48ea26764780aa5cf1d2e"
+      },
+      {
+        "path": "assets/pixel/boss-magma-breathe.png",
+        "bytes": 1087,
+        "sha256": "b5f1df5911264817e1057c67cb695af408e37ddaf3af6b042dfce6f999ba7d6e"
+      },
+      {
+        "path": "assets/pixel/boss-magma-enrage-0.png",
+        "bytes": 11399,
+        "sha256": "87449f3eb41286c189d5d1b132b5601027635362e90347db0a3b163a47a54a60"
+      },
+      {
+        "path": "assets/pixel/boss-magma-enrage-1.png",
+        "bytes": 11410,
+        "sha256": "c5950c993987282e737efff39e185483758dd6d58808b9b087497825b5bf1c48"
+      },
+      {
+        "path": "assets/pixel/boss-magma-hurt-0.png",
+        "bytes": 10600,
+        "sha256": "11a32b5371751e6c4992a909eee7fa4968b9e491f97bcb1dea88f5bf9c795353"
+      },
+      {
+        "path": "assets/pixel/boss-magma-hurt-1.png",
+        "bytes": 11151,
+        "sha256": "8ab3e2ca059056b038bf8f0f57958a8059fe1cc85a7f7f95b32ef0449f732f88"
+      },
+      {
+        "path": "assets/pixel/boss-magma-idle-0.png",
+        "bytes": 11230,
+        "sha256": "00c7f6dcb843c588e9f4e30bd9a9eba2ecad39262ca46ce194855ccc6f2e380b"
+      },
+      {
+        "path": "assets/pixel/boss-magma-idle-1.png",
+        "bytes": 11303,
+        "sha256": "c284c782104d52fe3c8ee165af418b15e3ab7bcc1fcfedcdbcf7e917de45c29f"
+      },
+      {
+        "path": "assets/pixel/boss-magma-idle-2.png",
+        "bytes": 11297,
+        "sha256": "d56a31b19c72ee7fe924cf08fd170b981b89996c4ac8d5e439f91d62d70f0072"
+      },
+      {
+        "path": "assets/pixel/boss-magma-idle-3.png",
+        "bytes": 11279,
+        "sha256": "1aa5c6797d48a8006652a079fdeb29597568712b0a461b26e80c3b3b6f1f06b7"
+      },
+      {
+        "path": "assets/pixel/boss-magma-idle-4.png",
+        "bytes": 11309,
+        "sha256": "0aa0124390a1ecb4d36c8871cf12fa03368c8fd42ed64ebdc193e63221fa5f7d"
+      },
+      {
+        "path": "assets/pixel/boss-magma-idle-5.png",
+        "bytes": 11322,
+        "sha256": "b7fb60be67b644891e22f907727835bdff5fda9ce8f9de47243b39e5776109b0"
+      },
+      {
+        "path": "assets/pixel/boss-magma-idle.png",
+        "bytes": 1085,
+        "sha256": "eea53b419aaa3a6ef9b8b1228c21c6e6095405dff8d978d47d23b05b46edc6ab"
+      },
+      {
+        "path": "assets/pixel/boss-master-attack-0.png",
+        "bytes": 11266,
+        "sha256": "02879d6f8b20d4a4b52ad790b627a28b18da809575241103d0e1233728aecf79"
+      },
+      {
+        "path": "assets/pixel/boss-master-attack-1.png",
+        "bytes": 11283,
+        "sha256": "934d153acc2c15579f61b0651535b06740abf4b98d430e240de2f22cbb8ecb83"
+      },
+      {
+        "path": "assets/pixel/boss-master-attack-2.png",
+        "bytes": 11248,
+        "sha256": "585da9464155d0f8c72dffff4749d22407621197917365d9c0370f12eaed1cac"
+      },
+      {
+        "path": "assets/pixel/boss-master-attack-3.png",
+        "bytes": 11138,
+        "sha256": "97cbbe1f53e6d96c500d0211bba23396cb3ebad00cf86d3da458560663b47e78"
+      },
+      {
+        "path": "assets/pixel/boss-master-attack.png",
+        "bytes": 1253,
+        "sha256": "4b65f263f2eca10464c9ae143d8550e67924bfa7548886a9707fceb5c4bf37c8"
+      },
+      {
+        "path": "assets/pixel/boss-master-breathe.png",
+        "bytes": 1171,
+        "sha256": "7b96e6d9b71049da8ab044ef9181ea1172bc877914bd8908d1fa3ce28a37cdca"
+      },
+      {
+        "path": "assets/pixel/boss-master-enrage-0.png",
+        "bytes": 10931,
+        "sha256": "7d02b3b0bec085e5774310c84e3e858e791fbec9c2067713d9c01ec909c80624"
+      },
+      {
+        "path": "assets/pixel/boss-master-enrage-1.png",
+        "bytes": 10903,
+        "sha256": "f26eebbeade3cc4c07c15311c68b3e5f73520d978146817606f1ed5df2b8e789"
+      },
+      {
+        "path": "assets/pixel/boss-master-hurt-0.png",
+        "bytes": 10346,
+        "sha256": "15779594418d0e0dae4c96ad35c5d213bc3f89c2dbd5fc2262dc0d3b9876a0ae"
+      },
+      {
+        "path": "assets/pixel/boss-master-hurt-1.png",
+        "bytes": 11006,
+        "sha256": "65d9758196f936519f384a5106321d20d07da6008c25aa4d6f46ff0bf0c587a4"
+      },
+      {
+        "path": "assets/pixel/boss-master-idle-0.png",
+        "bytes": 11160,
+        "sha256": "2876faa4a92cd7c8ca11ae6e66793cf121a7d91bebe0896599dabda721a7647b"
+      },
+      {
+        "path": "assets/pixel/boss-master-idle-1.png",
+        "bytes": 11234,
+        "sha256": "6ae51af16ccb0ce14941df73768b6ace49c3848a03be54b92371714d56eaf17e"
+      },
+      {
+        "path": "assets/pixel/boss-master-idle-2.png",
+        "bytes": 11245,
+        "sha256": "04da801969714f268ac09b20e6ec5bd64631fe7957c0527ae75d12575517971b"
+      },
+      {
+        "path": "assets/pixel/boss-master-idle-3.png",
+        "bytes": 11227,
+        "sha256": "afd6fbd99fa57cbf229f187cbcbda24c107b66c48cc4fa9e349b7d5fa551d44a"
+      },
+      {
+        "path": "assets/pixel/boss-master-idle-4.png",
+        "bytes": 11294,
+        "sha256": "f58848bdf3c0ec6099f1244e0d361cc194b645d28ab9fdaa779b3ee9bcb6011c"
+      },
+      {
+        "path": "assets/pixel/boss-master-idle-5.png",
+        "bytes": 11106,
+        "sha256": "cbc64f64c08f1f1ba55452f69b25bcc3abe649b3af45a971dfe651bf25da0292"
+      },
+      {
+        "path": "assets/pixel/boss-master-idle.png",
+        "bytes": 1170,
+        "sha256": "add8ff1435d7da866d689b39771444f8fe8ccdb36cd93ab1f397ea661038cdbc"
+      },
+      {
+        "path": "assets/pixel/boss-mini-attack-0.png",
+        "bytes": 11480,
+        "sha256": "a2c3c2437063584e2cb469ca0484936ed1e4f71f314600c21adab9710eb738c0"
+      },
+      {
+        "path": "assets/pixel/boss-mini-attack-1.png",
+        "bytes": 11518,
+        "sha256": "3ea43cfcddb2795456c8632ad6ee77d8c1c5d423f18c47605b8e35244e2721f6"
+      },
+      {
+        "path": "assets/pixel/boss-mini-attack-2.png",
+        "bytes": 11102,
+        "sha256": "9ec6d76fc6e85f5002f39e6bd3697f28bb351f0d22d8ff51ed2ee56782385796"
+      },
+      {
+        "path": "assets/pixel/boss-mini-attack-3.png",
+        "bytes": 11169,
+        "sha256": "59d210110015911acf6fa731a46a7315b521c00594b88f374b324fde5a2a3b3d"
+      },
+      {
+        "path": "assets/pixel/boss-mini-attack.png",
+        "bytes": 951,
+        "sha256": "babdae927eab28c3ef0d56699220033c055e179929dd49157bbdf46ec4215599"
+      },
+      {
+        "path": "assets/pixel/boss-mini-breathe.png",
+        "bytes": 855,
+        "sha256": "a11f2728513bfe86b198c532e1c833cc7e93b056bed50c89e45bcfda39cf1c0d"
+      },
+      {
+        "path": "assets/pixel/boss-mini-enrage-0.png",
+        "bytes": 11725,
+        "sha256": "61032d96c718c285f9c46633e4678a007722550024896faf5b1ff07f0e3374d7"
+      },
+      {
+        "path": "assets/pixel/boss-mini-enrage-1.png",
+        "bytes": 11800,
+        "sha256": "eb53eea8fff0ffd00c9fba65f5310329adc4b524d00a216d36cd6998b87d9f9f"
+      },
+      {
+        "path": "assets/pixel/boss-mini-hurt-0.png",
+        "bytes": 7836,
+        "sha256": "e9db44ddda19850bc2d08ba519df85778e915e418413262959b1f7606aed7942"
+      },
+      {
+        "path": "assets/pixel/boss-mini-hurt-1.png",
+        "bytes": 10760,
+        "sha256": "a84eb0d6276c31ec90df2110ca98a549c1e12431d266960aadae93e89340ab87"
+      },
+      {
+        "path": "assets/pixel/boss-mini-idle-0.png",
+        "bytes": 12041,
+        "sha256": "b83102aaa5e0c3447b53940057a0a51ce0d3a75e5dd04d08840ef6885d842181"
+      },
+      {
+        "path": "assets/pixel/boss-mini-idle-1.png",
+        "bytes": 12023,
+        "sha256": "2c767afefb081a3bc84ee99bd185119f4dec9bb58dc85dd982105a47c6f95aa4"
+      },
+      {
+        "path": "assets/pixel/boss-mini-idle-2.png",
+        "bytes": 11631,
+        "sha256": "af14aa095e54e97cab8afe0cc1e5c782ea11d5baec477ec649b56c04b8cb80ce"
+      },
+      {
+        "path": "assets/pixel/boss-mini-idle-3.png",
+        "bytes": 11631,
+        "sha256": "af14aa095e54e97cab8afe0cc1e5c782ea11d5baec477ec649b56c04b8cb80ce"
+      },
+      {
+        "path": "assets/pixel/boss-mini-idle-4.png",
+        "bytes": 12023,
+        "sha256": "2c767afefb081a3bc84ee99bd185119f4dec9bb58dc85dd982105a47c6f95aa4"
+      },
+      {
+        "path": "assets/pixel/boss-mini-idle-5.png",
+        "bytes": 12041,
+        "sha256": "b83102aaa5e0c3447b53940057a0a51ce0d3a75e5dd04d08840ef6885d842181"
+      },
+      {
+        "path": "assets/pixel/boss-mini-idle.png",
+        "bytes": 853,
+        "sha256": "9e4c654bcc0f9ccc458e16a9f3ae9cd2f4f2297512d253da908fb598b3c4e667"
+      },
+      {
+        "path": "assets/pixel/boss-monthly.png",
+        "bytes": 13615,
+        "sha256": "f02cb813c49185fb65e755dc764a06dc18f759c0e6328ea76995f45d0827ee91"
+      },
+      {
+        "path": "assets/pixel/boss-myth-attack-0.png",
+        "bytes": 19088,
+        "sha256": "2ed56447f32c157f473152cd88e5d8719b2c26d8c79143160a5c1c6b08f343e2"
+      },
+      {
+        "path": "assets/pixel/boss-myth-attack-1.png",
+        "bytes": 19227,
+        "sha256": "7aef904d0832468ac1431c62e077a54af074f6ea8bb0c007fd25f785557db12f"
+      },
+      {
+        "path": "assets/pixel/boss-myth-attack-2.png",
+        "bytes": 19103,
+        "sha256": "569ffa86ee60d91f2a1f8729d04c57110c1858a045ac2f1d91795536a3587390"
+      },
+      {
+        "path": "assets/pixel/boss-myth-attack-3.png",
+        "bytes": 18816,
+        "sha256": "8e59adf93f34c61a8151084f7dfee9dbcd3230473ff43069a6bfaa790fa534fb"
+      },
+      {
+        "path": "assets/pixel/boss-myth-attack.png",
+        "bytes": 1313,
+        "sha256": "5babd651cf6d08dd8026872e66fc8a0e330b8a6adfeee49ffd8e7c292b1dc6fc"
+      },
+      {
+        "path": "assets/pixel/boss-myth-breathe.png",
+        "bytes": 1196,
+        "sha256": "7f4d16b475eb407646f2318a713b6efeacd39c33da7fbdf29fd520a3f6e60d35"
+      },
+      {
+        "path": "assets/pixel/boss-myth-enrage-0.png",
+        "bytes": 19774,
+        "sha256": "df2e3de16f281727f39e54aab62adb8a55015ff103f06edafabb6bdcc69097e9"
+      },
+      {
+        "path": "assets/pixel/boss-myth-enrage-1.png",
+        "bytes": 19783,
+        "sha256": "9dbf09a25af04e6fc7d1719d119df81ef661993bd4168b2ec58f14352b17bc63"
+      },
+      {
+        "path": "assets/pixel/boss-myth-hurt-0.png",
+        "bytes": 12705,
+        "sha256": "dda5730ed37c76799dc0dde5d1912277ac70025f6eb8b264813ca285a19ab435"
+      },
+      {
+        "path": "assets/pixel/boss-myth-hurt-1.png",
+        "bytes": 16461,
+        "sha256": "b57da21699ebea80e7f7681068d93fd7970c8635098c51af17a88d7183db6558"
+      },
+      {
+        "path": "assets/pixel/boss-myth-idle-0.png",
+        "bytes": 19175,
+        "sha256": "0cb888e2fe86279bcfa02d7defdde47f1e8487fc071bb0f5e7b3f18e0118470a"
+      },
+      {
+        "path": "assets/pixel/boss-myth-idle-1.png",
+        "bytes": 19186,
+        "sha256": "ba6f26f1bd34b4a9ae9262831340235e9ada941e20e1ecbdd9f8f0e6a8f32683"
+      },
+      {
+        "path": "assets/pixel/boss-myth-idle-2.png",
+        "bytes": 19176,
+        "sha256": "f9d355733e61f73fc496965120664e8a392c02ee2abee291f88ab66a103f0328"
+      },
+      {
+        "path": "assets/pixel/boss-myth-idle-3.png",
+        "bytes": 19176,
+        "sha256": "f9d355733e61f73fc496965120664e8a392c02ee2abee291f88ab66a103f0328"
+      },
+      {
+        "path": "assets/pixel/boss-myth-idle-4.png",
+        "bytes": 19186,
+        "sha256": "ba6f26f1bd34b4a9ae9262831340235e9ada941e20e1ecbdd9f8f0e6a8f32683"
+      },
+      {
+        "path": "assets/pixel/boss-myth-idle-5.png",
+        "bytes": 19175,
+        "sha256": "0cb888e2fe86279bcfa02d7defdde47f1e8487fc071bb0f5e7b3f18e0118470a"
+      },
+      {
+        "path": "assets/pixel/boss-myth-idle.png",
+        "bytes": 1150,
+        "sha256": "8795363795a56c6f0dcddee28af2ea8b6c9b84defc761f3b3c59de11b587e86d"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-attack-0.png",
+        "bytes": 8055,
+        "sha256": "0213245d0c9e75e7f75216e6c2e40a33d384444982883f728168ca70225ae284"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-attack-1.png",
+        "bytes": 8150,
+        "sha256": "45f36fce1b748bd02faf9b09ef94ae95fca5784b7bf466594292b5eee0cbe1e3"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-attack-2.png",
+        "bytes": 8288,
+        "sha256": "4b73bbf276e52fd9ab52785558799abf7dc7d90bd67d8a6523bf14c901cb4f66"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-attack-3.png",
+        "bytes": 8251,
+        "sha256": "a9df34724550c949834f91117bb1a48c8a0de9f51262893bffac95c0ea885153"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-attack.png",
+        "bytes": 1454,
+        "sha256": "d4145512d6f84c4ef1774d74db9a9fcb9623b92aaa949317fa534b3d68026e7f"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-breathe.png",
+        "bytes": 1349,
+        "sha256": "ec262fa774e37d1807840847d9b1cc641c9d76bbd0a65aaed85bb107ab13515a"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-enrage-0.png",
+        "bytes": 8093,
+        "sha256": "8868242affdbcbde736d7bb11642237e19c931baa2f79c768e483fb2e5f092d2"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-enrage-1.png",
+        "bytes": 8189,
+        "sha256": "f278683d62d1ce41544cf0418c9c1267c62378c36ee1c69509d9acabeb6b7b6e"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-hurt-0.png",
+        "bytes": 7766,
+        "sha256": "029e19bad620a0bda048d9339de64dc631a33b5b0a113f75074a75659c156271"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-hurt-1.png",
+        "bytes": 7960,
+        "sha256": "fc81844abf5b3ba49732771194c9b18656f960afaa046382bc2277369b84b8b1"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-idle-0.png",
+        "bytes": 7933,
+        "sha256": "2c6ebaa789e47eaa56a9322554da07a2513acf05ac935a65360cc777ed699cf5"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-idle-1.png",
+        "bytes": 8105,
+        "sha256": "ddf25caf29cd061383cfbdf5668de3bd0784dd78554cd3b7c43c009091edf8a7"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-idle-2.png",
+        "bytes": 8167,
+        "sha256": "8c7860ebecb6914ce21dfcb486f092a8b8f4bf5750ade2788dc3acfb7f784728"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-idle-3.png",
+        "bytes": 8174,
+        "sha256": "902f8563c4a74756e42745506af3e9523c8451186927accb4e079367ae22476c"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-idle-4.png",
+        "bytes": 8125,
+        "sha256": "b594296fdbfa82dfd568d39743414ba9ed471fec652c3e4d345fd7135481080b"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-idle-5.png",
+        "bytes": 8007,
+        "sha256": "ae688f708edc0ac11cb8acc63319f127c5700c20ba6aee1d8c24bc55411d0dcf"
+      },
+      {
+        "path": "assets/pixel/boss-nightmare-idle.png",
+        "bytes": 1370,
+        "sha256": "9731f790427dfb094661aeb78b3024eef144e20e7511347b3a11a75f06aa7c10"
+      },
+      {
+        "path": "assets/pixel/boss-shard-attack-0.png",
+        "bytes": 13774,
+        "sha256": "efab211c99e933e72133800599e27c29c7a0dfc1be709211083e9f9a52d2674c"
+      },
+      {
+        "path": "assets/pixel/boss-shard-attack-1.png",
+        "bytes": 13853,
+        "sha256": "8da93b1aa6be576b1abe3a1a2d78a3d2e3377f14f04609441572bc16885fda38"
+      },
+      {
+        "path": "assets/pixel/boss-shard-attack-2.png",
+        "bytes": 13891,
+        "sha256": "80073201cc709730a0a42aebd15fddcbadac5f545196cb0d29201827b95f3535"
+      },
+      {
+        "path": "assets/pixel/boss-shard-attack-3.png",
+        "bytes": 13883,
+        "sha256": "1af8c9b0ce792c424351a87706a255a3e6cd672299a7c02e86d639f0e01287a1"
+      },
+      {
+        "path": "assets/pixel/boss-shard-attack.png",
+        "bytes": 1037,
+        "sha256": "b93c34062062eaef1fa1df7a74b1fc155d1b7c703ed63a4d2c1541462a415b82"
+      },
+      {
+        "path": "assets/pixel/boss-shard-breathe.png",
+        "bytes": 1017,
+        "sha256": "26d4bc72fb0ada1aa4f18f821aedee867edc44302493cb4881e633d318b7bb4b"
+      },
+      {
+        "path": "assets/pixel/boss-shard-enrage-0.png",
+        "bytes": 13800,
+        "sha256": "5206cebdfa8988dbb1aedc19546b125b47d62d0ad65cafb08e9296b4c0f6b404"
+      },
+      {
+        "path": "assets/pixel/boss-shard-enrage-1.png",
+        "bytes": 13820,
+        "sha256": "af14132987f98de669458a216e2581ec65c68eec91296477317d76e2fe7c73df"
+      },
+      {
+        "path": "assets/pixel/boss-shard-hurt-0.png",
+        "bytes": 13076,
+        "sha256": "126c41d166a15bdc780fb3c27da34f93f1d39b67923cd876470ebc19682e2e37"
+      },
+      {
+        "path": "assets/pixel/boss-shard-hurt-1.png",
+        "bytes": 13568,
+        "sha256": "2dc9be12f74e19cd0c3824e85044cd80dd13612d85bb6822ce1f55f0c73911b1"
+      },
+      {
+        "path": "assets/pixel/boss-shard-idle-0.png",
+        "bytes": 13695,
+        "sha256": "c2dfc2c6096972d288e5f766539c7336ecb873c7d7d5456a5fc98078dd9b5404"
+      },
+      {
+        "path": "assets/pixel/boss-shard-idle-1.png",
+        "bytes": 13853,
+        "sha256": "8967bb9bfdc5340d1cfb7b7864fe7afa577915bf08bf0f68a773125b60cfb9cd"
+      },
+      {
+        "path": "assets/pixel/boss-shard-idle-2.png",
+        "bytes": 13936,
+        "sha256": "25c29e31fb7c64a187e61420cba4f7d597d28dc4d38d66323bb7270d12f529ed"
+      },
+      {
+        "path": "assets/pixel/boss-shard-idle-3.png",
+        "bytes": 13864,
+        "sha256": "86aa1c7e14a3728fcdc860c23848d7a90b1aacd065a5b0850c13b854629e3066"
+      },
+      {
+        "path": "assets/pixel/boss-shard-idle-4.png",
+        "bytes": 13802,
+        "sha256": "bfeed03a9886f0558b19efd8e964cef6f96b40dfd2eb1cbc7d1119571f0e9f91"
+      },
+      {
+        "path": "assets/pixel/boss-shard-idle-5.png",
+        "bytes": 13751,
+        "sha256": "f856409f70441e605db3707374be2e7b9cd3077127934d39ca95b52104a2187d"
+      },
+      {
+        "path": "assets/pixel/boss-shard-idle.png",
+        "bytes": 992,
+        "sha256": "c48ce208d2281181cb8c7247f778327bb727fff871e9dde881b8f16bcf9a8e6d"
+      },
+      {
+        "path": "assets/pixel/boss-sky-attack-0.png",
+        "bytes": 15776,
+        "sha256": "eacf45daa8d8d1c58180b2d195d83058b87b92ff0e36f76ad89e66098e5d46b7"
+      },
+      {
+        "path": "assets/pixel/boss-sky-attack-1.png",
+        "bytes": 15936,
+        "sha256": "5d1d8b159f0561193c7179520162e6f4f0036aedb39a39d76f9b556735589601"
+      },
+      {
+        "path": "assets/pixel/boss-sky-attack-2.png",
+        "bytes": 15914,
+        "sha256": "b5f284992ba0d3cc21075f403719e71e008730ea2b931ee4742e29842123eda4"
+      },
+      {
+        "path": "assets/pixel/boss-sky-attack-3.png",
+        "bytes": 15945,
+        "sha256": "24ae544892176c3f4d7f02cd1e5a9b1c94080e782364cade8630cc03de64bcff"
+      },
+      {
+        "path": "assets/pixel/boss-sky-attack.png",
+        "bytes": 1252,
+        "sha256": "ccaed5505e5dc493c65242ed2c7f607846ea3b71f470971595da488127c594f3"
+      },
+      {
+        "path": "assets/pixel/boss-sky-breathe.png",
+        "bytes": 1136,
+        "sha256": "a5d55e6790d8cb252cc48a1760297e16259cb36fa47c03b4f1935cce8927d7ba"
+      },
+      {
+        "path": "assets/pixel/boss-sky-enrage-0.png",
+        "bytes": 15822,
+        "sha256": "f5694809de66717bb61a317b7cd3685d3ccc183096799f86672e55a6c12a332c"
+      },
+      {
+        "path": "assets/pixel/boss-sky-enrage-1.png",
+        "bytes": 15863,
+        "sha256": "f75cd438e73e1544acbda3fdd80e496c01fa55b0ac88d13b49aff3c6ee1bc2a3"
+      },
+      {
+        "path": "assets/pixel/boss-sky-hurt-0.png",
+        "bytes": 14575,
+        "sha256": "f9df8ee92f341bcf375b66bf68b02c4515b196639dca66085abc79bb304b57e9"
+      },
+      {
+        "path": "assets/pixel/boss-sky-hurt-1.png",
+        "bytes": 15566,
+        "sha256": "77a0a2999dc65807a69442fde017a30521fcbfd9c371b56dfa0afb7e9a4ef668"
+      },
+      {
+        "path": "assets/pixel/boss-sky-idle-0.png",
+        "bytes": 15855,
+        "sha256": "879acc2d8700e3f8099ed602a94ce9e95aecba2c08a14c61073f35bfa760e908"
+      },
+      {
+        "path": "assets/pixel/boss-sky-idle-1.png",
+        "bytes": 15914,
+        "sha256": "e1cd411c27319777912e124bb30ccb110a9b3db3437e318d1a99ff1b44e29bd3"
+      },
+      {
+        "path": "assets/pixel/boss-sky-idle-2.png",
+        "bytes": 15977,
+        "sha256": "6cda6e4df00cfb5f93736f6ca332d86e13e08f10e2a5777a5e705d91fa6ce418"
+      },
+      {
+        "path": "assets/pixel/boss-sky-idle-3.png",
+        "bytes": 16014,
+        "sha256": "fc2953db26f45f42632d95acf47da1577aa4160f09424838180f83dd947e46f3"
+      },
+      {
+        "path": "assets/pixel/boss-sky-idle-4.png",
+        "bytes": 15844,
+        "sha256": "14a4021c827a7ab8fb0b57b745c8eb6c18e462a392a467f19feb8b359e8228c5"
+      },
+      {
+        "path": "assets/pixel/boss-sky-idle-5.png",
+        "bytes": 15846,
+        "sha256": "6e595d8b167ade917de4fb88f52f3cfb62db353fd0c1995f4e96eb953080ec86"
+      },
+      {
+        "path": "assets/pixel/boss-sky-idle.png",
+        "bytes": 1136,
+        "sha256": "47aa054e70eb875fe7b134f301db3f2b3f528026133f0051a461226ffc076cba"
+      },
+      {
+        "path": "assets/pixel/boss-stage.png",
+        "bytes": 11346,
+        "sha256": "40c6acef09dd70bbfbe77c16fa3c8451ae44b663ec60865ae05b3f361bfeb926"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-attack-0.png",
+        "bytes": 15212,
+        "sha256": "3483e1f7c4612e15c95a0db719faf508bbd28df307778487d90412e760afe3b1"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-attack-1.png",
+        "bytes": 15194,
+        "sha256": "fb01939518f74e282e167b64dad83dd5c650a36ba1727d9d314dce77ba265234"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-attack-2.png",
+        "bytes": 15336,
+        "sha256": "2091513a1b249f988b8ec52094b16f753fb16b11ddee049d56468bcfa12ac98d"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-attack-3.png",
+        "bytes": 15165,
+        "sha256": "42e35790213bd6c80379b70aa541d6afebd9d6b22fbbe55a91e06183114c2dfe"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-attack.png",
+        "bytes": 1142,
+        "sha256": "9e170ff5e6cf3ba794605414f7df52df1205038c24fa242af0979f3099d1f186"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-breathe.png",
+        "bytes": 1124,
+        "sha256": "b34e2232321e8bcbf00c1aaebf59d73fbbe325e2723ce9285b58b296d3580830"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-enrage-0.png",
+        "bytes": 15261,
+        "sha256": "d88be9d8d69fa1c44b06f5f6ee8fe2bd5d96cef78a18662fbf827a23da4c095a"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-enrage-1.png",
+        "bytes": 15260,
+        "sha256": "9b00310a947dff37a1708eaaf5ee255581a75fea42465a1e4f6707630115aa12"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-hurt-0.png",
+        "bytes": 14236,
+        "sha256": "d404e7fc0c6286cde30a5daa834f85b605b541303dcd50e23081c56335d67672"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-hurt-1.png",
+        "bytes": 15086,
+        "sha256": "2f7e9498d4254950bb7decdaacb4d58aae0c99056389b74421ea584bd0e8083f"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-idle-0.png",
+        "bytes": 14975,
+        "sha256": "fb2744f3d2c2883dbfd06b3da1783a3c257993edfe68efccdb9bb61573b23f1f"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-idle-1.png",
+        "bytes": 15199,
+        "sha256": "d8ec3a7d245b7c7e6eefc2efc8d179a43d26071429ff1448c1a9ae546bf9cca6"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-idle-2.png",
+        "bytes": 15318,
+        "sha256": "a740fbdd988a8cd5f3cdd7e9da2ebda0086aadd252d185ea43d0e6a99b6c6002"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-idle-3.png",
+        "bytes": 15228,
+        "sha256": "635be977bdb5ed3e70c846b5d91a8a852cf922fea6eeb8e3b338151692fb62de"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-idle-4.png",
+        "bytes": 15154,
+        "sha256": "04f09f08a828d721140b07ca8ae54558ecb0a92ed22359a92f16035f2e0f712a"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-idle-5.png",
+        "bytes": 15106,
+        "sha256": "c1dfe04e669eda6027302cbd4ee2963da209899bf5753731d6725052ffa830ba"
+      },
+      {
+        "path": "assets/pixel/boss-stardust-idle.png",
+        "bytes": 1083,
+        "sha256": "61539d24c5951b8f86358c1d254074c1f50c460574855844b9422f1f246a1dfb"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-attack-0.png",
+        "bytes": 19766,
+        "sha256": "18fc05db1ca0a3b09bd79b00bfe39a1f92cff016d463416afdd2324efc71d6df"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-attack-1.png",
+        "bytes": 19890,
+        "sha256": "5e46edb83d0bbcade23aa49696b14d46ee303b882bff109bd2c50dbdebb5c36c"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-attack-2.png",
+        "bytes": 19970,
+        "sha256": "dcbf5689f9d05419f34cc4ffd085651c26407077bbc724fd3d663330affee8be"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-attack-3.png",
+        "bytes": 19937,
+        "sha256": "d650bb436d551c1a6fe607c0284360abe4431d369960b4ef6add543fc61d647c"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-attack.png",
+        "bytes": 1127,
+        "sha256": "6c3fc7eb30b4124c15d33755f35bcfc53ca7cbabde75c0c1f37990dc3e3483a7"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-breathe.png",
+        "bytes": 1041,
+        "sha256": "fffe7e34415a27e25e5a76df465f0a6455d62b528742f510cf5e7d28e836a271"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-enrage-0.png",
+        "bytes": 20150,
+        "sha256": "b87c85e492323bdbe9dd1342d7d2f581db0856a34294972c0170fe8b39556665"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-enrage-1.png",
+        "bytes": 20064,
+        "sha256": "b82b61fd4b38a0529b95468033fc5a8249407f006b6aebbb78f836a7e695590e"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-hurt-0.png",
+        "bytes": 18339,
+        "sha256": "925e4620996d4c8afecd054dfa14bbc679ebafaed5c75cc1efeefb853888bd38"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-hurt-1.png",
+        "bytes": 19747,
+        "sha256": "c74f97f00b9a1b843d529c7dce26e22ff61a3a668c45a2bb75c0fe10b3186f23"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-idle-0.png",
+        "bytes": 19802,
+        "sha256": "001b3d8801e294d68ef7845af626526abfa8043e67a61dc141e84fffb0d72534"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-idle-1.png",
+        "bytes": 19948,
+        "sha256": "3332c26ffb1878827f7c0d570c00ab13642e3f42873f4dd208dc4c39ee3a70fa"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-idle-2.png",
+        "bytes": 20024,
+        "sha256": "50ff6ee96ed0b0712ded0c520901dd9b8af4fcc970b1019353fb8ed855f8c12c"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-idle-3.png",
+        "bytes": 19924,
+        "sha256": "ad95d7297ccc35ee1ec3a9316b8cdd895df7c2c4081e0557f1b1acb7a68a4e57"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-idle-4.png",
+        "bytes": 19985,
+        "sha256": "0eb18e481c1ce65ed3a278b80a5e70a15b1801a514d1ba607cef4fabaad111ac"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-idle-5.png",
+        "bytes": 19813,
+        "sha256": "9264d589197feb2f5aeca96ce940a74d6ba0969432b70094e839385144958fdc"
+      },
+      {
+        "path": "assets/pixel/boss-thunder-idle.png",
+        "bytes": 1024,
+        "sha256": "0ab5e86c00a40b448e945500b8f09d0a4f1b4be21c435b88e1640e877218e4ca"
+      },
+      {
+        "path": "assets/pixel/boss-void-attack-0.png",
+        "bytes": 7194,
+        "sha256": "23419497a572507781bf7a934865f9ccd943543b1691aed83d4fcfe2114ede47"
+      },
+      {
+        "path": "assets/pixel/boss-void-attack-1.png",
+        "bytes": 7389,
+        "sha256": "0f70617a9d9d4edbde720fd4f0932520042d79a88fe960a658f6bc5664ddfa92"
+      },
+      {
+        "path": "assets/pixel/boss-void-attack-2.png",
+        "bytes": 7347,
+        "sha256": "9ae18efa3ebc8d2a45a8c7e504c032c6d13e516a5c8725702e11f3e9f179e851"
+      },
+      {
+        "path": "assets/pixel/boss-void-attack-3.png",
+        "bytes": 7559,
+        "sha256": "552c506d20036f72555c86c5680cd90e49e040dbfc2799f3a24af9c8d65a9c23"
+      },
+      {
+        "path": "assets/pixel/boss-void-attack.png",
+        "bytes": 1304,
+        "sha256": "ff382561a02ed88823a55e2dfe3ffb31e487f00b1b004c0c7b70850f546d35a3"
+      },
+      {
+        "path": "assets/pixel/boss-void-breathe.png",
+        "bytes": 1167,
+        "sha256": "220bb616e3740d8f89357236ad2f3b438369ada86ffe2f51b3333d86d8b3bd54"
+      },
+      {
+        "path": "assets/pixel/boss-void-enrage-0.png",
+        "bytes": 7398,
+        "sha256": "a3505b3d1a9b7ff1df8d00107c39a3475a5f5eb265d795ca3fd851d29c3dee04"
+      },
+      {
+        "path": "assets/pixel/boss-void-enrage-1.png",
+        "bytes": 7418,
+        "sha256": "d50a48b2451479cc0b810dbb167e17e46d3071925bdfe3d851d60ac8bc178ec9"
+      },
+      {
+        "path": "assets/pixel/boss-void-hurt-0.png",
+        "bytes": 6897,
+        "sha256": "8cf9c865c700a4edc8b9bb5b2f627afb32de08588f34682e0b08fb5abe76b59c"
+      },
+      {
+        "path": "assets/pixel/boss-void-hurt-1.png",
+        "bytes": 7094,
+        "sha256": "df3e393dfab5eecdc8d6fbe225a58b2a1421cf37e79d4cbe2d085d55af8d164b"
+      },
+      {
+        "path": "assets/pixel/boss-void-idle-0.png",
+        "bytes": 7127,
+        "sha256": "6a088e24aedae907da966f560357139187cb20d05cd2be1b1ac057f45ace4d4c"
+      },
+      {
+        "path": "assets/pixel/boss-void-idle-1.png",
+        "bytes": 7349,
+        "sha256": "f83a371e79eacfa22f99aa3a871c4b551b8bbdf4f7072c88dc16ebd270ee0a82"
+      },
+      {
+        "path": "assets/pixel/boss-void-idle-2.png",
+        "bytes": 7648,
+        "sha256": "73cb428ba6d9b454b6a35672c09b2f11a440cf5d7ef45a5de9071aec4da6ad8b"
+      },
+      {
+        "path": "assets/pixel/boss-void-idle-3.png",
+        "bytes": 7634,
+        "sha256": "2afad92012e390cffccc503904e367996d2a003e0ea618f7c9501ff001d6bc5b"
+      },
+      {
+        "path": "assets/pixel/boss-void-idle-4.png",
+        "bytes": 7349,
+        "sha256": "f83a371e79eacfa22f99aa3a871c4b551b8bbdf4f7072c88dc16ebd270ee0a82"
+      },
+      {
+        "path": "assets/pixel/boss-void-idle-5.png",
+        "bytes": 7120,
+        "sha256": "7f653f6e7618047f7b3b248c31c72a5ce3e411ee2c102d03f79b0e4b625d6305"
+      },
+      {
+        "path": "assets/pixel/boss-void-idle.png",
+        "bytes": 1136,
+        "sha256": "dca6f8f15def050865768dcbc92322ea366a3b39149fa7a55a1c8f1c57f10ac6"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-attack-0.png",
+        "bytes": 9138,
+        "sha256": "81ae840c2797ad66f18f89397f7ca3a14ee5d96d81a82ed8a37ccad8837c5613"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-attack-1.png",
+        "bytes": 9155,
+        "sha256": "1f5b7460b7dcbd0750fc39a94f58677bbc72874fe198d1a1f904961d96b68ae8"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-attack-2.png",
+        "bytes": 9244,
+        "sha256": "49a7e635e5817f696f5fa317caf5e66c29b7415ae1ae693fea7cb0cd9286f272"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-attack-3.png",
+        "bytes": 9444,
+        "sha256": "98b19f6cda22cf035cda893ac32cdf547bde9a6f18aa7067b649c8cf47e0d3c2"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-attack.png",
+        "bytes": 1045,
+        "sha256": "12d61ca27dc5f80f0b3024a6f0fef58ab8e1564ae6ec0e56a5558e17e0433640"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-breathe.png",
+        "bytes": 928,
+        "sha256": "0e325f8636833a9d2cca80b401a7746635a0aec7798d97d4f03146cfbc1cce18"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-enrage-0.png",
+        "bytes": 9396,
+        "sha256": "2fa0bad233ae05af8ef3fc87d99865e0a649e83b1e8c1f7c8c8cc785a61054c6"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-enrage-1.png",
+        "bytes": 9318,
+        "sha256": "ba18398d95ff8434ec7762cbe2ead0466de61f3795fa18c362af6cc94ae61307"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-hurt-0.png",
+        "bytes": 8482,
+        "sha256": "fc874899073ec4324dd61e923211ac89a24929700af4cc4f41407299599283b5"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-hurt-1.png",
+        "bytes": 8944,
+        "sha256": "116401f999966d9c3b0b97eb6535cc21385462eee2a42472811f18a61d07404f"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-idle-0.png",
+        "bytes": 9044,
+        "sha256": "017600e94336c62ce112042be9177795e96c5c5ccde5cf3ed755a8d56c1280fe"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-idle-1.png",
+        "bytes": 9183,
+        "sha256": "d4284be513c58664cbc1aba8d794f72619ce0bc7c18ca7d195cb521e565c1513"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-idle-2.png",
+        "bytes": 9241,
+        "sha256": "a5d971a1cb88a86a338e7275ce368d518bcc6cf40d5a80d5aaad488ce567d567"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-idle-3.png",
+        "bytes": 9236,
+        "sha256": "8cee78fcabcb77b063b55e5577dcb194ceb00684df0175e77ab635c3df093e24"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-idle-4.png",
+        "bytes": 9183,
+        "sha256": "d4284be513c58664cbc1aba8d794f72619ce0bc7c18ca7d195cb521e565c1513"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-idle-5.png",
+        "bytes": 9054,
+        "sha256": "14ed65655ed03e53ce376ec2c05303624bdc35ae20a688f6bd201ced39c707d9"
+      },
+      {
+        "path": "assets/pixel/boss-warlord-idle.png",
+        "bytes": 908,
+        "sha256": "dac6918390ec0d53abbb18177ad479decc8ed0cb6f5429d900130a5565252d9d"
+      },
+      {
+        "path": "assets/pixel/briefcase.png",
+        "bytes": 210,
+        "sha256": "d855bdf164c49dcc6bbb1a33c75bca575876cd8b717b34c5229212d52f1e0c6f"
+      },
+      {
+        "path": "assets/pixel/cap.png",
+        "bytes": 248,
+        "sha256": "1000a0300061807ab1fe30803feb165b480a959cc2b9857492da0cf1e4bc5200"
+      },
+      {
+        "path": "assets/pixel/check.png",
+        "bytes": 149,
+        "sha256": "5302fe532652d53a4e662050f6a4070c29ba576619a105f0a78caf83053d0472"
+      },
+      {
+        "path": "assets/pixel/code.png",
+        "bytes": 162,
+        "sha256": "ad25e55746a8d673714d37f1dbc4d5e18e687c6fc07871e5fc80c57c86a6ca67"
+      },
+      {
+        "path": "assets/pixel/coin.png",
+        "bytes": 355,
+        "sha256": "8bfbd84defeddec637810255c0afd73f73f74522875e52e45e08d32e5227f747"
+      },
+      {
+        "path": "assets/pixel/crown.png",
+        "bytes": 592,
+        "sha256": "c12143fad9d8ff5c94e9f649271524491f76da3165422de635ef7eda4fb9ce81"
+      },
+      {
+        "path": "assets/pixel/cube.png",
+        "bytes": 209,
+        "sha256": "adad66e15e9986f4252b8daa8fa00699a7d4562ec00de39cd5ec083a4652dd76"
+      },
+      {
+        "path": "assets/pixel/flask.png",
+        "bytes": 333,
+        "sha256": "91d5dc91afdabf76bae5d61a4c43e928f2c9abb5800ada9f1cbc310c92c0f9e8"
+      },
+      {
+        "path": "assets/pixel/gamepad.png",
+        "bytes": 229,
+        "sha256": "78ab90b266b2b71e389c80cfda60f137e09176ca9aeb981692dab319783dcb3b"
+      },
+      {
+        "path": "assets/pixel/gear-body-cloth.png",
+        "bytes": 327,
+        "sha256": "0bb1f09f5768a14d5e99c1979f305540ca6e175b650037866d7df7ef6ace7c8a"
+      },
+      {
+        "path": "assets/pixel/gear-body-leather.png",
+        "bytes": 453,
+        "sha256": "0776a27daae8e8ede145a9e109c9dd94a610672e46cddf91f4c9345479f7149d"
+      },
+      {
+        "path": "assets/pixel/gear-body-robe.png",
+        "bytes": 400,
+        "sha256": "64c5f5cb4958d4304cb624ab65c7fd5eccd2e9789c1b892eaf14ec5dc4aca59d"
+      },
+      {
+        "path": "assets/pixel/gear-body-starlight.png",
+        "bytes": 367,
+        "sha256": "54ab062e9f5689adedd4b04f3c961c621b9219ab1865d37360d75ec80d0041d0"
+      },
+      {
+        "path": "assets/pixel/gear-feet-cloth.png",
+        "bytes": 219,
+        "sha256": "4ed308fc8142963f6c88b455bcb47b556ce076bfbb3c63ed5b97c9404ee0fffa"
+      },
+      {
+        "path": "assets/pixel/gear-feet-iron.png",
+        "bytes": 237,
+        "sha256": "afd3c080a618b6d047cda8c745a54a79175bdcbd7e47543fe91f1650c24073a2"
+      },
+      {
+        "path": "assets/pixel/gear-feet-wind.png",
+        "bytes": 277,
+        "sha256": "eb4aea5851f6d465259baf3557f9b0ca948fcc96018a2b58f3239bd7d82a95d8"
+      },
+      {
+        "path": "assets/pixel/gear-hand-cloth.png",
+        "bytes": 230,
+        "sha256": "0dd1c00c50cde90d580906cf84beb4a8455a40c544f3ae1c74f7cf2888d57af6"
+      },
+      {
+        "path": "assets/pixel/gear-hand-dragon.png",
+        "bytes": 338,
+        "sha256": "e833f914b08a640ccfe343972ed84984653507c61829c18e5743c3af7cfbfc59"
+      },
+      {
+        "path": "assets/pixel/gear-hand-iron.png",
+        "bytes": 300,
+        "sha256": "57387834d99851849466f9e37da8fb64938bcc3c22a3ee9cb85e8adeba1f0277"
+      },
+      {
+        "path": "assets/pixel/gear-head-cloth.png",
+        "bytes": 259,
+        "sha256": "b8e6a6e50ccdf3c32dbbcd594ea96d297160c79866dc4aa5a79c79dbd4cd66a2"
+      },
+      {
+        "path": "assets/pixel/gear-head-iron.png",
+        "bytes": 326,
+        "sha256": "065c4ffd0d7310ed8f43ed4c769d54e5323802c52c5343c5839dc88b1e1b8db8"
+      },
+      {
+        "path": "assets/pixel/gear-head-star.png",
+        "bytes": 306,
+        "sha256": "18314a5412420d78415845dc57b7935130f9644479cb32314d233ab8c9e58a86"
+      },
+      {
+        "path": "assets/pixel/gear-legs-cloth.png",
+        "bytes": 193,
+        "sha256": "234df7856333acd87681c9ad3ecc2251a75e58fdaccbddb284692a5bbf029d94"
+      },
+      {
+        "path": "assets/pixel/gear-legs-iron.png",
+        "bytes": 325,
+        "sha256": "b26cb5f88105d4a1c30c414939ddcdab7a68798112144c0980bdd37234035eb5"
+      },
+      {
+        "path": "assets/pixel/gear-legs-wind.png",
+        "bytes": 310,
+        "sha256": "93aa37738247bf6a6f158bc71f1f35fd2864bd7cc0a936db61e24b96de654437"
+      },
+      {
+        "path": "assets/pixel/gear-weapon-book.png",
+        "bytes": 335,
+        "sha256": "076be3b567ffc67392fb25f31ee557e3fa96fd14c34b2db08293976f18f85d40"
+      },
+      {
+        "path": "assets/pixel/gear-weapon-crystal.png",
+        "bytes": 358,
+        "sha256": "5b1f362c69c922c42db84a87917d8ade795f2bc37e80f8629dc28e1461195f69"
+      },
+      {
+        "path": "assets/pixel/gear-weapon-dragon.png",
+        "bytes": 421,
+        "sha256": "c64e2772c89c0816483ec0540ea1884b89b8370b4aadafde58848927950522de"
+      },
+      {
+        "path": "assets/pixel/gear-weapon-iron.png",
+        "bytes": 349,
+        "sha256": "3c491abe377bd9922308f8bce22b691fbea17a9bac118fe9594b6b3ef3d9a88f"
+      },
+      {
+        "path": "assets/pixel/gear-weapon-staff.png",
+        "bytes": 372,
+        "sha256": "e58660b408188be537be2cd429dac82de3eface771818d018d485298d8d1f1ac"
+      },
+      {
+        "path": "assets/pixel/gear-weapon-starlight.png",
+        "bytes": 445,
+        "sha256": "f1b46b00a276db7562c0b81301c1274ea1af93c3df0cd008621694281a38511d"
+      },
+      {
+        "path": "assets/pixel/gear-weapon-starstaff.png",
+        "bytes": 362,
+        "sha256": "2f24999ccd50d9b862833f4bdf884e48412fc7b12a84a285f2b9d10c9a4bb272"
+      },
+      {
+        "path": "assets/pixel/gear-weapon-wood.png",
+        "bytes": 384,
+        "sha256": "0559c5c468f4c1697a46a2b017bea9656a287995ae512fcef3f17b43610233e8"
+      },
+      {
+        "path": "assets/pixel/gear.png",
+        "bytes": 227,
+        "sha256": "5095a1e9055d859fe1036b8a4d5fe9cf120e9304632f1529fae764e35596a2a0"
+      },
+      {
+        "path": "assets/pixel/gem.png",
+        "bytes": 367,
+        "sha256": "3fa0e2bc3c01e01f76e843671ff22e454b49c2b9e42ae58227b7dcceb192265f"
+      },
+      {
+        "path": "assets/pixel/halo.png",
+        "bytes": 446,
+        "sha256": "9505f6a1ba758b402708af5c161f0d6bbb66b41ea400ae957830d660befb5e94"
+      },
+      {
+        "path": "assets/pixel/hammer.png",
+        "bytes": 188,
+        "sha256": "15e7098a950cce9e018d3452a111baa43e847830b559f7bb2dc4423ee602b9e2"
+      },
+      {
+        "path": "assets/pixel/heart.png",
+        "bytes": 321,
+        "sha256": "4e514246f98eb214c56f4358a8c2efddd0e76edc31844c08a99995611134d42a"
+      },
+      {
+        "path": "assets/pixel/home.png",
+        "bytes": 231,
+        "sha256": "c07b5996568e7f63b835706cb80dee442d50661c94b23ce2baecfdb9835a4183"
+      },
+      {
+        "path": "assets/pixel/horn.png",
+        "bytes": 523,
+        "sha256": "37a30ce0baa0959368c50b6875a8d67e62f15a6f6f81c85253187fcb7190380c"
+      },
+      {
+        "path": "assets/pixel/item-enhance-stone.png",
+        "bytes": 380,
+        "sha256": "f848b0a61f37944dcf21c8e779a2141e200ee1aebfa973dc40c0499b2d76e474"
+      },
+      {
+        "path": "assets/pixel/item-exp-potion.png",
+        "bytes": 337,
+        "sha256": "5d856ea1cbee99c30f5d9d8ab3e89928a5cb6adf525acc6845fcefe2aac23d3b"
+      },
+      {
+        "path": "assets/pixel/item-hp-potion.png",
+        "bytes": 327,
+        "sha256": "57f5384d4ebd3df6bc6409946334ac6884628397940170a4fdfb4817b638518f"
+      },
+      {
+        "path": "assets/pixel/item-iron-scroll.png",
+        "bytes": 352,
+        "sha256": "6e3eb455dc8a9ac43370859cd712ae87ee719bcde57df4a6c9f3af55935eee1f"
+      },
+      {
+        "path": "assets/pixel/item-shield-potion.png",
+        "bytes": 341,
+        "sha256": "6c294730591ecf42371d34e606d991a8efcc55d9d02355e0a5ae012ec0dc0942"
+      },
+      {
+        "path": "assets/pixel/item-sloth-voucher.png",
+        "bytes": 258,
+        "sha256": "2a9bd07b463d9e5a562c207d4b4f1dda8f6250fedd57ddd089cb40839cfc3012"
+      },
+      {
+        "path": "assets/pixel/layers.png",
+        "bytes": 182,
+        "sha256": "c06d496b65c998b77ee683b3ead9523745d3234240db19243be43d23d893d163"
+      },
+      {
+        "path": "assets/pixel/link.png",
+        "bytes": 307,
+        "sha256": "5b9c858ae9484186e74ae80eec9e620ab5b39a2391dc3c3322a23f93e9e84c92"
+      },
+      {
+        "path": "assets/pixel/lock.png",
+        "bytes": 179,
+        "sha256": "5669d0a4e27fe07f629f1972528693ccac84f1a5cee5fe9f5550464851efe365"
+      },
+      {
+        "path": "assets/pixel/menu.png",
+        "bytes": 133,
+        "sha256": "a4e292f21dddbbe81c79fd49c6b8aa70b21b011e4af9f4c01805a0bbfd8fa296"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-attack-0.png",
+        "bytes": 3417,
+        "sha256": "b8cf7c9c7164d7d0308e421ef82965697d73e970975349c4102aced048bce121"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-attack-1.png",
+        "bytes": 3599,
+        "sha256": "9d0d6f9c95c7bd41f43861baf3e4eb1ba9d1066132262aa729da3f24d78ca84a"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-attack-2.png",
+        "bytes": 3539,
+        "sha256": "fc7b82b32b842326721e47614c8bc4ef0fb1a1b67298acd332e3816d77c57366"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-attack-3.png",
+        "bytes": 3531,
+        "sha256": "071e8be2d499a81c41f6f3a8be91ff93b27116db8bad0174b098eafcdaa7ef0d"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-hurt-0.png",
+        "bytes": 1857,
+        "sha256": "eebdf0221b6539c54751c8fc66d493d725b0e1448f2545329d5ff82f46ae662e"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-hurt-1.png",
+        "bytes": 2440,
+        "sha256": "79bba28f9456c39041755bd44d4d0bc3dd19fc77ad7db5e3ac3fd954c6d3ee4f"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-walk-0.png",
+        "bytes": 3353,
+        "sha256": "b2039811d77f46b8c9243edff0229866abb0302d5dc52d2fffd977714be3643d"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-walk-1.png",
+        "bytes": 3365,
+        "sha256": "34315af55929eef44ec3132b78e812def8b81939a95f1bc768aa8e3ec35f6a4f"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-walk-2.png",
+        "bytes": 3403,
+        "sha256": "17ef1ae5c89fda978e92b8b7780dab6f0821d6fc9f92e229cda841f0d569f0eb"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-walk-3.png",
+        "bytes": 3403,
+        "sha256": "17ef1ae5c89fda978e92b8b7780dab6f0821d6fc9f92e229cda841f0d569f0eb"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-walk-4.png",
+        "bytes": 3363,
+        "sha256": "35ebd4cbdef255fd50bda9559fe88585f2d3ccf9339ea86f8a8dbdbda481735c"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-walk-5.png",
+        "bytes": 3358,
+        "sha256": "9cbfcb22c6c7473c05e01b7313bd82b25851f0f2dc5c43da96d18fea2280ebce"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-walk-6.png",
+        "bytes": 3320,
+        "sha256": "20d03f2a231a37ccbe894c25d2d012949f5f460232000faf4cd0a491bc5025fd"
+      },
+      {
+        "path": "assets/pixel/monster-backlog-walk-7.png",
+        "bytes": 3366,
+        "sha256": "0d6f5635cc9761c4f9a2c81e4e4ba75b12c206125d96479a1175d568ef505013"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-attack-0.png",
+        "bytes": 3064,
+        "sha256": "c631fde78db9310ada08d631eda525ff375b750070c8f7e3c6c7fbd0c0c78633"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-attack-1.png",
+        "bytes": 3197,
+        "sha256": "f478feea9d2d28aeb62b82a7039881ebc59aa97f0e1bedc296d4e16235adaa46"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-attack-2.png",
+        "bytes": 3335,
+        "sha256": "720bf79e38b8f466a545c616a303a87fc9ccff9f27c807bff28adc7025e1b3a6"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-attack-3.png",
+        "bytes": 3042,
+        "sha256": "a99df3c8d55e90b3822e73bb55cce989b572f6a1cb5545c4a548d12cbd174c54"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-hurt-0.png",
+        "bytes": 2278,
+        "sha256": "8d07bb50f18b15d698d5447eff2d3dbb10cc12dd4353c4c30e8d4d6361d6d0dc"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-hurt-1.png",
+        "bytes": 2408,
+        "sha256": "7bd1657cd2149ca53c12aa281e8950f59393acdfb9770e06b31ad2053d02d3b1"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-walk-0.png",
+        "bytes": 3016,
+        "sha256": "a0fe8ffa7e6a4a5f741d1dd8ea866a68bc4b0933e256e5fa24edac567c53ae16"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-walk-1.png",
+        "bytes": 3011,
+        "sha256": "6884f69c604e8f115c2dab7be41c79fcc556d4694b734f0936f1c775f5731840"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-walk-2.png",
+        "bytes": 3044,
+        "sha256": "cc11727d7b7ffecd1d60eba340d5c192c11a26ec767e6e672ee5ce136e49cda9"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-walk-3.png",
+        "bytes": 3040,
+        "sha256": "fe1c8d598524d514d2162866f0f53d652a365db5921af70dbd46c86c49ff1937"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-walk-4.png",
+        "bytes": 3036,
+        "sha256": "6e8e6e2680371fb408acf3d59fc8f6fcd2d358af9b370f8a8faaa880a0fb72f6"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-walk-5.png",
+        "bytes": 3036,
+        "sha256": "16c7e3ab795e1de11b80254849906fce7cd3dd6fbff4a235ab6142a0dfa8bcbb"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-walk-6.png",
+        "bytes": 3029,
+        "sha256": "5bf39b3d3e243eb3d6a6067b59c7c88e6820e8b8dbb023a1ce5b39f3a7d842ed"
+      },
+      {
+        "path": "assets/pixel/monster-forgotten-walk-7.png",
+        "bytes": 3017,
+        "sha256": "dd44f77a9cbd27c7feb49e684ae2bc8be47a67e8ba23dd5c17358618fdf21a77"
+      },
+      {
+        "path": "assets/pixel/monster-portal-attack-0.png",
+        "bytes": 2286,
+        "sha256": "9830bb742b73f7d848aba4cd6a66c4934aba91c8fd9c5a7d144a6d17ebb36a13"
+      },
+      {
+        "path": "assets/pixel/monster-portal-attack-1.png",
+        "bytes": 2496,
+        "sha256": "489eb29f2e9e70177ddf77667ae04f2c38cee0679e512aa2d4e94f1c79be7790"
+      },
+      {
+        "path": "assets/pixel/monster-portal-attack-2.png",
+        "bytes": 2372,
+        "sha256": "a8802c4c483b1e5d5fab064fdfdde902a395a52f97fe0b3953789e9d3d08b58c"
+      },
+      {
+        "path": "assets/pixel/monster-portal-attack-3.png",
+        "bytes": 2483,
+        "sha256": "267bb37857911925a0dd57d63e6a2a21624099b42108e9f07ff2d91cb2d98108"
+      },
+      {
+        "path": "assets/pixel/monster-portal-hurt-0.png",
+        "bytes": 2302,
+        "sha256": "c2fb59b18ad7d4cf1f9265e74702e5e59855df1c0d9ed696c273bda56f580a2c"
+      },
+      {
+        "path": "assets/pixel/monster-portal-hurt-1.png",
+        "bytes": 2357,
+        "sha256": "a480211319590c091d2672b5fa733f9a31f1f59395176ebd45f197d98bd9ba1d"
+      },
+      {
+        "path": "assets/pixel/monster-portal-walk-0.png",
+        "bytes": 2310,
+        "sha256": "128b4089f2a04186ec9c42cbc6fc6d7a2234ae8b3be79b2d0adb2424400ea5b8"
+      },
+      {
+        "path": "assets/pixel/monster-portal-walk-1.png",
+        "bytes": 2393,
+        "sha256": "69f15d4587cb63fbf95064acfdf2637b99e6a024bfb905f3c674a0329655d133"
+      },
+      {
+        "path": "assets/pixel/monster-portal-walk-2.png",
+        "bytes": 2392,
+        "sha256": "5f2654fb1f841d0ad22d4cae6813159779087fca178a0cdeb6fc1c38e2145bc1"
+      },
+      {
+        "path": "assets/pixel/monster-portal-walk-3.png",
+        "bytes": 2300,
+        "sha256": "f103369bec04d5b8f054f9e5771283fb505701b59ea8e1348c48744ca37674f2"
+      },
+      {
+        "path": "assets/pixel/monster-portal-walk-4.png",
+        "bytes": 2254,
+        "sha256": "2ba328d17bd34bd988ab5e2301ad202c74afad1306f6c863492ef3c05d7d2f82"
+      },
+      {
+        "path": "assets/pixel/monster-portal-walk-5.png",
+        "bytes": 2346,
+        "sha256": "73d7f54a982ed566645fbfd9ea3e3c003538e9fd46075c6992570387aeb937c2"
+      },
+      {
+        "path": "assets/pixel/monster-portal-walk-6.png",
+        "bytes": 2274,
+        "sha256": "b0a5bae5b63ae33d7daecc99e93d40beb3f165546299f9dba3085962db61733a"
+      },
+      {
+        "path": "assets/pixel/monster-portal-walk-7.png",
+        "bytes": 2336,
+        "sha256": "1df94583c86031631225c655fde49e7eb9ce1f01b2f2593f9cfe9a5c1d8729d1"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-attack-0.png",
+        "bytes": 3757,
+        "sha256": "e49a0f3106bbb66631ac9e1d6e13560daa41976a75be958c66f689a386a4701d"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-attack-1.png",
+        "bytes": 3867,
+        "sha256": "4f9aab90ad90e285e63c1af551494cc1f99701991af7c13e89a0a4a6337f62d2"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-attack-2.png",
+        "bytes": 3782,
+        "sha256": "6b63d64cf68e7c44ce79cdb0d2c5e8e9d6ca0886aaaf73ac8eb375d4d2e719fc"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-attack-3.png",
+        "bytes": 3814,
+        "sha256": "2e51c4772080af1397bab2699dc1ccb2839f4a10be6f9b9d3a10553d835605c7"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-hurt-0.png",
+        "bytes": 2754,
+        "sha256": "65c577b51f6c6d4a69d5d1482302c7887f6b1d23590fe0a3da4e82ebaec7e4cc"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-hurt-1.png",
+        "bytes": 3029,
+        "sha256": "79c39beca61aff90d56b125f68afa18a4c49d0f74dc9af8266ce7dbdd4a69bf7"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-walk-0.png",
+        "bytes": 3753,
+        "sha256": "2840dfeeee512e3d62072963dad2c66bf7fb9663aab7de45881d772ae3adf11a"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-walk-1.png",
+        "bytes": 3819,
+        "sha256": "de053c488df9e0c0e253aa1ddd8dce519790618d5c3452e59dc31fc2bdb41740"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-walk-2.png",
+        "bytes": 3825,
+        "sha256": "087d7055e5f0721a752a8ff1baf3983e3b638331afde466bc0417f55750f7255"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-walk-3.png",
+        "bytes": 3837,
+        "sha256": "a38fb33dd1bb80c6d7a82705479de8b1d94bbe4bd6e991d8a9b9d41e8865bed2"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-walk-4.png",
+        "bytes": 3777,
+        "sha256": "de79433216b61cc844a50c6b006d0fa493919d507b82c9a348a355203bdecff1"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-walk-5.png",
+        "bytes": 3735,
+        "sha256": "127a4dc150ff7173a0fd04e6c33cbe808eb45925a05186e7ca621afada324523"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-walk-6.png",
+        "bytes": 3777,
+        "sha256": "977c833fe73e737e6ec4580df8bda64b4721ba14e069aa753b69cd1691dc14ea"
+      },
+      {
+        "path": "assets/pixel/monster-sloth-walk-7.png",
+        "bytes": 3884,
+        "sha256": "63b13fd003334ca84f53308a74b700d240f461ebc952d5f086ff0be254792ae4"
+      },
+      {
+        "path": "assets/pixel/palette.png",
+        "bytes": 330,
+        "sha256": "10097ad9df780f503db3368cd120109344535da0261647fdd32add55f053629a"
+      },
+      {
+        "path": "assets/pixel/pen.png",
+        "bytes": 161,
+        "sha256": "228f6844c16f01fde00419f5b585c68cd24261c83a72bf7697a604691527a3a4"
+      },
+      {
+        "path": "assets/pixel/pet-bird-b.png",
+        "bytes": 456,
+        "sha256": "8b2b1263eb0c0bb133fcb13cd71fc33f5d28c505ad45447c60fdb5f11f4e4d9e"
+      },
+      {
+        "path": "assets/pixel/pet-bird.png",
+        "bytes": 461,
+        "sha256": "b18b74f5ef65536f2b6bc145c567823c7ee0e2d23047ca2f268355427ce9b8d3"
+      },
+      {
+        "path": "assets/pixel/pet-cat-b.png",
+        "bytes": 373,
+        "sha256": "a9cfc8e58751f09840f0a037ed42d4912d7be24dd63b259db21a5d2187ce18fd"
+      },
+      {
+        "path": "assets/pixel/pet-cat.png",
+        "bytes": 413,
+        "sha256": "4728e455e885ade30c1afe629f0dbfeb0de3b8ca245a99955a0604393d27d87f"
+      },
+      {
+        "path": "assets/pixel/pet-dog-b.png",
+        "bytes": 394,
+        "sha256": "897ddbdbd7f06cd8779bdcf26596abd349795e25793e1bc5c29527b4e1fa0a48"
+      },
+      {
+        "path": "assets/pixel/pet-dog.png",
+        "bytes": 420,
+        "sha256": "462aa0d84aa7ed05a1c984bef2bf8d0455deeee3647ce37089e5b0376e607922"
+      },
+      {
+        "path": "assets/pixel/pet-rabbit-b.png",
+        "bytes": 424,
+        "sha256": "90022926aa950dd32e2d989dabc0050269a1919e1fec92926b44b96cb7e0119d"
+      },
+      {
+        "path": "assets/pixel/pet-rabbit.png",
+        "bytes": 461,
+        "sha256": "19628b9cc339c86074c127208d9ef5af9dd5efe3eaf0b38807ba6618544692c1"
+      },
+      {
+        "path": "assets/pixel/plane.png",
+        "bytes": 212,
+        "sha256": "6f5ea067680b246e3c4862bb56cd86b6aa964ed21b69d12faf83efaf0b0f2e49"
+      },
+      {
+        "path": "assets/pixel/play.png",
+        "bytes": 243,
+        "sha256": "f1281f5ec28e91094a9868b7a77d23d252f29ec474951f1bd76acfcafbfa89c3"
+      },
+      {
+        "path": "assets/pixel/plus.png",
+        "bytes": 188,
+        "sha256": "26f09735132185acf7b6f2c2f6b054bc789bcc0f338bf060174979cfeca358bf"
+      },
+      {
+        "path": "assets/pixel/prop-coin-pile.png",
+        "bytes": 319,
+        "sha256": "49f8775c36841cdd8dec45ca094019e24c8a29bb710df2f019c8e70c4e14b151"
+      },
+      {
+        "path": "assets/pixel/prop-potion-bottles.png",
+        "bytes": 249,
+        "sha256": "d8787d03ea6d5aa081de8be01edf074979d0a7461fac2d3e4096cf8a9580c00b"
+      },
+      {
+        "path": "assets/pixel/prop-sakura-pin.png",
+        "bytes": 326,
+        "sha256": "d596eeb17120dc254f497072b060744365cb429ca8684d391727174786d8746b"
+      },
+      {
+        "path": "assets/pixel/prop-santa-hat.png",
+        "bytes": 283,
+        "sha256": "d4a5deb7e2351221dfe7b6ef6c58666ece986689c97fcb6c4ff7eb1677a69dd6"
+      },
+      {
+        "path": "assets/pixel/prop-scale.png",
+        "bytes": 401,
+        "sha256": "835b33a607ae71b2a0ac394d226266365135f438ab2d51dad99750eba99507ed"
+      },
+      {
+        "path": "assets/pixel/scroll.png",
+        "bytes": 275,
+        "sha256": "af4b159175661abe3f86d81f788160a07dcd648fb243684c642a056a1f525028"
+      },
+      {
+        "path": "assets/pixel/search.png",
+        "bytes": 183,
+        "sha256": "bccbbb78dc31c0c476ba88530310f68319f312b267a769cee5820ff622db0ba2"
+      },
+      {
+        "path": "assets/pixel/shield.png",
+        "bytes": 383,
+        "sha256": "c1744987cafcd2ade06870fb3d4585cced11db8807bac188f173076de7ab9d59"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-hat-idle-0.png",
+        "bytes": 3310,
+        "sha256": "2dc7ef795f9485c6348d096c26197f59097f3bcf1efab1307dc80f5c435fca50"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-hat-idle-1.png",
+        "bytes": 3315,
+        "sha256": "ea9568c36883f573f40c46f116c2a7cf65d2ccb03c78860b004c0df7fc41e2e7"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-hat-idle-2.png",
+        "bytes": 3317,
+        "sha256": "ae5b4e638bc7a6521b9587f75805f59637d1f21d505a5573daddee9cab2d22f8"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-hat-idle-3.png",
+        "bytes": 3315,
+        "sha256": "ea9568c36883f573f40c46f116c2a7cf65d2ccb03c78860b004c0df7fc41e2e7"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-hat-nod-0.png",
+        "bytes": 3226,
+        "sha256": "b9101c6eb41ecd8cd3fcc568a06af2138e96e551a9a4928a832c4c38058c15c9"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-hat-nod-1.png",
+        "bytes": 3267,
+        "sha256": "244b328c1706523de279fecdbbed827598fbf903c1bece7211e9767e67e5e75d"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-hat-shake-0.png",
+        "bytes": 3319,
+        "sha256": "b327b754a4dc0b565ed4934be797f2ff7bd3b49207c09b94765a8ae79566f8d0"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-hat-shake-1.png",
+        "bytes": 3313,
+        "sha256": "a8e8d7ad5876e0709a1a9402ac5b7dd34f21b0a304680b94083868d0da6b7598"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-nohat-idle-0.png",
+        "bytes": 3120,
+        "sha256": "d7c444acc5e860ca680161f5aa2593fc1b2fff6f744ebb99f6eb9cd2eea1a3e7"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-nohat-idle-1.png",
+        "bytes": 3124,
+        "sha256": "22b3e7eb1a2b81a1f1a7a3b3add8f92a6965a8b2d17ef1c68d7948cf95593539"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-nohat-idle-2.png",
+        "bytes": 3126,
+        "sha256": "fa2191854616a62dffccf1a7ba75b280e043559e695d1d770fca6a413332a126"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-nohat-idle-3.png",
+        "bytes": 3124,
+        "sha256": "22b3e7eb1a2b81a1f1a7a3b3add8f92a6965a8b2d17ef1c68d7948cf95593539"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-nohat-nod-0.png",
+        "bytes": 3038,
+        "sha256": "512db8739d16cd6c8e9aa15751cfe8275929f0fa6b2478435578315c94993b22"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-nohat-nod-1.png",
+        "bytes": 3076,
+        "sha256": "1dd5cb70a2a1ea21ec2c6362edd6f1e6e9e44d2f8e2a560e3f70c27799bdfede"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-nohat-shake-0.png",
+        "bytes": 3129,
+        "sha256": "60e21a021d9a23b9b4053f70238a8f0c7da0325435cf42781390c4b21b50d2ed"
+      },
+      {
+        "path": "assets/pixel/shopkeeper-nohat-shake-1.png",
+        "bytes": 3130,
+        "sha256": "beef4815cf83f5475ecc4b8dee53a49537ea79f3ff36791a1744c5df46518d71"
+      },
+      {
+        "path": "assets/pixel/sparkle.png",
+        "bytes": 315,
+        "sha256": "9cd4dcba37140bca139d69d572dc56af9cd3ff215c663c0fa4ac08aab0d96494"
+      },
+      {
+        "path": "assets/pixel/star.png",
+        "bytes": 319,
+        "sha256": "0afc55fac52975a069e46dba4bae6b6757b5cfedfdce201032c109bcafe5957b"
+      },
+      {
+        "path": "assets/pixel/sword.png",
+        "bytes": 201,
+        "sha256": "25345c6b111d49934da3b730763f1c0300e3844f6cb18d5a3edf88ded94f0c8e"
+      },
+      {
+        "path": "assets/pixel/target.png",
+        "bytes": 223,
+        "sha256": "ad2beb75e7fb9c189cd8587726b8d596dc2987ea11613ec2049c3c66b4956b15"
+      },
+      {
+        "path": "assets/pixel/trophy.png",
+        "bytes": 221,
+        "sha256": "14dfa7f94d0acf3dc7fc36589dabce2d23c890cd1ae722d4eeaac65846a6fc53"
+      },
+      {
+        "path": "assets/pixel/wing-angel.png",
+        "bytes": 10177,
+        "sha256": "85d4f1f5bc05046697d1a36d89d6ea2072a228f95435958b53da185f7db9ecbe"
+      },
+      {
+        "path": "assets/pixel/wing-rainbow.png",
+        "bytes": 11052,
+        "sha256": "8afaa04ed5b8f374a1e399d24141076dfb590fefbd9720d70465168aa6cdd975"
+      },
+      {
+        "path": "assets/pixel/wing-small.png",
+        "bytes": 5398,
+        "sha256": "8668ec323f161b9d7e1e2d1fbb58805f9a39c57b4f89bed07a8d3aa6da82d634"
+      },
+      {
+        "path": "assets/pixel/wing.png",
+        "bytes": 11052,
+        "sha256": "8afaa04ed5b8f374a1e399d24141076dfb590fefbd9720d70465168aa6cdd975"
+      },
+      {
+        "path": "assets/pixel/wrench.png",
+        "bytes": 194,
+        "sha256": "44d11795dc4c1fbbd2f69f9bdd78a2f3f963758d3c6813250c74b79e9cf369a5"
+      },
+      {
+        "path": "assets/pixel/zap.png",
+        "bytes": 283,
+        "sha256": "f929210e82ceebf7e7935d25c76eb4acbe33ce94fccb14a16aac997dc6acb05a"
+      }
+    ]
+  },
+  "musicPack": {
+    "name": "skill-library-original-music-pack",
+    "description": "原版音樂素材包：技能庫現用 BGM 與音效，由原版 Web Audio 程序化引擎離線渲染成 MP3（主畫面 6 首＋商店變奏＋6 主題戰鬥/狂暴 12 首＋音效 16 個，BGM 為 64 step 無縫循環）。不含任何語音（頭像語音、商店老闆喊話不入包）。",
+    "fileCount": 35,
+    "totalBytes": 4205184,
+    "packFingerprint": "149b27693a5f0255bdb1b7b69f7e14dd3ca1cc55d44763eeffd2879a5d4e613f",
+    "packFingerprintShort": "149b2769",
+    "files": [
+      {
+        "path": "assets/audio/bgm-aurora-battle.mp3",
+        "bytes": 183738,
+        "sha256": "548516c033c82e4758390bd20222fd20a8d43709468722bb47173beb4a42b549",
+        "usage": "戰場 BGM：雪國極光主題戰鬥曲",
+        "durationSeconds": 15.24
+      },
+      {
+        "path": "assets/audio/bgm-aurora-enraged.mp3",
+        "bytes": 145181,
+        "sha256": "b4750e84b751c3cfe4677ffa37cad6b4ef4dff71f2dabc96b8aa98cfa3c78b9e",
+        "usage": "戰場 BGM：雪國極光主題狂暴曲（加速）",
+        "durationSeconds": 12.03
+      },
+      {
+        "path": "assets/audio/bgm-deepsea-battle.mp3",
+        "bytes": 233579,
+        "sha256": "e32a0578f217bc6b3efa4f24f22a26e0be6a38817f8bf257beb08d5511e95078",
+        "usage": "戰場 BGM：深海水晶主題戰鬥曲",
+        "durationSeconds": 19.39
+      },
+      {
+        "path": "assets/audio/bgm-deepsea-enraged.mp3",
+        "bytes": 184678,
+        "sha256": "8d49ef7cf7c0c71ef18b8f55376403561a295c014c2298fcdcbedd7e5d0e096e",
+        "usage": "戰場 BGM：深海水晶主題狂暴曲（加速）",
+        "durationSeconds": 15.31
+      },
+      {
+        "path": "assets/audio/bgm-folk-guitar.mp3",
+        "bytes": 304110,
+        "sha256": "c45592c3aed95c43e202252dde73a266c76b9152b1bb04d0cac0e872fc156745",
+        "usage": "主畫面 BGM：木吉他民謠",
+        "durationSeconds": 25.26
+      },
+      {
+        "path": "assets/audio/bgm-jazz-swing.mp3",
+        "bytes": 210383,
+        "sha256": "f25a5ea31e268369231c8b919b7d5a2662e141d382a43a5532f17b6d747ea106",
+        "usage": "主畫面 BGM：爵士搖擺",
+        "durationSeconds": 17.45
+      },
+      {
+        "path": "assets/audio/bgm-lava-battle.mp3",
+        "bytes": 202859,
+        "sha256": "a6fcb581f32e9100d6b3db6dc47091fc3aa3607f021972e4f20b3095ff1edd2a",
+        "usage": "戰場 BGM：熔岩洞窟主題戰鬥曲",
+        "durationSeconds": 16.84
+      },
+      {
+        "path": "assets/audio/bgm-lava-enraged.mp3",
+        "bytes": 160541,
+        "sha256": "3cb1bb33e01fc718760bc2eb75df04ac54a43a7306222ca8c7fe5d5cb77facaf",
+        "usage": "戰場 BGM：熔岩洞窟主題狂暴曲（加速）",
+        "durationSeconds": 13.3
+      },
+      {
+        "path": "assets/audio/bgm-oriental-zen.mp3",
+        "bytes": 329814,
+        "sha256": "3f495b66634f32b472fac9d4f790d1a4850ee4824258905ec378b57902faae39",
+        "usage": "主畫面 BGM：東方和風",
+        "durationSeconds": 27.43
+      },
+      {
+        "path": "assets/audio/bgm-piano-lofi.mp3",
+        "bytes": 320724,
+        "sha256": "a714786b93e308587fd34872e9443375fb28100affc4a06c6d966749addcab71",
+        "usage": "主畫面 BGM：鋼琴 × Lo-fi 混合風（預設主曲，64 step 無縫循環）",
+        "durationSeconds": 26.67
+      },
+      {
+        "path": "assets/audio/bgm-pixel-town.mp3",
+        "bytes": 231071,
+        "sha256": "bce366e599fde4da5b426674302fe55d7d9ab0f2f7d58ffd55eec1417356ec69",
+        "usage": "主畫面 BGM：像素小鎮 chiptune",
+        "durationSeconds": 19.2
+      },
+      {
+        "path": "assets/audio/bgm-sakura-battle.mp3",
+        "bytes": 192828,
+        "sha256": "a4e4a456d664220858df31a2cf25c0e0c934916c9753d50809452b9937c34df4",
+        "usage": "戰場 BGM：櫻花庭院主題戰鬥曲",
+        "durationSeconds": 16.0
+      },
+      {
+        "path": "assets/audio/bgm-sakura-enraged.mp3",
+        "bytes": 152391,
+        "sha256": "8ec003089967b342517c6177aa651cc45449c8d9994d3843473774f5104d1a5c",
+        "usage": "戰場 BGM：櫻花庭院主題狂暴曲（加速）",
+        "durationSeconds": 12.63
+      },
+      {
+        "path": "assets/audio/bgm-shop-soft.mp3",
+        "bytes": 320724,
+        "sha256": "79bd28561b757966d8cfb99337485a5f32d3c2de07ca1146f1309c71978b0e49",
+        "usage": "商店 BGM：混合風柔和變奏",
+        "durationSeconds": 26.67
+      },
+      {
+        "path": "assets/audio/bgm-sky-battle.mp3",
+        "bytes": 183738,
+        "sha256": "262486f4562318cc3ea362d0cb3bed294c7f0bf5d5fcda37a7189ad8a9407374",
+        "usage": "戰場 BGM：天空城堡主題戰鬥曲",
+        "durationSeconds": 15.24
+      },
+      {
+        "path": "assets/audio/bgm-sky-enraged.mp3",
+        "bytes": 145181,
+        "sha256": "16bad0a273443c82b77bdc77548f228af6a084e5a8cbfbe6241674d16879b066",
+        "usage": "戰場 BGM：天空城堡主題狂暴曲（加速）",
+        "durationSeconds": 12.03
+      },
+      {
+        "path": "assets/audio/bgm-starship-battle.mp3",
+        "bytes": 167751,
+        "sha256": "40060dc6f2e7b43cc7929fefe0aa41cd7c1c012b0a1a93b067e2dbb03f91955a",
+        "usage": "戰場 BGM：星艦甲板主題戰鬥曲",
+        "durationSeconds": 13.91
+      },
+      {
+        "path": "assets/audio/bgm-starship-enraged.mp3",
+        "bytes": 132642,
+        "sha256": "ef06356308003af6f0606c64449bbf887b0a62b9fc992f398459dd0155682f28",
+        "usage": "戰場 BGM：星艦甲板主題狂暴曲（加速）",
+        "durationSeconds": 10.98
+      },
+      {
+        "path": "assets/audio/bgm-synthwave-chill.mp3",
+        "bytes": 271823,
+        "sha256": "3dab5799122f06c08329c19dcdb79bc537534bbbf4bb1f1ea0c03b7a0e718307",
+        "usage": "主畫面 BGM：電子環境 synthwave chill",
+        "durationSeconds": 22.59
+      },
+      {
+        "path": "assets/audio/sfx-blip.mp3",
+        "bytes": 2239,
+        "sha256": "f099d933798779f89708d1b426b0fbedea21ef75a809bcfa094644ef99ffb234",
+        "usage": "音效：點按音",
+        "durationSeconds": 0.13
+      },
+      {
+        "path": "assets/audio/sfx-block.mp3",
+        "bytes": 4433,
+        "sha256": "7cac1b7e98b51f3c7b17b295cafa415cbc3a063789f9bdcd272bae4b618b4881",
+        "usage": "音效：格擋音",
+        "durationSeconds": 0.31
+      },
+      {
+        "path": "assets/audio/sfx-coin.mp3",
+        "bytes": 7881,
+        "sha256": "b9fe5deaae630d7d4168827af1dd754492324a149bb0443b0b39bdcb56979670",
+        "usage": "音效：金幣音（進商店）",
+        "durationSeconds": 0.6
+      },
+      {
+        "path": "assets/audio/sfx-evolution.mp3",
+        "bytes": 21674,
+        "sha256": "8e790fe3b03d76307b5af7ea7ae8743b46626651db78cb68439375a0d23d1415",
+        "usage": "音效：技能進化音",
+        "durationSeconds": 1.73
+      },
+      {
+        "path": "assets/audio/sfx-favorite.mp3",
+        "bytes": 8822,
+        "sha256": "55b69cd16aa01be5f293a87b03b1d868cf5eaaef614d5e5bf8c3b734e393d9e0",
+        "usage": "音效：收藏音",
+        "durationSeconds": 0.66
+      },
+      {
+        "path": "assets/audio/sfx-hit-crit.mp3",
+        "bytes": 3806,
+        "sha256": "4a8063cb76f02a1b5da6540a098a1a2b152ab4abeb7ff625e96a950572a142bd",
+        "usage": "音效：暴擊打擊音",
+        "durationSeconds": 0.25
+      },
+      {
+        "path": "assets/audio/sfx-hit.mp3",
+        "bytes": 2552,
+        "sha256": "d68a8648f2f907ae29948191ae6d007dcc2c81431ed3f1ea150fa632ab943c06",
+        "usage": "音效：打擊音",
+        "durationSeconds": 0.15
+      },
+      {
+        "path": "assets/audio/sfx-levelup.mp3",
+        "bytes": 12270,
+        "sha256": "557c68580781785c9961ad23ca916cf9d07959b26a840e70cddc7bae89b22497",
+        "usage": "音效：升級音",
+        "durationSeconds": 0.95
+      },
+      {
+        "path": "assets/audio/sfx-making.mp3",
+        "bytes": 7881,
+        "sha256": "63b74ebd3caa48f1ed31c9c4091c489d9b3655cccee2a3ca70a93e6c913991b1",
+        "usage": "音效：製作中音",
+        "durationSeconds": 0.59
+      },
+      {
+        "path": "assets/audio/sfx-monsterAttack.mp3",
+        "bytes": 3179,
+        "sha256": "c1c334c3bbb163b5a9ae83ca6a0c598389c5948a1da37ab5e7c35737e011d347",
+        "usage": "音效：怪獸攻擊音",
+        "durationSeconds": 0.21
+      },
+      {
+        "path": "assets/audio/sfx-monsterDefeat.mp3",
+        "bytes": 10389,
+        "sha256": "52a91362ea0f4e09f44c51f1fbb30ded7630e8cf35aeff3bed6becb9ffd770c4",
+        "usage": "音效：怪獸擊敗音",
+        "durationSeconds": 0.79
+      },
+      {
+        "path": "assets/audio/sfx-proficiencyExpert.mp3",
+        "bytes": 5060,
+        "sha256": "710e8e8b5aff49e69087ffa767b4e791e71e5a32ebb54d15bccc2c78a41fedb3",
+        "usage": "音效：熟練度專家音",
+        "durationSeconds": 0.35
+      },
+      {
+        "path": "assets/audio/sfx-proficiencyLegend.mp3",
+        "bytes": 17912,
+        "sha256": "7ecb6e479420f6b4f85256a82e16471dc7ebdd23c3e7c27974bebef57728981e",
+        "usage": "音效：熟練度傳說音",
+        "durationSeconds": 1.42
+      },
+      {
+        "path": "assets/audio/sfx-proficiencyMaster.mp3",
+        "bytes": 11643,
+        "sha256": "9ebbfd68252536f0df9ae44637b2bc2c4f7f786da0e49c1ac73956d3c7b1dda1",
+        "usage": "音效：熟練度大師音",
+        "durationSeconds": 0.89
+      },
+      {
+        "path": "assets/audio/sfx-quest.mp3",
+        "bytes": 3806,
+        "sha256": "3262cad5fcda81e03b098a6d3a0d6dfcf691771224e56cb5eeb93d58560a804f",
+        "usage": "音效：任務完成音",
+        "durationSeconds": 0.24
+      },
+      {
+        "path": "assets/audio/sfx-waking.mp3",
+        "bytes": 7881,
+        "sha256": "b8d0e12b9a8fce8ec85c57566704b635ddff0dcc6b8502ecdc5d3a37f10fc8ce",
+        "usage": "音效：喚醒音",
+        "durationSeconds": 0.6
+      }
+    ]
+  }
+}
