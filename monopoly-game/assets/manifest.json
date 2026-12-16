@@ -1,72 +1,80 @@
 {
   "pack": "monopoly-game-assets",
-  "version": 5,
+  "version": 6,
   "date": "2026-12-16",
   "license": "自製素材（PIL 向量繪製＋圖片生成等角圖集切片去背＋自製 Three.js 棋盤/人物/骰子程式碼），無外部素材檔；Lovely 人物組為非官方粉絲二創、僅供非商業個人使用（CC BY-NC 4.0，見 characters3d.tsx 檔頭聲明）；隨藍圖散布供副本使用，嚴禁商業販售或營利",
   "images": [
     {
-      "file": "images/avatar-0.png",
-      "sha256": "4b3330d2112b0d686aadf24184f5b563c1ed5dfe267736e8d2edf139456dadea",
-      "bytes": 2633,
-      "width": 256,
-      "height": 256,
-      "use": "棋子頭像 0 兔子"
+      "file": "images/lovely-0.png",
+      "sha256": "46bb0cfd309885493ededf7f17004a11e6597729cc195a9c23bbc6ab2965ef41",
+      "bytes": 42659,
+      "width": 242,
+      "height": 323,
+      "use": "Lovely 頭像 0 Navely 兔子"
     },
     {
-      "file": "images/avatar-1.png",
-      "sha256": "223d18bc8985c1052f63991cf23dc788f1410a2eda9ddd12f3930d01714b9e92",
-      "bytes": 2948,
-      "width": 256,
-      "height": 256,
-      "use": "棋子頭像 1 小狗"
+      "file": "images/lovely-1.png",
+      "sha256": "59c85ab7d09ca59dea6e8da732f8e708ab3feaea90ed356d660afda80de987ff",
+      "bytes": 40673,
+      "width": 212,
+      "height": 305,
+      "use": "Lovely 頭像 1 Jeongvely 小狗"
     },
     {
-      "file": "images/avatar-2.png",
-      "sha256": "58d28a4195690adfad98d59ccc6915a6c972d8c02da8036e7bfd74c1ee6d9cbe",
-      "bytes": 2845,
-      "width": 256,
-      "height": 256,
-      "use": "棋子頭像 2 桃子"
+      "file": "images/lovely-2.png",
+      "sha256": "e58b9c9255d2eb5ff3690814fef33115561f7f20af962c478d8aaa408fa55153",
+      "bytes": 39115,
+      "width": 232,
+      "height": 307,
+      "use": "Lovely 頭像 2 Movely 桃子"
     },
     {
-      "file": "images/avatar-3.png",
-      "sha256": "0bf8f946ba3be325ff968d815fd924cf8f63cf0bdf0eb5c4c37164c75b73139f",
-      "bytes": 3052,
-      "width": 256,
-      "height": 256,
-      "use": "棋子頭像 3 倉鼠"
+      "file": "images/lovely-3.png",
+      "sha256": "4ed66ee5089f9f8f517925724f4fedcd9d635e369e09ca877613dcc0f49cb3e6",
+      "bytes": 46794,
+      "width": 257,
+      "height": 283,
+      "use": "Lovely 頭像 3 Savely 倉鼠"
     },
     {
-      "file": "images/avatar-4.png",
-      "sha256": "b6cad6045f824e1d7519a58c349c9acd332c69f15ad31827893d0d03608ae82f",
-      "bytes": 3354,
-      "width": 256,
-      "height": 256,
-      "use": "棋子頭像 4 獨角獸"
+      "file": "images/lovely-4.png",
+      "sha256": "8b7343e5abe73caaee2fe43007aaa578a43e161e7984a4bb82fabacd617115fe",
+      "bytes": 37792,
+      "width": 210,
+      "height": 269,
+      "use": "Lovely 頭像 4 Jively 獨角獸"
     },
     {
-      "file": "images/avatar-5.png",
-      "sha256": "d130b5ff040f523500b45f12adb0a3b0e7ee4ee411243154ead5c3d00187f919",
-      "bytes": 2523,
-      "width": 256,
-      "height": 256,
-      "use": "棋子頭像 5 企鵝"
+      "file": "images/lovely-5.png",
+      "sha256": "894c32b89296234d9b5a62abdc8f7e9675c524e3a6932fc4f12a1bb3b5f1b56e",
+      "bytes": 39245,
+      "width": 219,
+      "height": 293,
+      "use": "Lovely 頭像 5 Mively 企鵝"
     },
     {
-      "file": "images/avatar-6.png",
-      "sha256": "c840f23b14e60b77d94295aa1bd267372f92824d6a0ed1e0d2f1adf788592b28",
-      "bytes": 2968,
-      "width": 256,
-      "height": 256,
-      "use": "棋子頭像 6 白心"
+      "file": "images/lovely-6.png",
+      "sha256": "043d3458034eeb4aa1e88539b3c463b482daf3fc9d1c5ac7effe35b2023d30d5",
+      "bytes": 32221,
+      "width": 209,
+      "height": 267,
+      "use": "Lovely 頭像 6 Davely 白心"
     },
     {
-      "file": "images/avatar-7.png",
-      "sha256": "d5094e48197192062744d049783b178d2039236ab0479bb57fad78caf907a34f",
-      "bytes": 2652,
-      "width": 256,
-      "height": 256,
-      "use": "棋子頭像 7 草莓"
+      "file": "images/lovely-7.png",
+      "sha256": "8b82dab06cbc8e01c7c66fa0e50ca99e80393658f53809e10bbbfc107d54dd7f",
+      "bytes": 37643,
+      "width": 293,
+      "height": 286,
+      "use": "Lovely 頭像 7 Chaengvely 草莓"
+    },
+    {
+      "file": "images/lovely-8.png",
+      "sha256": "37b7bc0d421bd2e9fbb8a62e87a88be9152312043368f8f1f77713b04220b558",
+      "bytes": 34765,
+      "width": 197,
+      "height": 260,
+      "use": "Lovely 頭像 8 Tzuvely 小鹿"
     },
     {
       "file": "images/card-chance.png",
@@ -451,46 +459,6 @@
       "width": 320,
       "height": 239,
       "use": "等角棋盤：造景木橋"
-    },
-    {
-      "file": "images/iso-pawn-0.png",
-      "sha256": "393c791a00a7df1f35180960a35fefacf14de309d743b74341f534ae04547948",
-      "bytes": 26379,
-      "width": 256,
-      "height": 330,
-      "use": "等角棋盤：騎士棋子（玩家色 0 紅）"
-    },
-    {
-      "file": "images/iso-pawn-1.png",
-      "sha256": "15f0502ab8d76a2e549d37d60ef0b7bca7bc5795906acbc28ad7c1a27d3a5188",
-      "bytes": 26340,
-      "width": 256,
-      "height": 330,
-      "use": "等角棋盤：騎士棋子（玩家色 1 藍）"
-    },
-    {
-      "file": "images/iso-pawn-2.png",
-      "sha256": "05c16624c13cdffbcee9b167f6d2eb2c8a50f2a56b93d7c31199bf68a3d19928",
-      "bytes": 25644,
-      "width": 256,
-      "height": 329,
-      "use": "等角棋盤：騎士棋子（玩家色 2 綠）"
-    },
-    {
-      "file": "images/iso-pawn-3.png",
-      "sha256": "d55a53d07a710ce6a24750aa8b6c806bd5445bb33868fbb750fd2ca5313367ca",
-      "bytes": 26204,
-      "width": 256,
-      "height": 329,
-      "use": "等角棋盤：騎士棋子（玩家色 3 橘）"
-    },
-    {
-      "file": "images/avatar-8.png",
-      "sha256": "6772ec102cf84f8d718d02cf3ca6a33d2067574a11f9917638a8b539c292468e",
-      "bytes": 2850,
-      "width": 256,
-      "height": 256,
-      "use": "棋子頭像 8 鹿"
     }
   ],
   "audio": {
@@ -575,8 +543,8 @@
       }
     ]
   },
-  "totalImageBytes": 1055208,
-  "imageCount": 61,
+  "totalImageBytes": 1275723,
+  "imageCount": 57,
   "storage": "base64-text",
   "decode": "Each .png.b64 file is base64 text; decode (base64 -d) to the .png file, then verify SHA-256 of the decoded PNG against this manifest.",
   "three": {
@@ -655,20 +623,20 @@
   "code": [
     {
       "path": "code/board3d.tsx",
-      "bytes": 60049,
-      "sha256": "3866ee73149ee293bb1c57aa178144cd366861312775cd01cf5b484abb76cd57",
+      "bytes": 59890,
+      "sha256": "7c118217286f3e1e0c5be6634bf20ec9f5cd5aafe3ad6596da434b95ebc71fd8",
       "purpose": "Three.js 真 3D 棋盤渲染模組（場景/格子/建築/鏡頭/overlay 投影），與圖像同屬棋盤素材包；空間直接使用同一份程式碼，介面見藍圖棋盤美術章節",
-      "interface": "Board3D(props) + DiceAnimator.rollDice(values:[number,number]):Promise<void>（定格後 resolve）；props.pawnStyle 選棋子人物組",
+      "interface": "Board3D(props) + DiceAnimator.rollDice(values:[number,number]):Promise<void>（定格後 resolve）；棋子一律 Lovely 粉絲版（無 pawnStyle 切換）",
       "deps": "three@0.180.0、react（npm 引入，不用 CDN）"
     },
     {
       "path": "code/characters3d.tsx",
-      "bytes": 12053,
-      "sha256": "169bfa39097ae8887e103ee00ad03ccd65a9f37ec142ccc8460aff37ff87cae6",
-      "purpose": "棋子人物模組：通用棋子（原創）＋Lovely 粉絲版棋子（自製幾何建模程式碼，不含第三方模型檔或官方圖像）；問卷棋子步驟讓使用者選人物組",
-      "interface": "createPawnCharacter(index, baseColor, style):CharacterRig；createCharacter(index, baseColor)（Lovely 粉絲版）；createGenericCharacter(index, baseColor)；disposeCharacterCaches()",
+      "bytes": 23368,
+      "sha256": "07a3da90e9796e099d255c6e9fc401e021d90d3213ea7d261ff06f679217c09f",
+      "purpose": "棋子人物模組：只保留 Lovely 粉絲版棋子（自製幾何建模程式碼，不含第三方模型檔或官方圖像）；通用棋子已移除（2026-12-16）",
+      "interface": "createPawnCharacter(index, baseColor):CharacterRig；createCharacter(index, baseColor)（Lovely 粉絲版）；disposeCharacterCaches()",
       "deps": "three@0.180.0",
-      "license": "fan-art-NC：Lovely 人物組為非官方粉絲二創（Fanart），角色設計與原始智慧財產權歸 JYP Entertainment 及相關版權方所有；僅供個人學習、非商業性質之粉絲專案使用（CC BY-NC 4.0 姓名標示-非商業性），嚴禁商業販售、募資或營利；通用人物組為原創設計"
+      "license": "fan-art-NC：Lovely 人物組為非官方粉絲二創（Fanart），角色設計與原始智慧財產權歸 JYP Entertainment 及相關版權方所有；僅供個人學習、非商業性質之粉絲專案使用（CC BY-NC 4.0 姓名標示-非商業性），嚴禁商業販售、募資或營利"
     },
     {
       "path": "code/dice-physics.ts",

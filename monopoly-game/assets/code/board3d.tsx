@@ -23,9 +23,9 @@
    預旋轉控點、與裁判一致）停留 0.5 秒後淡出縮小消失。介面固定
    DiceAnimator.rollDice(values) 回傳 Promise。
    技能：mengto-threejs（像素比上限、resize、dispose 清理）。
-   素材包 v5 組成：board3d.tsx（本檔，遊戲現行版同步）＋
-   characters3d.tsx（棋子人物模組：通用棋子＋Lovely 粉絲版
-   自製建模程式碼，CC BY-NC 4.0）＋dice-physics.ts
+   素材包 v6 組成：board3d.tsx（本檔，遊戲現行版同步）＋
+   characters3d.tsx（棋子人物模組：只保留 Lovely 粉絲版
+   自製建模程式碼，CC BY-NC 4.0，通用棋子已移除）＋dice-physics.ts
    （cannon-es 物理骰子）。 */
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
@@ -33,7 +33,7 @@ import { TILES, GROUPS, TILE_ICONS, type Tile } from "./board";
 import type { P2PState } from "./engine";
 import { DicePhysics } from "./dice-physics";
 import { playDiceBounce } from "./sound";
-import { createCharacter, createPawnCharacter, disposeCharacterCaches, type PawnStyle } from "./characters3d";
+import { createCharacter, createPawnCharacter, disposeCharacterCaches } from "./characters3d";
 
 export interface BoardView { cx: number; cy: number; w: number; h: number }
 /* 骰子動畫介面（固定簽名，物理模組外部整合用）：
@@ -54,8 +54,6 @@ export interface Board3DProps {
   rolling: boolean;
   diceFaces: [number, number];
   avatarImgs: string[];
-  /** 棋子人物組（問卷棋子步驟）：generic 通用棋子（預設）／lovely Lovely 粉絲版 */
-  pawnStyle?: PawnStyle;
   onViewChange?: (v: BoardView) => void;
   panRequest?: { fx: number; fy: number; nonce: number } | null;
 }
@@ -1103,7 +1101,7 @@ export function Board3D(props: Board3DProps) {
           const avatarIdx = ((p.avatar % pr.avatarImgs.length) + pr.avatarImgs.length) % pr.avatarImgs.length;
           if (!pawn || pawn.color !== p.color || pawn.avatar !== avatarIdx) {
             if (pawn) scene.remove(pawn.group);
-            const rig = createPawnCharacter(avatarIdx, p.color, pr.pawnStyle ?? "generic");
+            const rig = createPawnCharacter(avatarIdx, p.color);
             const group = rig.group;
             scene.add(group);
             const pos0 = pr.displayPos[pi] ?? p.pos;
