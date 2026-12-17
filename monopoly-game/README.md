@@ -15,7 +15,7 @@
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
 | [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/01-updates.md) | 本次更新（2026-12-16） | `c5e0515dc0675241f471e0a330af42e59121408c440769be3ecbdb47ad9dd760` |
-| [02-questionnaire.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/02-questionnaire.md) | 使用說明、用途、學習技能詢問、情境式問卷、製作技能與方法 | `4298ef407a35774059888fffa9279517570942be10fc269f416ebacbe3dccaa8` |
+| [02-questionnaire.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/02-questionnaire.md) | 使用說明、用途、學習技能詢問、情境式問卷、製作技能與方法 | `5569a534300ca6dc6a4cf970592eff33238dba7f96bd0494cb8eec036936c1c9` |
 | [03-protocol-data-a.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/03-protocol-data-a.md) | 資料模型：房間狀態上半（Firebase 權威、後端裁判結算） | `fb875c4fac9c638034100350e87209a0600b76b428c780ca8d7e8e53e29602a8` |
 | [04-protocol-data-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/04-protocol-data-b.md) | 資料模型：房間狀態下半 | `b092d728ba1bab9cf2e714cac4edacecbb8e11368b071c5df75976ffc8f58ef9` |
 | [05-protocol-records.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/05-protocol-records.md) | 資料模型：戰績 records、前端本地狀態、藍圖版本紀錄 | `170a454016e82d55bf9664d0d9c60036d6b95e5552285b6fb03fa76e1fd08348` |
@@ -26,11 +26,11 @@
 | [10-pitfalls-a.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/10-pitfalls-a.md) | 注意事項（實作坑）上半 | `9c714174aa905e59288223990ceef6ad34085d3050ccce79664daee1d11cfe7a` |
 | [11-pitfalls-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/11-pitfalls-b.md) | 注意事項（實作坑）下半 | `9cfb40b3cd2a05844b7e682da214a63afa82cb6994b04060589248c03cc11131` |
 | [12-fake-completion.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/12-fake-completion.md) | 「假完成」防呆清單（逐項檢查） | `9bccf1f055bed42f03eb886e956d820f3fac8df25abc6341a0b32a7a302de737` |
-| [13-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/13-verification.md) | 空庫起始狀態、更新既有空間流程、去識別化要求、重建驗證清單 | `04fa1408e8362070a34c869508f908da87e4230ab2bf13343b320941721de8ae` |
+| [13-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/13-verification.md) | 空庫起始狀態、更新既有空間流程、去識別化要求、重建驗證清單 | `ea0c6240d64d2380a7b08b646c7eceb4ae66a3ae7734fc8cc3305da37141b79a` |
 
 指紋計算方式：依主檔 README.md、01 至 13 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `a4fa7f04`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`f59db1e8`
+版本指紋：`55717bd1`
 
 更新既有空間時，逐份比對附檔指紋：有變的附檔，其要求會套用到空間並附上驗證證據，細節見 01-updates.md 與 13-verification.md。（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以 a4fa7f04 代入）
