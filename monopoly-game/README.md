@@ -45,10 +45,10 @@
 | [12-fake-completion.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/12-fake-completion.md) | 「假完成」防呆清單（逐項檢查） | `9bccf1f055bed42f03eb886e956d820f3fac8df25abc6341a0b32a7a302de737` |
 | [13-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/13-verification.md) | 空庫起始狀態、更新既有空間流程、去識別化要求、重建驗證清單 | `6a1391480697007b14d262424df09ffb0c7e6cb4f0f4fb5146fc974aced7b29d` |
 
-指紋計算方式：依主檔 README.md、01 至 14 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `ef0ea646`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
+指紋計算方式：依主檔 README.md、01 至 14 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`ea649b04`
+版本指紋：`722e0923`
 
-更新既有空間時，逐份比對附檔指紋：有變的附檔，其要求會套用到空間並附上驗證證據，細節見 01-updates.md 與 13-verification.md。（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以 a4fa7f04 代入）
+更新既有空間時，逐份比對附檔指紋：有變的附檔，其要求會套用到空間並附上驗證證據，細節見 01-updates.md 與 13-verification.md。（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 | 14 | `14-smoothness-repair.md` | 7e2e9dab6e0da885ed5558524028281d6f519c195c17e221367be67bd39255b3 | 流暢度修補手冊：症狀→根源→修法→量測 |
