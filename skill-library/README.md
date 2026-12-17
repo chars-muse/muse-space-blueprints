@@ -20,12 +20,12 @@
 | [08-daily-schedules.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/08-daily-schedules.md) | 每日學習排程（建議設定）、助理維護排程總表（建好後每一項都要設定，不要跳過）、美感升級步驟（安裝後必做，之後每週維護） | `d87b37bc4700760b4671f074ddc21fb1352ab9e0331de2bffc1ff60ac7442a2b` |
 | [09-pitfalls.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/09-pitfalls.md) | 注意事項（實作坑，逐條避開）、空庫起始狀態 | `855dd217f69baebf1b7f2e972ddb1e0c049a479fe87a9425123a230ea1d2dc78` |
 | [10-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/10-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求 | `ae13bc5103bf8f2e7e812de9a9e6944a8bfb095dfb22ed35d0671bed362f16c2` |
-| [11-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/11-verification.md) | 重建驗證清單 | `b7157768b2e87ec4cc280c6a296044a7c96f5d3ba23fb575b3695549b75a2128` |
+| [11-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/11-verification.md) | 重建驗證清單 | `347472336ea0dbbc08fe828baa8534a968b96300096de0b8673bfc8633560eca` |
 | [12-verification-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/12-verification-b.md) | 重建驗證清單、2026-12-13 更新：聊天卡片系統與好友組隊大廳 | `f9e69b9c53cedd1ca633dd6ddc293f28cb39be9ebb04572daa2b439900747a29` |
 | [13-version-supplement.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/13-version-supplement.md) | 2026-12-13 補強：版本、更新與開局學習、流程補完（2026-12-13 檢查後補上）、旁白與像素動圖實作規格（照抄可重現）、技能進化技巧（多用才會變強） | `f0ef40d4bbe642dfeba6921703a39895b5950ee2ddd885aca519895973f244e1` |
 | [14-style-checklist.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/14-style-checklist.md) | 風格樣式檢驗清單（逐項驗，缺一不可） | `94ff39f89f9cc990b6bdd654c759b21fbf03f4ebf85a4b68e60613100395861a` |
 
-指紋計算方式：依主檔 README.md、01 至 14 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
+指紋計算方式：依主檔 README.md、01 至 14 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `abbe0d8d`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`1ffdd446`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`abbe0d8d`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 abbe0d8d 代入）
