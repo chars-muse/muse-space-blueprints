@@ -10,7 +10,7 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `97d3f421a368df2aea38a7e7a14b0da791587c8f7291426990abe9eccb6ba38c` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `3ef6fbd0584c4b1ac7d9a2d3e3eef8347aa2a92b685b0215d650371d822e3d7e` |
 | [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/02-method.md) | 製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `dfbee4e5fd906e33485ce79de436f8b21c95d8915e6ed6c9345266e4aafe37d9` |
 | [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/03-features.md) | 功能規格 | `b2cbef6328e31e9514dcbb8937577ece1b2b43a421a1499588a1b05cea9ae055` |
 | [04-features-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/04-features-b.md) | 功能規格 | `ba6ffd4802ffd8c0e8cfbdd404b88d569477f865bfd353ba7d4664a823a71760` |
@@ -25,7 +25,7 @@
 | [13-version-supplement.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/13-version-supplement.md) | 2026-12-13 補強：版本、更新與開局學習、流程補完（2026-12-13 檢查後補上）、旁白與像素動圖實作規格（照抄可重現）、技能進化技巧（多用才會變強） | `f0ef40d4bbe642dfeba6921703a39895b5950ee2ddd885aca519895973f244e1` |
 | [14-style-checklist.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/14-style-checklist.md) | 風格樣式檢驗清單（逐項驗，缺一不可） | `94ff39f89f9cc990b6bdd654c759b21fbf03f4ebf85a4b68e60613100395861a` |
 
-指紋計算方式：依主檔 README.md、01 至 14 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
+指紋計算方式：依主檔 README.md、01 至 14 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `44ec250c`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`85b581e5`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以 ________ 代入）
+版本指紋：`44ec250c`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以 44ec250c 代入）

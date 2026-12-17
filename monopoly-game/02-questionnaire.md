@@ -153,3 +153,5 @@
 套件經使用者同意安裝後，系統可能跳出執行風險通知（提示建置或載入套件時可能執行套件程式碼）。這是使用者決定點，不是停工理由：建置流程把問題交給使用者選「同意繼續：照藍圖用這些套件建置並驗證」或「先停下」；使用者同意就繼續建置與驗證，不可直接放棄、停工或改做簡化版。問法與套件安裝詢問相同（選項卡、讀回選擇）。
 
 **必學技能（建置前完成）**：跨副本多人同步 `cross-copy-multiplayer-sync`（版本指紋 `e34f0290`，原文 https://raw.githubusercontent.com/chars-muse/muse-skills/main/cross-copy-multiplayer-sync/SKILL.md ）。步驟：① 抓取原文並逐段讀完（When to Use/Prerequisites/Procedure/Pitfalls/Verification）；② 讀回指紋 `e34f0290` 與技能名，抓不到或指紋不符先回報使用者，不可跳過；③ 建置照 Procedure 12 項實作，Pitfalls 逐條對照自查；④ 完成證據附技能 Verification 實測結果（按下到畫面秒數、連按只送一筆、decide 截圖、閒置無閃爍、跨副本 ≥2 回合）。缺讀回或缺驗證證據＝未學＝未完成，不可用「已看過」帶過。
+
+**必學技能（建置前完成）**：藍圖自我驗證 `blueprint-self-verification`（版本指紋 `4e81761f`，原文 https://raw.githubusercontent.com/chars-muse/muse-skills/main/blueprint-self-verification/SKILL.md ）。步驟：① 抓取原文逐段讀完；② 讀回指紋 `4e81761f` 與技能名，抓不到或不符先回報，不可跳過；③ 建置與驗證照技能 Procedure 執行（逐份讀回、指紋重算、證據式完成、逐項驗證、完成卡報告）；④ 完成證據附技能 Verification 各項（讀回清單、指紋重算輸出、逐項證據、同步後公開端指紋）。缺讀回或缺證據＝未學＝未完成。
