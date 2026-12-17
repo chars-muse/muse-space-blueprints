@@ -29,3 +29,6 @@
 
 **容器模擬會假通過（2026-12-17 真機實測）**：把對局容器固定成各高度再量測，量的是容器不是真實可視區，offsetTop 恆為 0，模擬全真、真機骰子照樣被切。自我檢測必須讀即時 visualViewport（height 與 offsetTop 兩值都顯示在狀態面板），根容器高度與定位同時綁 visualViewport.height 與 offsetTop，監聽 visualViewport 的 resize 與 scroll 即時重排。容器模擬只能當輔助，真機截圖（Muse app 選項列與瀏覽器工具列都在）才是過關證據；只有模擬證據＝未完成。
 
+**宿主底部遮擋（2026-12-17 真機根因）**：Muse 網頁版底部選項列疊在 visualViewport 之內，visualViewport.height 包含被疊住的區域，只用 visualViewport 量測會假通過。手機版面有效高度 = visualViewport.height 減底部遮擋預留（實測選項列約 99px，預留 112px；對局、大廳、等待大廳、結算、彈窗都套用），底部操作列完整落在預留區上方；自我檢測的可視區用扣除預留後的有效高度，狀態面板顯示 visualViewport height、offsetTop 與有效高度。定位繞過宿主預留底部空間（position:fixed 貼視窗底）是這類被切的常見根因。
+
+
