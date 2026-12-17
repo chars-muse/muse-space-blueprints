@@ -14,6 +14,6 @@
 | [02-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/02-features.md) | 功能規格、Actions 清單、助理維護排程總表（建好後每一項都要設定，不要跳過）、注意事項（實作坑，逐條避開）、空庫起始狀態 | `d91a98629bfd4b6639723dc6bf7c938dc3d776d82f4e359f5b672da4847538f5` |
 | [03-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/03-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求、重建驗證清單 | `558a89d43d25b21903a4b729a81cd3bab20060a49f30b51da247e0991d6cb1f9` |
 
-指紋計算方式：依主檔 README.md、01 至 03 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `932ca372`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
+指紋計算方式：依主檔 README.md、01 至 03 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
-版本指紋：`932ca372`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以 932ca372 代入）
+版本指紋：`2f772169`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
