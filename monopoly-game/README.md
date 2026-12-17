@@ -15,13 +15,13 @@
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
 | [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/01-updates.md) | 本次更新（2026-12-16） | `aef9643ebbb19a58374234852b7f759f397f7e6c8a84e42573d9f5705b5bbc13` |
-| [02-questionnaire.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/02-questionnaire.md) | 使用說明、用途、學習技能詢問、情境式問卷、製作技能與方法 | `c6cceb5b680e8bd0595a4bf1f33239fa51f6ac9f30918c13e14e889a253699aa` |
+| [02-questionnaire.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/02-questionnaire.md) | 使用說明、用途、學習技能詢問、情境式問卷、製作技能與方法 | `80793badf8538904f8bbe6e4dc531c333624849c5a26b86dd38c31636b2a5311` |
 | [03-protocol-data-a.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/03-protocol-data-a.md) | 資料模型：房間狀態上半（Firebase 權威、後端裁判結算） | `fb875c4fac9c638034100350e87209a0600b76b428c780ca8d7e8e53e29602a8` |
 | [04-protocol-data-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/04-protocol-data-b.md) | 資料模型：房間狀態下半 | `b092d728ba1bab9cf2e714cac4edacecbb8e11368b071c5df75976ffc8f58ef9` |
 | [05-protocol-records.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/05-protocol-records.md) | 資料模型：戰績 records、前端本地狀態、藍圖版本紀錄 | `170a454016e82d55bf9664d0d9c60036d6b95e5552285b6fb03fa76e1fd08348` |
 | [06-features-a.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/06-features-a.md) | 功能規格：後端裁判架構、連線分工、房間流程、頭像、棋盤與經濟公式 | `e1cba8b4adfd9a29064c7d24d34c54bb70678cda6bf1603a6a22a4ceb4b5259a` |
 | [07-features-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/07-features-b.md) | 功能規格：回合結算、畫面規格、格子詳情、棋盤美術（Three.js 真 3D） | `6f9ab58d5479202c1535effd86e56e5fd74b7a6b0601284fc506ed24fd5612ee` |
-| [08-assets-limits.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/08-assets-limits.md) | 素材包（圖像包＋音樂包）、硬門檻、明確不做的功能 | `6163a7e3cca197fb731727ed00c64e78fd76f08bee165846d6b0f9e529830f4c` |
+| [08-assets-limits.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/08-assets-limits.md) | 素材包（圖像包＋音樂包）、硬門檻、明確不做的功能 | `70d467fc5fad5e5aed5427134093e7200ea5d676a5cf2c45f6a5462341285daa` |
 | [09-actions-schedules.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/09-actions-schedules.md) | Actions 清單、助理維護排程總表、AI 代管戰況卡與卡片規格 | `bed998a539600f33d3953d3e2adec9978a8e7f60fb4a1f16d872a963b8c662c5` |
 | [10-pitfalls-a.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/10-pitfalls-a.md) | 注意事項（實作坑）上半 | `165c13365b5e84a54141c4d5823da214757cd825aaa0c8b37bb90a20a1982297` |
 | [11-pitfalls-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/11-pitfalls-b.md) | 注意事項（實作坑）下半 | `25cc14fd7b0cb60141078b5c633943b4688767971bb0b775abf4a69429496a8c` |
@@ -31,4 +31,4 @@
 指紋計算方式：依主檔 README.md、01 至 13 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`7f89d7c6`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以 ________ 代入）
+版本指紋：`a5f6baac`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以 ________ 代入）
