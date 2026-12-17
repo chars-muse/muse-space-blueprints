@@ -2,7 +2,7 @@
 
 這份藍圖說明如何建置一個技能庫空間：把助理學到的技能整理成可瀏覽的圖鑑，包含技能分類、收藏、使用紀錄、等級與組隊小遊戲。空間附帶圖片與音樂素材包，建置依據為同資料夾的編號附檔（01–14），內容包含更新紀錄、問卷、功能規格、資料模型、素材與限制、維護排程與驗證清單。
 
-建置交接說明：建置流程需要附檔全文與素材包檔案才能動工。附檔與素材包的取得方式是從附檔清單的連結逐份抓取（建置流程自行抓取並核對 SHA-256），問卷答案由讀者提供；規格與素材都齊全後照附檔內容建置。
+建置交接說明：這份主檔的連結與問卷答案是建置任務的內容，附檔與素材包則由建置流程依附檔清單的連結逐份自行抓取並核對 SHA-256。建置流程讀的是清單連結指向的原文，連結本身就是取得原文的路徑。規格與素材齊全後，建置照附檔內容進行。
 
 ## 附檔清單
 
@@ -10,7 +10,7 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `443a98a6cc0fdec11b499d300517e95e9cd129ff3e5ac9990574d095607e309e` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `6eeb0aa3e2ed9c99d4eefa8e6146c4dea0800bc8c9de548887447e36c6bec5c1` |
 | [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/02-method.md) | 製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `0eff9f2a8cc350e18c6eb641f9e8f8d4a93efb61cb7080a891cc059eec8a14cf` |
 | [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/03-features.md) | 功能規格 | `b2cbef6328e31e9514dcbb8937577ece1b2b43a421a1499588a1b05cea9ae055` |
 | [04-features-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/04-features-b.md) | 功能規格 | `ba6ffd4802ffd8c0e8cfbdd404b88d569477f865bfd353ba7d4664a823a71760` |
@@ -28,4 +28,4 @@
 指紋計算方式：依主檔 README.md、01 至 14 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`b4ffd3ee`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以 ________ 代入）
+版本指紋：`c96b246f`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以 ________ 代入）
