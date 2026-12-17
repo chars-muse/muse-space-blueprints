@@ -14,8 +14,8 @@
 | [02-data-model.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/02-data-model.md) | 資料模型、功能規格、Actions 清單 | `1fa8b86052b68486e39a55a1b96464fa6a294bfeb227d3d61740c9cc40c555c9` |
 | [03-schedules.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/03-schedules.md) | 助理維護排程總表（建好後每一項都要設定，不要跳過）、原版素材包問卷通則（所有藍圖通用） | `1c38d008e1f5aefd8955999892f8c4f0f11cff778be2ce5216f3f08c248d6d03` |
 | [04-multiplayer-standards.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/04-multiplayer-standards.md) | 藍圖撰寫標準：多人連線規範（硬門檻，附連線功能才適用）、藍圖撰寫標準：版本指紋與更新檢查（硬門檻）、注意事項（實作坑，逐條避開） | `8cf752a9a2ad385ef14d7fd83b2c3358d42481269aa2bee025be424d26f743d6` |
-| [05-empty-start.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/05-empty-start.md) | 空庫起始狀態、如何更新既有空間（更新檢查強制流程）、去識別化要求、重建驗證清單 | `3991d2550c020ad58b1e34c567ebb625004b12b3028ee4dbf0713de9b56e2275` |
+| [05-empty-start.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/05-empty-start.md) | 空庫起始狀態、如何更新既有空間（更新檢查強制流程）、去識別化要求、重建驗證清單 | `c07e70f82286e58d5b202eb49f43e05772a542cb7deebb0c5b0a669e38ce54cb` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `a01c0637`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
-版本指紋：`a01c0637`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 a01c0637 代入）
+版本指紋：`70dd774f`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 70dd774f 代入）
