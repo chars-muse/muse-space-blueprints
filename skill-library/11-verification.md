@@ -24,7 +24,7 @@
 - [] 推薦：新推薦出現（滑入＋NEW）、收藏後消失、略過後消失、無待確認時整區隱藏
 - [] 連結檢查（傳送門巡邏）：N/N 顯示正確，失效標記正確；未設定 repo 時顯示設定教學入口而非無反應
 - [] 無 GitHub 模式：傳送門隱藏或顯示「設定技能分享 repo 後開啟傳送門」入口（點了進設定教學）、卡片無連結失效標記、詳情顯示全文檢視而非 SKILL.md 連結、分享走全文、分類/收藏/使用紀錄/MMORPG 核心功能正常；設定 repo 後傳送門自動出現
-- [] 組隊 Firebase 同步（2026-12-18）：大廳索引 /rooms/LOBBY1/skillLobby、隊伍房 /rooms/{隊長邀請6碼}/skillParty 經後端 action 代理（fbLobbyRead/fbLobbyWrite/fbPartySync/fbPartyDamage/fbRaidSync/fbRaidDamage/fbSyncCheck），前端不直連 Firebase 網域；fbSyncCheck 全 true（大廳卡寫入後讀回一致、隊伍總傷害＝成員傷害加總、ETag 412 重試 1 次成功）；攻擊後 Firebase 隊伍房總傷害更新且頁面顯示一致；關閉招募後大廳卡消失、重開卡回來；解散聯軍後大廳無殘留卡；meta 無變化讀取回應 ≤100 bytes 等級（快速路徑）；累計傷害 max 冪等（重送不重複計）；面板「組隊 Firebase 同步」項 true。只寫本機、沒真的寫進 Firebase＝未完成
+- [] 組隊 Firebase 同步（2026-12-18）：大廳索引 /rooms/LOBBY1/skillLobby、隊伍房 /rooms/{隊長邀請6碼}/skillParty 經後端 action 代理（fbLobbyRead/fbLobbyWrite/fbPartySync/fbPartyDamage/fbRaidSync/fbRaidDamage/fbSyncCheck），前端不直連 Firebase 網域；fbSyncCheck 全 true（大廳卡寫入後讀回一致、隊伍總傷害＝成員傷害加總、ETag 412 重試 1 次成功）；攻擊後 Firebase 隊伍房總傷害更新且頁面顯示一致；關閉招募後大廳卡消失、重開卡回來；解散聯軍後大廳無殘留卡；meta 無變化讀取回應 ≤100 bytes 等級（快速路徑）；累計傷害 max 冪等（重送不重複計）；面板「組隊 Firebase 同步」項 true。前端直連 Firebase 網域、只寫本機、沒真的寫進 Firebase、fbSyncCheck 缺失或非全 true＝未完成；必學技能 cross-copy-multiplayer-sync 讀回指紋與 Verification 證據附上（缺＝未完成）
 - [] 無 GitHub 組隊：未連接 GitHub 時仍可建立隊伍當隊長、產生邀請碼、接受邀請碼申請、打隊伍 BOSS 並領獎；組隊頁顯示「沒 GitHub 也能當隊長建隊」說明（GitHub 只影響公開大廳曝光、讀大廳免 GitHub 帳號、三條公開招募路徑），文案不得寫成需要 GitHub 才能組隊；隊伍卡標「待同步公開大廳」且大廳仍能讀到別人隊伍
 - [] HP 雙模式：有 repo 時 HP = 連結健康 50%＋健康度 50%（標籤「HP 連結健康」、旁邊 N/N 正常、失效扣分並提示修復）；無 repo 時 HP = 健康度（標籤「健康度」），三項組成（活躍比例 40/維護新鮮度 35/候選處理 25）逐項手算與顯示一致，點 HP 明細與扣分原因正確，HP<60 出現維護提示（每日學習/處理候選/復盤 stale）；兩種模式都不出現 0/0，空庫 HP 顯示 100「新庫」；設定 repo 後 HP 自動切加權模式
 - [] 類別體系：技能分類都在建議 14 類內、沒有同義重複類別、沒有只有 1 個技能的碎片類別（或已併入最接近類別）、類別名手機上完整顯示不截斷

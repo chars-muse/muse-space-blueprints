@@ -130,3 +130,6 @@
 ### 技能觸發描述為必需（2026-12-17）
 
 每份 SKILL.md 必須有 frontmatter，description 寫觸發情境（何時該用、使用者會怎麼問）而非功能摘要；沒有觸發描述的技能在搜尋中找不到，等於不存在。學習新技能與技能改版都適用：交付前驗證 frontmatter 合法，並以自然問法實搜確認命中。既有技能缺此項者，巡檢時整批補齊並重算指紋。
+
+## 必學技能（組隊 Firebase 同步，2026-12-18）
+建置組隊 Firebase 同步前必學 `cross-copy-multiplayer-sync` 技能（跨副本多人同步）：取全文、讀回指紋、照 Procedure 實作（後端代理、ETag 樂觀鎖＋412 重試、meta 快速路徑、冪等累計），並附 Verification 證據（fbSyncCheck 全 true、meta 大小、412 重試）。技能沒存檔或沒附證據＝組隊未完成。技能庫藍圖的 Firebase 寫法與地產大亨藍圖同等規格，不准簡化成「有同步就好」。
