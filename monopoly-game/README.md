@@ -25,12 +25,12 @@
 | [09-actions-schedules.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/09-actions-schedules.md) | Actions 清單、助理維護排程總表、AI 代管戰況卡與卡片規格 | `bed998a539600f33d3953d3e2adec9978a8e7f60fb4a1f16d872a963b8c662c5` |
 | [10-pitfalls-a.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/10-pitfalls-a.md) | 注意事項（實作坑）上半 | `d349f37df9ce463eb156de60df16515af870680920f39dfb322dc866926f2b6b` |
 | [11-pitfalls-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/11-pitfalls-b.md) | 注意事項（實作坑）下半 | `9cfb40b3cd2a05844b7e682da214a63afa82cb6994b04060589248c03cc11131` |
-| [12-fake-completion.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/12-fake-completion.md) | 「假完成」防呆清單（逐項檢查） | `4b5b7616efde8aea323a02b232e063b3a9d92ad5c79d6bf939089a387d278122` |
-| [13-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/13-verification.md) | 空庫起始狀態、更新既有空間流程、去識別化要求、重建驗證清單 | `685afcb4736a703f085d2ed9a8071a6baadf18be3f9cc99c2e06ebf330a9cb89` |
+| [12-fake-completion.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/12-fake-completion.md) | 「假完成」防呆清單（逐項檢查） | `9bccf1f055bed42f03eb886e956d820f3fac8df25abc6341a0b32a7a302de737` |
+| [13-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/13-verification.md) | 空庫起始狀態、更新既有空間流程、去識別化要求、重建驗證清單 | `364696fa84efe377f411e0a9bd018e899ab5bf375236ffd982ebe70643a9719f` |
 
 指紋計算方式：依主檔 README.md、01 至 13 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `a4fa7f04`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`ef189d7a`
+版本指紋：`e4f5db41`
 
 更新既有空間時，逐份比對附檔指紋：有變的附檔，其要求會套用到空間並附上驗證證據，細節見 01-updates.md 與 13-verification.md。（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以 a4fa7f04 代入）
