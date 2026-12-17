@@ -23,7 +23,7 @@
 | [07-features-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/07-features-b.md) | 功能規格：回合結算、畫面規格、格子詳情、棋盤美術（Three.js 真 3D） | `6f9ab58d5479202c1535effd86e56e5fd74b7a6b0601284fc506ed24fd5612ee` |
 | [08-assets-limits.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/08-assets-limits.md) | 素材包（圖像包＋音樂包）、硬門檻、明確不做的功能 | `70d467fc5fad5e5aed5427134093e7200ea5d676a5cf2c45f6a5462341285daa` |
 | [09-actions-schedules.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/09-actions-schedules.md) | Actions 清單、助理維護排程總表、AI 代管戰況卡與卡片規格 | `bed998a539600f33d3953d3e2adec9978a8e7f60fb4a1f16d872a963b8c662c5` |
-| [10-pitfalls-a.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/10-pitfalls-a.md) | 注意事項（實作坑）上半 | `4024d59adc59ca02f3336f68c6ab2dbca4ec6a15e12270ed9ff8b2e5b37e1d95` |
+| [10-pitfalls-a.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/10-pitfalls-a.md) | 注意事項（實作坑）上半 | `568791ece1ab175ea6cb46a997e6fde354fb1733701ee26e562fee8538e68045` |
 | [11-pitfalls-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/11-pitfalls-b.md) | 注意事項（實作坑）下半 | `25cc14fd7b0cb60141078b5c633943b4688767971bb0b775abf4a69429496a8c` |
 | [12-fake-completion.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/12-fake-completion.md) | 「假完成」防呆清單（逐項檢查） | `4b5b7616efde8aea323a02b232e063b3a9d92ad5c79d6bf939089a387d278122` |
 | [13-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/13-verification.md) | 空庫起始狀態、更新既有空間流程、去識別化要求、重建驗證清單 | `cb7ac8b732bf7ba425241090bdb61d2a3334ab74acdb8da631e87a0223df9f2a` |
@@ -31,6 +31,6 @@
 指紋計算方式：依主檔 README.md、01 至 13 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`99fd14c8`
+版本指紋：`c3dd45aa`
 
 更新既有空間時，逐份比對附檔指紋：有變的附檔，其要求會套用到空間並附上驗證證據，細節見 01-updates.md 與 13-verification.md。（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以 ________ 代入）
