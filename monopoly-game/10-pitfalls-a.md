@@ -26,3 +26,6 @@
 ### 瀏覽器工具列吃高（visualViewport）
 
 手機瀏覽器（尤其 app 內瀏覽器）工具列會吃掉底部高度，100dvh 與 innerHeight 可能大於實際可視區，底部操作列（擲骰按鈕）會被切一半。版面高度一律以 visualViewport 為準：監聽 visualViewport resize/scroll，根容器高度 = visualViewport.height，底部操作列固定在 visualViewport 可視區底部（計入 offsetTop），畫布 flex 收縮讓位。自我檢測的「可視區」也必須用 visualViewport 量測（元素邊界完整落在 visualViewport 內才算 true），用 innerHeight 量測會假通過。驗證時要在瀏覽器工具列存在的狀態截圖，工具列收起的截圖不算數。Muse app 內開啟時下方還有一列 app 選項列（聊天/資料庫/想法等圖示），可用高度再少一截，截圖驗證必須包含這列存在的狀態，操作列完整落在選項列上方才算過。
+
+**容器模擬會假通過（2026-12-17 真機實測）**：把對局容器固定成各高度再量測，量的是容器不是真實可視區，offsetTop 恆為 0，模擬全真、真機骰子照樣被切。自我檢測必須讀即時 visualViewport（height 與 offsetTop 兩值都顯示在狀態面板），根容器高度與定位同時綁 visualViewport.height 與 offsetTop，監聽 visualViewport 的 resize 與 scroll 即時重排。容器模擬只能當輔助，真機截圖（Muse app 選項列與瀏覽器工具列都在）才是過關證據；只有模擬證據＝未完成。
+
