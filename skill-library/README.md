@@ -34,7 +34,7 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `ca09c3619c11299aad12f9712ddeb3e91d0cec8b9e34dd1629ec188599ad7788` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `e98bd8b0a63b97807dc7ce9a3640235e51509dc77d95034f7cce40dd583b491e` |
 | [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/02-method.md) | 製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `a1840fd5fc04f5ad936dfed506ad98d5116ef3a35321e9b51c882e90674201e2` |
 | [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/03-features.md) | 功能規格 | `3361aa4588ba2101f3c2366c5d3df1b8387933c297c0c4f118b8d9881a9f25fe` |
 | [04-features-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/04-features-b.md) | 功能規格 | `2ea8e6e8a6f2e83b1cdc0bd59e3f8ff14c4047722a9302fb3b89fce4e5881b31` |
@@ -45,13 +45,13 @@
 | [09-pitfalls.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/09-pitfalls.md) | 注意事項（實作坑，逐條避開）、空庫起始狀態 | `72339fa2134a814456aafab5dccfeab234819cc5542705797487fd66b1f4c55e` |
 | [10-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/10-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求 | `ae13bc5103bf8f2e7e812de9a9e6944a8bfb095dfb22ed35d0671bed362f16c2` |
 | [11-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/11-verification.md) | 重建驗證清單 | `a4ac6064fdb4ef4e944adc441433e797349728fc1b839f00e66b80e0b114d9af` |
-| [12-verification-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/12-verification-b.md) | 重建驗證清單、2026-12-13 更新：聊天卡片系統與好友組隊大廳 | `a9719d3901a6b170a04781f212392a716bb5dde80a83a32b9f4247d9091c8848` |
+| [12-verification-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/12-verification-b.md) | 重建驗證清單、2026-12-13 更新：聊天卡片系統與好友組隊大廳 | `b40c94cf6574c88b9da79fe2931958fc9c6495edd346d165e025b17396486418` |
 | [13-version-supplement.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/13-version-supplement.md) | 2026-12-13 補強：版本、更新與開局學習、流程補完（2026-12-13 檢查後補上）、旁白與像素動圖實作規格（照抄可重現）、技能進化技巧（多用才會變強） | `dfca9b895db76b9fb0e0d07ea06a362bb5cb01e460bebab5e31a86a75c7660cd` |
 | [14-style-checklist.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/14-style-checklist.md) | 風格樣式檢驗清單（逐項驗，缺一不可） | `3753d207ec7681b82ece9b2159e08040c89aa57cf33c9a65cac9f3cb61b4f2c7` |
 
 指紋計算方式：依主檔 README.md、01 至 15 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`212f2b91`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`bc58eb63`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
 | 15 | `15-repair-manual.md` | cdf8f3712c461854dee9920eed3de0efa6c6bc40aa5d773ee98bbcb9fbe253f5 | 附檔 |
