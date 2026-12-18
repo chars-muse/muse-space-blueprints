@@ -34,10 +34,10 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `b535fb4feb66a724dc09d3b6fd45fbd80929ed33f3d1a4ba0a847b6cd57321f8` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `5459799ad9a3c088448494470d759f00aff7669edb84b3a10e99f45fb127c000` |
 | [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/02-method.md) | 製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `a1840fd5fc04f5ad936dfed506ad98d5116ef3a35321e9b51c882e90674201e2` |
 | [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/03-features.md) | 功能規格 | `3361aa4588ba2101f3c2366c5d3df1b8387933c297c0c4f118b8d9881a9f25fe` |
-| [04-features-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/04-features-b.md) | 功能規格 | `738ebd8ecb1ca5fad6b402a42f5af8701c41bb390e617b627b3895604ccdc20b` |
+| [04-features-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/04-features-b.md) | 功能規格 | `2ea8e6e8a6f2e83b1cdc0bd59e3f8ff14c4047722a9302fb3b89fce4e5881b31` |
 | [05-features-c.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/05-features-c.md) | 功能規格 | `6ed2daec1a615e2de2c027865c24e5e7c9cf917c3f9eb2ce19efc56f35ff53dd` |
 | [06-features-d.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/06-features-d.md) | 功能規格 | `a84d3cb2c85ba0344b1f0defbd1671ec7f02d31131ab8833463f4220ef1f8813` |
 | [07-features-e.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/07-features-e.md) | 功能規格、Actions 清單、助理維護規則（寫進你自己的工作守則） | `60ea34e3df0140611c51a854492b77f808bb686e50ed85b314546ddd486090c6` |
@@ -52,6 +52,6 @@
 指紋計算方式：依主檔 README.md、01 至 15 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`43199b97`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`91a0b327`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
-| 15 | `15-repair-manual.md` | 4db80b25f3df24258fab80610f1494082977d3d85bfd8ec70653917ecfca4898 | 附檔 |
+| 15 | `15-repair-manual.md` | 50debf8858dab37633d5a04fe1e1f2a086908f19523079dd3ebb7905e18fffc0 | 附檔 |
