@@ -14,14 +14,14 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、追蹤對象參數表（範例：TWICE，可整組替換）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習） | `6e6784fe8b7e4217fec172c5de06086ff7b2cd2fa6a990ad2ee6d1b177151e45` |
-| [02-data-model.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/02-data-model.md) | 資料模型、功能規格、Actions 清單 | `36e7f1ec2377ca903648a9f95e47ad004d4682b17af3591319de464da5c8d0ff` |
-| [03-notification-cards.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/03-notification-cards.md) | 通知卡規格（正式章節）、助理維護排程總表（建好後每一項都要設定，不要跳過）、公開版同步（啟用時）、注意事項（實作坑）、空庫起始狀態 | `49b5f400760ba3c07d0b24dc8463e7fd810774e0435c2384721a6c58feb07ec2` |
-| [04-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/04-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求、重建驗證清單 | `a2ad856420c5c75591d2494a6e4017611af87764bcaff2b687905e3793f1bb8c` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/01-updates.md) | 本次更新（2026-12-18）、製作前先詢問使用者（情境式問卷）、追蹤對象參數表（範例：TWICE，可整組替換）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習） | `be07ba3439672620d4f3489cf48b5a4dfb10376738a0882dcdb2852997972656` |
+| [02-data-model.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/02-data-model.md) | 資料模型、功能規格、Actions 清單 | `bbffe071124e03354fc1c0a71838284389ba3ab4ad72905fdb64a96915d4d136` |
+| [03-notification-cards.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/03-notification-cards.md) | 通知卡規格（正式章節）、助理維護排程總表（建好後每一項都要設定，不要跳過）、公開版同步（啟用時）、注意事項（實作坑）、空庫起始狀態 | `f4758c4feb6aaf9e7ffe24b0d3da64108fdfe8836ea6cdc48b2a32ce4a192e32` |
+| [04-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/04-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求、重建驗證清單 | `1a87fe2e8826ae28315cf9f43af0aa889f4ad4e055ead0f34b1e32fe7448710e` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
-版本指紋：`3d34222c`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`d7c8d92c`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
-| 4 | `04-update-flow.md` | a2ad856420c5c75591d2494a6e4017611af87764bcaff2b687905e3793f1bb8c | 附檔 |
-| 5 | `05-repair-manual.md` | d8dc261e277ff134f6e129b959242f8103ce2a0c01140dd58eae5e768f29bd90 | 附檔 |
+| 4 | `04-update-flow.md` | 1a87fe2e8826ae28315cf9f43af0aa889f4ad4e055ead0f34b1e32fe7448710e | 附檔 |
+| 5 | `05-repair-manual.md` | e641bc89421e583fd5b182eb88c194ece728b7b6cee744f9b09bc5d4b7781c54 | 附檔 |
