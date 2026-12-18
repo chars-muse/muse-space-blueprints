@@ -28,6 +28,16 @@
 
 舊版後端房間 actions（createroom/joinroom/listrooms 等）如已存在可保留相容，但新版 UI 不得再用它們建立/加入房間；跨副本房間發現走 P2P 信令＋Firebase 後端代理中繼。前端禁止直連 Firebase 或任何外部中繼（真實 muse.ai 空間 iframe `connect-src` 只放同源，直連必被擋）。
 
+### 房間註冊表（監控自動發現，必做）
+
+RTDB 規則只開 `/rooms/{6碼}` 讀寫、列不出全部房間；監控工具要知道「現在有哪些房在跑、誰在裡面」，靠後端自己登記：
+
+- 節點寫死：`/rooms/REGST1/registry/{房號}`，每筆 `{code, kind:"monopoly", players:[玩家名], createdAt, lastSeenAt, seq}`（時間 ISO 字串）。
+- 寫入時機：`fbCreateRoom` 建房成功後寫登記（players 含房主）；玩家加入/離開/AI 代管狀態變化時更新 players 與 lastSeenAt；裁判結算時先讀登記筆，lastSeenAt 距今超過 60 秒才更新 lastSeenAt 與 seq（禁止每回合都寫，省流量）；房間結束或全員離開時刪除登記筆。
+- 每個後端只寫自己房號那一筆（單筆 PUT），不整包覆寫註冊表，避免多副本互相蓋掉。
+- 註冊表寫入失敗不得影響建房與結算（靜默略過，最多重試一次）；前端不直連 Firebase，登記一律後端寫。
+- 監控端讀註冊表自動列房；登記存在但房間讀回 null＝已結束房，監控可清登記；刪房時房間與登記一併刪除。
+
 ## 助理維護排程總表（建好後逐項確認，不要跳過）
 
 | # | 項目 | 頻率 | 內容 | 回報條件 |

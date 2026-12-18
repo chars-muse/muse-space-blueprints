@@ -18,13 +18,13 @@
 6. 商店：底部滑出面板、像素商人與對話泡泡、道具/裝備/強化/外觀四分頁、外觀分頭像外觀與戰場背景兩子分類、購買自動裝備、帳本冪等、金幣餘額。
 7. 裝備面板：像素小人＋六部位技能格（屬性對應、收藏並裝備一鍵）、部位裝備道具、物理/魔法雙攻防。
 8. 技能樹：依屬性分區、節點點開詳情、熟練階級動畫（精通發光/大師粒子/傳說全屏）。
-9. 組隊（Firebase 同步，照地產大亨同等硬規格）：組隊大廳、邀請碼、隊伍 BOSS 戰、隊員貢獻。大廳、隊伍傷害與聯軍一律走 Firebase Realtime Database，經空間後端 action 代理（前端直連 Firebase 網域＝失敗，iframe 同源限制下必然被擋）。資料結構寫死：大廳索引 `/rooms/LOBBY1/skillLobby`、隊伍房 `/rooms/{隊長邀請6碼}/skillParty`、聯軍房 `/rooms/{聯軍6碼}/skillRaid`，RTDB 規則只開 `/rooms/{6碼}` 讀寫（`$room.matches(/^[A-Z0-9]{6}$/)`，根目錄讀寫全關）。後端 actions 必備：`fbLobbyRead`／`fbLobbyWrite`／`fbPartySync`／`fbPartyDamage`／`fbRaidSync`／`fbRaidDamage`／`fbSyncCheck`。寫入一律 ETag 樂觀鎖（if-match）＋412 重讀重套、只寫變動欄位、累計傷害取 max 冪等（重送不重複計）；無變化讀取走 meta 快速路徑（seq 未變只回 meta，≤100 bytes 等級）。申請與核准走助理訊息附人物卡，核准後成員寫入隊伍房；隊長關閉招募大廳卡消失、重開卡回來；解散聯軍清大廳殘留卡與聯軍房。GitHub 大廳檔案不是同步來源，傷害包只留手動備援。完成證據（缺一＝未完成）：fbSyncCheck 全 true 輸出（大廳卡寫入後讀回一致、隊伍總傷害＝成員加總、ETag 412 重試成功）、攻擊後 Firebase 房間總傷害更新且頁面一致、關閉招募後大廳卡消失截圖、meta 無變化回應大小數字。細節見附檔 12、13；同步異常照附檔 15 症狀 10 修。
+9. 組隊（Firebase 同步，照地產大亨同等硬規格）：組隊大廳、邀請碼、隊伍 BOSS 戰、隊員貢獻。大廳、隊伍傷害與聯軍一律走 Firebase Realtime Database，經空間後端 action 代理（前端直連 Firebase 網域＝失敗，iframe 同源限制下必然被擋）。資料結構寫死：大廳索引 `/rooms/LOBBY1/skillLobby`、隊伍房 `/rooms/{隊長邀請6碼}/skillParty`、聯軍房 `/rooms/{聯軍6碼}/skillRaid`，RTDB 規則只開 `/rooms/{6碼}` 讀寫（`$room.matches(/^[A-Z0-9]{6}$/)`，根目錄讀寫全關）。後端 actions 必備：`fbLobbyRead`／`fbLobbyWrite`／`fbPartySync`／`fbPartyDamage`／`fbRaidSync`／`fbRaidDamage`／`fbSyncCheck`。寫入一律 ETag 樂觀鎖（if-match）＋412 重讀重套、只寫變動欄位、累計傷害取 max 冪等（重送不重複計）；無變化讀取走 meta 快速路徑（seq 未變只回 meta，≤100 bytes 等級）。申請與核准走助理訊息附人物卡，核准後成員寫入隊伍房；隊長關閉招募大廳卡消失、重開卡回來；解散聯軍清大廳殘留卡與聯軍房。GitHub 大廳檔案不是同步來源，傷害包只留手動備援。完成證據（缺一＝未完成）：fbSyncCheck 全 true 輸出（大廳卡寫入後讀回一致、隊伍總傷害＝成員加總、ETag 412 重試成功）、攻擊後 Firebase 房間總傷害更新且頁面一致、關閉招募後大廳卡消失截圖、meta 無變化回應大小數字。房間註冊表必做：隊伍房/聯軍房建立、隊員加入離開、傷害同步心跳（60 秒節流，先讀登記判斷）由後端登記到 `/rooms/REGST1/registry/{房號}`（欄位 code、kind（skillParty 或 skillRaid）、players、createdAt、lastSeenAt、seq），解散隊伍刪登記；大廳 LOBBY1 不登記；登記失敗不影響組隊同步。讓監控能自動發現房間與隊員。細節見附檔 12、13；同步異常照附檔 15 症狀 10 修，監控看不到房間照症狀 15 修。
 10. 寵物：寵物圖鑑、餵食、等級徽記。
 11. 地下城與遠征：地下城入口卡與樓層進度、遠征地圖與獎勵。
 12. 玩法說明：整螢幕全頁、3 步新手引導、屬性說明章節（數字以程式實際值為準）。
 13. 排程 5 項：每日學習、定期檢查、每週維護、每月復盤、每日戰況卡（建立後查證啟用中）；每日戰況結算含使用紀錄對帳步（逐筆比對紀錄檔與空間、雙向修正、未入庫補登、結果一行回報），每週維護含完整對帳（細節附檔 08）。
 14. 素材包：圖像包與音樂包各自獨立詢問、預設使用原版；使用時逐檔 SHA-256 驗證（圖像 452 檔、音樂 35 檔），不符停下回報。
-15. 完成度檢測面板：設定頁逐項 true/false（對應以上 1–14 的關鍵項，含「組隊 Firebase 同步」實測項）＋藍圖指紋，實際量測、false 紅字。含「字級收斂」實測項：全空間字級只用四階 32/20/14/12px（主標題/大數字 32、區塊標題 20、內文 14、輔助小字 12，最小 12px，禁止更小字級與階外任意值）；面板逐頁（列表/詳情/戰場/商店/裝備/組隊/設定）掛載時實際掃描 computed font-size 集合登錄彙總，缺頁或出現階外字級即 false，並登錄逐頁實測證據。細節見附檔 14、驗證見附檔 12、修補見附檔 15 症狀 14。
+15. 完成度檢測面板：設定頁逐項 true/false（對應以上 1–14 的關鍵項，含「組隊 Firebase 同步」實測項與「房間註冊表」實測項——實際讀 `/rooms/REGST1/registry/{本隊房號}` 確認登記存在且 players 為目前隊員才 true）＋藍圖指紋，實際量測、false 紅字。含「字級收斂」實測項：全空間字級只用四階 32/20/14/12px（主標題/大數字 32、區塊標題 20、內文 14、輔助小字 12，最小 12px，禁止更小字級與階外任意值）；面板逐頁（列表/詳情/戰場/商店/裝備/組隊/設定）掛載時實際掃描 computed font-size 集合登錄彙總，缺頁或出現階外字級即 false，並登錄逐頁實測證據。細節見附檔 14、驗證見附檔 12、修補見附檔 15 症狀 14。
 
 
 修補手冊直達：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/15-repair-manual.md（出問題先開這份對症狀編號修，不要整份重讀）
@@ -34,7 +34,7 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `015531072dbd1ff4a6f69a41869b946c4b52a1d00943e7a6311b99de775d94fe` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `9bc2ce733f6879507431dccc9425bf8f2a001b31da389b31f2945ccb0238a8ab` |
 | [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/02-method.md) | 製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `a1840fd5fc04f5ad936dfed506ad98d5116ef3a35321e9b51c882e90674201e2` |
 | [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/03-features.md) | 功能規格 | `3361aa4588ba2101f3c2366c5d3df1b8387933c297c0c4f118b8d9881a9f25fe` |
 | [04-features-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/04-features-b.md) | 功能規格 | `738ebd8ecb1ca5fad6b402a42f5af8701c41bb390e617b627b3895604ccdc20b` |
@@ -45,13 +45,13 @@
 | [09-pitfalls.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/09-pitfalls.md) | 注意事項（實作坑，逐條避開）、空庫起始狀態 | `72339fa2134a814456aafab5dccfeab234819cc5542705797487fd66b1f4c55e` |
 | [10-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/10-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求 | `ae13bc5103bf8f2e7e812de9a9e6944a8bfb095dfb22ed35d0671bed362f16c2` |
 | [11-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/11-verification.md) | 重建驗證清單 | `900135a53b047d011f66d75ef95e5accdf9b4ed3981d6b992387517e059559cf` |
-| [12-verification-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/12-verification-b.md) | 重建驗證清單、2026-12-13 更新：聊天卡片系統與好友組隊大廳 | `b8f85aad807f1d2040f47f83806c7cfb9be746c8a8254b7ef3ee4e8f711f3c55` |
+| [12-verification-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/12-verification-b.md) | 重建驗證清單、2026-12-13 更新：聊天卡片系統與好友組隊大廳 | `e9242f35defc69398d54e8d7ab6c5e7e9bd3f7a4903f83e2a6fd734ec0526840` |
 | [13-version-supplement.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/13-version-supplement.md) | 2026-12-13 補強：版本、更新與開局學習、流程補完（2026-12-13 檢查後補上）、旁白與像素動圖實作規格（照抄可重現）、技能進化技巧（多用才會變強） | `dfca9b895db76b9fb0e0d07ea06a362bb5cb01e460bebab5e31a86a75c7660cd` |
 | [14-style-checklist.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/14-style-checklist.md) | 風格樣式檢驗清單（逐項驗，缺一不可） | `3753d207ec7681b82ece9b2159e08040c89aa57cf33c9a65cac9f3cb61b4f2c7` |
 
 指紋計算方式：依主檔 README.md、01 至 15 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`c34d6558`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`a0ec10e2`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
-| 15 | `15-repair-manual.md` | c1c93d647c076c8686bbafc8a19aadb4babd12cf7c6333180c4236948b3e3951 | 附檔 |
+| 15 | `15-repair-manual.md` | 5b12b1c27efe0ebd46dfe5d80b63f6870788cdb96a996d8530bb7dd6ff117b59 | 附檔 |
