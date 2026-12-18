@@ -10,7 +10,7 @@
 
 以下每一項都是必做，缺任一項＝未完成；完成度檢測面板逐項對應。建置者即使只讀主檔，也要能照這份清單做齊；附檔提供每項的細節規格與數字。
 
-1. 技能列表：分類瀏覽、搜尋、收藏星號、使用次數、改進紀錄、推薦區（助理推薦、使用者確認/略過）、候選技能；清單分頁載入（首屏約 15、捲動載入下一頁）；篩選兩層收斂（分段＋分類下拉，禁止橫向膠囊列）；排序雙向（編號小→大/大→小、使用次數多→少/少→多，標題同步顯示方向，細節附檔 03）；所有日期時間好讀格式（YYYY-MM-DD HH:mm，禁止原始 ISO 字串上畫面，數字格防切字；使用 0 次最後使用顯示「—」，細節附檔 03）；改進只算使用驗證驅動（實際使用後驗證發現錯誤並修正；整批修改/版本標記不計改進，誤計扣回留更正，細節附檔 02、15 症狀 13）。
+1. 技能列表：分類瀏覽、搜尋、收藏星號、使用次數、改進紀錄、推薦區（助理推薦、使用者確認/略過）、候選技能；清單分頁載入（首屏約 15、捲動載入下一頁）；篩選兩層收斂（分段＋分類下拉，禁止橫向膠囊列）；排序雙向（編號小→大/大→小、使用次數多→少/少→多，標題同步顯示方向，細節附檔 03）；所有日期時間好讀格式（YYYY-MM-DD HH:mm，禁止原始 ISO 字串上畫面，數字格防切字；使用 0 次最後使用顯示「—」，細節附檔 03）；改進只算使用驗證驅動（實際使用後驗證發現錯誤並修正；技能觸發 bug 等非使用驗證驅動的修復一律稱「修正」不計改進，誤計扣回留更正，細節附檔 02、15 症狀 13）。
 2. 模式切換：列表模式頂部精簡經驗條卡（Lv、EXP、稱號）右上「MMORPG ›」入口；MMORPG 模式點角色面板右上「☰ 列表模式」返回；首次開啟預設 MMORPG，重整維持上次模式。
 3. MMORPG 角色面板：頭像動畫、EXP 經驗條（使用×10、學新技能×5、改進×5、任務×2）、HP 健康度、心情/親密度、成長階段稱號、六屬性（力量/智慧/敏捷/防禦/魅力/毅力）數值與實際效果。
 4. 戰場：BOSS 與小怪、點打攻擊、技能出招、每日訓練任務、戰場展開/收起、BGM（和平/BOSS/狂暴）、情境提示行。
@@ -34,17 +34,17 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `d75381a94edbb11e7cd7f0762d297c3137f929ff762e729fe64966c88860684c` |
-| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/02-method.md) | 製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `b73aba0b18d7201edc678e30c003477b9cf72386c19fa633c046fccae4c78157` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `b2834547693ddc5e0cacb96629f2f9f1c6e5269aaa7cbb81b66237b63b7c8a3b` |
+| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/02-method.md) | 製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `a1840fd5fc04f5ad936dfed506ad98d5116ef3a35321e9b51c882e90674201e2` |
 | [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/03-features.md) | 功能規格 | `3361aa4588ba2101f3c2366c5d3df1b8387933c297c0c4f118b8d9881a9f25fe` |
 | [04-features-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/04-features-b.md) | 功能規格 | `738ebd8ecb1ca5fad6b402a42f5af8701c41bb390e617b627b3895604ccdc20b` |
 | [05-features-c.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/05-features-c.md) | 功能規格 | `6ed2daec1a615e2de2c027865c24e5e7c9cf917c3f9eb2ce19efc56f35ff53dd` |
 | [06-features-d.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/06-features-d.md) | 功能規格 | `a84d3cb2c85ba0344b1f0defbd1671ec7f02d31131ab8833463f4220ef1f8813` |
-| [07-features-e.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/07-features-e.md) | 功能規格、Actions 清單、助理維護規則（寫進你自己的工作守則） | `d9774e8425f43d4a4ff057967961e611c806f84eab68f03e997837149e07e3ac` |
+| [07-features-e.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/07-features-e.md) | 功能規格、Actions 清單、助理維護規則（寫進你自己的工作守則） | `60ea34e3df0140611c51a854492b77f808bb686e50ed85b314546ddd486090c6` |
 | [08-daily-schedules.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/08-daily-schedules.md) | 每日學習排程（建議設定）、助理維護排程總表（建好後每一項都要設定，不要跳過）、美感升級步驟（安裝後必做，之後每週維護） | `a68e972435fbfb9443a9a617945393426ae7c23ef84d544927265efde9648ccd` |
-| [09-pitfalls.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/09-pitfalls.md) | 注意事項（實作坑，逐條避開）、空庫起始狀態 | `3efac098243df5bd1f9a693a1f5ecad8ede2c8a9c4ae9f38a8084246d7948db9` |
+| [09-pitfalls.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/09-pitfalls.md) | 注意事項（實作坑，逐條避開）、空庫起始狀態 | `72339fa2134a814456aafab5dccfeab234819cc5542705797487fd66b1f4c55e` |
 | [10-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/10-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求 | `ae13bc5103bf8f2e7e812de9a9e6944a8bfb095dfb22ed35d0671bed362f16c2` |
-| [11-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/11-verification.md) | 重建驗證清單 | `41a17474a3a6fa7a8d5a66726adf6f230b006df1773a0924ea5be3c05780be6c` |
+| [11-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/11-verification.md) | 重建驗證清單 | `900135a53b047d011f66d75ef95e5accdf9b4ed3981d6b992387517e059559cf` |
 | [12-verification-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/12-verification-b.md) | 重建驗證清單、2026-12-13 更新：聊天卡片系統與好友組隊大廳 | `4ad915a5f6bac04d665376b7ffc68c124ad54819467a6d5634f7041c3928808f` |
 | [13-version-supplement.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/13-version-supplement.md) | 2026-12-13 補強：版本、更新與開局學習、流程補完（2026-12-13 檢查後補上）、旁白與像素動圖實作規格（照抄可重現）、技能進化技巧（多用才會變強） | `dfca9b895db76b9fb0e0d07ea06a362bb5cb01e460bebab5e31a86a75c7660cd` |
 | [14-style-checklist.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/14-style-checklist.md) | 風格樣式檢驗清單（逐項驗，缺一不可） | `f3aa4dae3013bc310d96365e24229658c5ca5f94319b1036ca22bbefef0499e9` |
@@ -52,6 +52,6 @@
 指紋計算方式：依主檔 README.md、01 至 15 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`6247f2c1`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`b4fe331e`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
-| 15 | `15-repair-manual.md` | 12be346a3280bf2434a27b74c478855f83589bf2366acce619ecf8d966e1f5ad | 附檔 |
+| 15 | `15-repair-manual.md` | 2c13682dc8b74203e806330ef6879ec9e10cbcdfcb17a98a5ad4aabba0283c93 | 附檔 |

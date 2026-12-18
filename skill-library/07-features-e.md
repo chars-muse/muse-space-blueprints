@@ -34,7 +34,7 @@
 - `listskills`：列出全部技能
 - `setfavorite`：收藏/取消收藏
 - `syncusage`：批次同步使用紀錄（slug/useCount/patchCount/lastActivityAt/usageState）
-- `recordSkillImprovement`：記錄一筆改進紀錄（skillSlug、summary 必填，detail/kind/dedupeKey 可選；**只用於使用驗證驅動的改進**——技能實際使用後驗證發現錯誤並修正，摘要須寫明使用證據與錯誤；符合才 patchCount +1 算一次改進 +5 EXP。整批修改、版本標記、藍圖更新合併等非使用驗證驅動的修改不得用本 action 記改進，需要留痕用 countAsPatch=false 的更正/註記紀錄；同 dedupeKey 重送回傳既有紀錄不重複給點）
+- `recordSkillImprovement`：記錄一筆改進紀錄（skillSlug、summary 必填，detail/kind/dedupeKey 可選；**只用於使用驗證驅動的改進**——技能實際使用後驗證發現錯誤並修正，摘要須寫明使用證據與錯誤；符合才 patchCount +1 算一次改進 +5 EXP。整批修改、版本標記、藍圖更新合併等非使用驗證驅動的修改不得用本 action 記改進，需要留痕用 countAsPatch=false 的更正/註記紀錄；同 dedupeKey 重送回傳既有紀錄不重複給點）。**用詞規則（硬規則）**：非使用驗證驅動的留痕紀錄，摘要必須以「修正」開頭（如「修正：補上觸發描述」）且 countAsPatch=false，禁止使用「改進」字樣；「改進」只准出現在符合改進定義的紀錄（進化複盤 kind=evolution 可稱改進/進化）。技能觸發 bug 的修復屬修正，不是改進。
 - `listSkillImprovements`：列出某技能的改進紀錄（新→舊，含當時使用/修訂次數）
 - `deleteSkillImprovement`：刪除一筆誤記的改進紀錄（詳情兩段確認後呼叫；不回退已給 EXP）
 - `checklinks`：檢查所有 SKILL.md 連結健康
@@ -60,7 +60,7 @@
 ## 助理維護規則（寫進你自己的工作守則）
 
 - 實際用到某個技能做事後，更新它的 use_count 與 last_activity_at，並用 `syncusage` 同步進技能庫，讓使用次數真實累積（不要學了不用、也不要用了不登錄）。
-- 技能因實際使用驗證發現錯誤而修正後，patch_count +1 並同步；同時用 `recordSkillImprovement` 留一句改進摘要（哪次使用發現什麼問題、改了什麼，可附詳細說明）——只加次數不留摘要視同沒記錄。整批修改（批次格式修復、整批補欄位、版本標記、藍圖更新合併）不 +patch_count、不記改進（留痕用 countAsPatch=false 更正紀錄）。技能滿 10 次進化「·改」時 kind 用 evolution，摘要寫進化複盤改了什麼（進化屬使用驅動，可算改進）。
+- 技能因實際使用驗證發現錯誤而修正後，patch_count +1 並同步；同時用 `recordSkillImprovement` 留一句改進摘要（哪次使用發現什麼問題、改了什麼，可附詳細說明）——只加次數不留摘要視同沒記錄。整批修改（批次格式修復、整批補欄位、版本標記、藍圖更新合併）不 +patch_count、不記改進（留痕用 countAsPatch=false、摘要以「修正」開頭，禁止稱改進）。技能滿 10 次進化「·改」時 kind 用 evolution，摘要寫進化複盤改了什麼（進化屬使用驅動，可算改進）。
 - 選技能做事前先看收藏：同類技能優先用收藏的。
 - 推薦收藏由助理維護：依使用次數與使用者專案更新推薦清單（附一句理由）；使用者只按確認或略過。
 - 技能生命週期：長期未用只標 stale 或封存，永遠不刪技能檔案；重要的技能可 pinned 保護。
