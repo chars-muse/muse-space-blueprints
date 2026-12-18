@@ -34,7 +34,7 @@
 - `listskills`：列出全部技能
 - `setfavorite`：收藏/取消收藏
 - `syncusage`：批次同步使用紀錄（slug/useCount/patchCount/lastActivityAt/usageState）
-- `recordSkillImprovement`：記錄一筆改進紀錄（skillSlug、summary 必填，detail/kind/dedupeKey 可選；預設同時 patchCount +1 算一次改進 +5 EXP，可用參數關閉；同 dedupeKey 重送回傳既有紀錄不重複給點）
+- `recordSkillImprovement`：記錄一筆改進紀錄（skillSlug、summary 必填，detail/kind/dedupeKey 可選；**只用於使用驗證驅動的改進**——技能實際使用後驗證發現錯誤並修正，摘要須寫明使用證據與錯誤；符合才 patchCount +1 算一次改進 +5 EXP。整批修改、版本標記、藍圖更新合併等非使用驗證驅動的修改不得用本 action 記改進，需要留痕用 countAsPatch=false 的更正/註記紀錄；同 dedupeKey 重送回傳既有紀錄不重複給點）
 - `listSkillImprovements`：列出某技能的改進紀錄（新→舊，含當時使用/修訂次數）
 - `deleteSkillImprovement`：刪除一筆誤記的改進紀錄（詳情兩段確認後呼叫；不回退已給 EXP）
 - `checklinks`：檢查所有 SKILL.md 連結健康
@@ -60,7 +60,7 @@
 ## 助理維護規則（寫進你自己的工作守則）
 
 - 實際用到某個技能做事後，更新它的 use_count 與 last_activity_at，並用 `syncusage` 同步進技能庫，讓使用次數真實累積（不要學了不用、也不要用了不登錄）。
-- 修訂技能內容後 patch_count +1 並同步；同時用 `recordSkillImprovement` 留一句改進摘要（改了什麼、為什麼，可附詳細說明）——只加次數不留摘要視同沒記錄。技能滿 10 次進化「·改」時 kind 用 evolution，摘要寫進化複盤改了什麼。
+- 技能因實際使用驗證發現錯誤而修正後，patch_count +1 並同步；同時用 `recordSkillImprovement` 留一句改進摘要（哪次使用發現什麼問題、改了什麼，可附詳細說明）——只加次數不留摘要視同沒記錄。整批修改（批次格式修復、整批補欄位、版本標記、藍圖更新合併）不 +patch_count、不記改進（留痕用 countAsPatch=false 更正紀錄）。技能滿 10 次進化「·改」時 kind 用 evolution，摘要寫進化複盤改了什麼（進化屬使用驅動，可算改進）。
 - 選技能做事前先看收藏：同類技能優先用收藏的。
 - 推薦收藏由助理維護：依使用次數與使用者專案更新推薦清單（附一句理由）；使用者只按確認或略過。
 - 技能生命週期：長期未用只標 stale 或封存，永遠不刪技能檔案；重要的技能可 pinned 保護。
@@ -81,7 +81,7 @@
 - **指紋算法**：對 SKILL.md 全文計算 SHA-256，計算時把版本行指紋欄位視為佔位字串 `________`，取前 8 碼（與藍圖同一算法）。修訂技能內容後必須重算指紋、更新版本行日期與「本次更新」，指紋沒跟著變視同沒修訂。
 - **更新檢查（學技能、更新技能前必做）**：先用 GitHub API 取該技能路徑的最新 commit SHA（`https://api.github.com/repos/<owner>/<repo>/commits?path=<技能路徑>/SKILL.md&per_page=1`），再抓 commit 固定連結原文（`https://raw.githubusercontent.com/<owner>/<repo>/<SHA>/<技能路徑>/SKILL.md`）；禁止只抓 main 的 raw 就判定（CDN 快取可能回舊版）。API 不通才退用加時間戳的 main raw，且須連續兩次抓取指紋一致才可判定；兩次不一致標「檢查未完成」稍後重抓，不能因此宣稱已是最新。
 - **判定證據（硬要求）**：回報必須貼出抓到文字裡的版本行原文＋兩個指紋值（手上副本的指紋、這次抓到的指紋）＋取檔用的 commit SHA（退用 main raw 時改附兩次抓取時間戳與兩次指紋）；只說「已是最新／完全相同」沒貼證據視同未檢查，必須重做。日期不是判定依據，指紋才是。
-- **套用更新**：指紋不同時列出章節差異逐項套用，保留使用者本地改動；本地已進化的「·改」版以本地版為準，只合併新規則並在改進紀錄（`recordSkillImprovement`）註明合併了什麼。套用後更新版本行與「本次更新」、重算指紋、patchCount +1 並同步，附驗證證據（舊指紋、新指紋、差異清單）；缺證據視同未完成。
+- **套用更新**：指紋不同時列出章節差異逐項套用，保留使用者本地改動；本地已進化的「·改」版以本地版為準，只合併新規則並在改進紀錄（`recordSkillImprovement`）註明合併了什麼。套用後更新版本行與「本次更新」、重算指紋並同步，附驗證證據（舊指紋、新指紋、差異清單）；缺證據視同未完成。藍圖更新合併不是使用驗證驅動的改進——不 +patchCount、不給改進 EXP（合併註明用 countAsPatch=false 紀錄留痕）。
 - **技能庫連動**：學入或修訂技能時把指紋寫入 `fingerprint` 欄位（詳情頁顯示）；傳送門巡邏（連結健康檢查）同步比對 repo 最新指紋與本地 `fingerprint`，更新 `fingerprintCheckedAt`，發現新版在巡邏結果提示「有新版可更新」並附雙指紋；使用者或助理決定更新後照上方流程套用。沒有 GitHub repo（全文模式）時指紋仍照算（本地副本自證版本），巡邏跳過 repo 比對並註明。
 
 ### 技能安裝後驗證（硬規則）
