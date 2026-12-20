@@ -12,6 +12,19 @@
 > 本檔是主檔 README.md 的必讀附檔（本次更新（2026-12-16））。缺讀本檔視同未讀完藍圖。
 
 ## 本次更新（2026-12-20）
+
+- **原版截圖補齊**：大廳、等待室、3D 棋盤、擲骰後、事件卡、設定、面板、離開確認共 8 張（結算未採集，理由見清單）。
+### 原版截圖清單（2026-12-20 採集，手機版）
+
+- 大廳：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/01-lobby.svg
+- 等待室：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/02-waiting-room.svg
+- 3D 棋盤：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/03-board-3d.svg
+- 擲骰後：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/04-after-dice.svg
+- 事件卡：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/05-event-card.svg
+- 設定頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/06-settings.svg
+- 完成度面板：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/07-completion-panel.svg
+- 離開確認彈窗：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/08-leave-confirm.svg
+- 結算畫面：未採集（需完整對局至破產，不改資料無法捷徑觸發；建置者自行對局採集或以規格文字為準）。
 - **問卷卡片本身也要用使用者語言（2026-12-20 實測）**：英文使用者實測發現介紹文字是英文、問卷卡片卻是中文（建置者照藍圖中文題目原樣寫入卡片）。修法：問卷卡的題目、選項、說明、摘要文字一律以使用者對話語言呈現，建置者自行翻譯卡片字串，不准照抄藍圖中文題目；卡片文字與使用者語言不一致＝問卷未完成。驗證：問卷卡截圖文字語言與使用者對話語言一致。
 - **問卷呈現語言跟隨使用者（2026-12-20）**：藍圖介紹與製作前問卷的呈現語言跟隨使用者對話語言——使用者用韓文對話，建置者就用韓文介紹這份藍圖、問卷題目與選項也全韓文呈現（藍圖原文是中文，建置者自行翻譯呈現，不需使用者先翻譯藍圖）。介面語言題決定的是建好空間的介面語言，與問卷呈現語言分開：問卷用使用者語言問，空間介面照選定語言產生。
 - **介面語言問卷擴充（2026-12-20）**：問卷第 4 題語言選項擴為繁中／簡中／英文／日文／韓文（不問文字風格）；介面字串一律放語言文字檔（依語言分檔），程式只讀字串鍵不寫死文案，選日文建好的空間介面全日文。完成度面板加驗證項「介面語言」（語言檔鍵數與繁中基準一致、無殘留其他語言介面字）。已建置副本更新時：介面字串抽成文字檔、補面板驗證項，預設維持繁中。
