@@ -1,13 +1,23 @@
 # 空間藍圖庫藍圖附檔：01-updates.md
 - **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。每個分頁與子頁至少一張，缺一頁都不算齊。截圖數字為擷取當下值，僅供排版對照，不要求數字相同。
-  - 主畫面（藍圖卡片列表）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/01-main.svg
-  - 列表底部/進階工具入口：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/02-list-bottom.svg
-  - 卡片進階管理展開：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/03-card-advanced.svg
-  - 分享面板：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/04-share-panel.svg
-  - 朋友選擇器（空狀態）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/05-friend-picker.svg
-  - 藍圖全文頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/06-blueprint-fulltext.svg
-  - 多選分享列：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/07-multiselect.svg
-  - 設定：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/08-settings.svg
+  - 藍圖列表：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/01-blueprint-list.svg
+  - 卡片進階管理與指紋：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/02-card-advanced-fingerprint.svg
+  - 手動輸入指紋：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/03-manual-fingerprint-input.svg
+  - 刪除確認：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/04-delete-confirm.svg
+  - 分享選單：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/05-share-sheet.svg
+  - 朋友選擇：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/06-friend-picker-empty.svg
+  - Threads 未連接提示：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/07-threads-not-connected-prompt.svg
+  - 藍圖全文詳情：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/08-blueprint-readme-detail.svg
+  - 多選分享列：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/09-multi-select-share-bar.svg
+  - 搜尋篩選：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/10-search-filter.svg
+  - 進階工具與使用說明：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/11-advanced-tools-usage-guide.svg
+  - 設定定期檢查：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/12-settings-periodic-check.svg
+  - 新增藍圖選空間：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/13-add-blueprint-candidates.svg
+  - 準則說明：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/14-criteria-explanation.svg
+  - 已選空間：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/15-add-blueprint-selected.svg
+  - 準則檢查表：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/16-criteria-checklist.svg
+  - 搜尋空狀態：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/17-search-empty.svg
+  - 複製成功提示：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/screenshots/18-copy-install-toast.svg
 
 > 本檔是主檔 README.md 的必讀附檔（本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、前置：藍圖 repo（有 GitHub 才需要；沒 GitHub 走本地模式）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習））。缺讀本檔視同未讀完藍圖。
 
