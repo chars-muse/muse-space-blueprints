@@ -2,6 +2,9 @@
 
 ## 本次更新（2026-12-21）
 
+- **滾輪光 Bar 明定為選擇器唯一型態**：回報分類與排程所屬／狀態／頻率三篩選器，規格改寫為滾輪光 Bar 定版（中央固定光 Bar＋勾勾、滑動吸附不套用、點選立即套用關閉、約 2/3 高奇數列、存在感色票、手勢分流、選項 >15 加迷你搜尋），刪除「底部抽屜或滾輪選擇器」二選一；≤4 選項維持分段按鈕。新增選擇器開啟狀態截圖範本（07 淺色開啟、08 吸附狀態）。已建置副本更新時：把一般清單式抽屜改為光 Bar（修補手冊 S17），面板重跑 #31。
+- **面板 30→31 項**：新增 #31「滾輪光 Bar 行為」（開啟／吸附未套用／點選套用／高度量測／色票讀回五證據）；#5、#12 措辭改「滾輪選擇器」。
+- **面板 #27 改三段證據**：點按無灰方塊改以樣式表掃描＋計算值判定（瀏覽器未回報不單獨判 false）＋按下截圖三段齊全才 true，避免探測讀不到值造成假陰性。
 - **首版藍圖**。空間功能：三頁籤（回報／排程／算力）；回報紀錄（分類膠囊全上色、狀態藥丸可點篩選、分類底部抽屜、摘要收合展開與數字高亮、即時搜尋、錨點落地閃爍）；排程管理（篩選與三種排序、暫停／恢復／中止請求流程、成本排行榜每日／每週／單次）；算力監測（雙水池額度：每週免費池優先消耗＋額外池、今日消耗與本週累計消耗對照、額外符元剩餘走勢、每日下降、今日算力構成三類與支付拆分、量測摘要四宮格與對帳、直接 token 量測與校準係數）；完成度檢測面板。
 - **免費額度自校準（首版即內建）**：免費週池總額不寫死任何人的量測值。新帳號先以常數 `FREE_POOL_TOTAL_YI = 1`（億額度）顯示並標「約估（測量中）」，依附檔 02 的校準法量測（全部 raw token ÷ free_pct 上升百分比 × 100），第一次用滿或重置時定版、改常數，標示改為定版值。校準期所有免費池相關數字（已用百分比、剩餘、本週動用拆分）都以約估值計算並保留「約估」標示，不得假裝精確。
 
@@ -21,4 +24,6 @@
    - 算力走勢與每日下降：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/screenshots/04-quota-trend.svg
    - 算力構成與量測摘要：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/screenshots/05-quota-composition.svg
    - 排程成本排行榜（每週模式）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/screenshots/06-quota-leaderboard.svg
+   - 滾輪光 Bar 選擇器（開啟狀態）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/screenshots/07-selector-wheel-open.svg
+   - 滾輪光 Bar 選擇器（吸附狀態）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/screenshots/08-selector-wheel-snapped.svg
 7. **交付門檻確認**：完成報告出現任一必填項 false＝未完成，不得交付、不得以「之後再補」結案；建置者須在同一建置內修到全 true 才交付。真有外部阻礙（官方額度狀態讀不到、排程授權缺失）時，停下回報阻礙與證據、等使用者決定，不得自行降級交付（假數字代替量測、少註冊排程都算降級）。流程順序寫死：問卷（使用者語言呈現）→ 先學技能並列清單 → 建置 → 面板全 true → 交付報告（附已學技能清單與面板證據）。
