@@ -14,7 +14,7 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、前置：藍圖 repo（有 GitHub 才需要；沒 GitHub 走本地模式）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習） | `83d681c8800a2ea7d6e45a51782223d170ab0e54fea152d173d42c89ccb9afaa` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、前置：藍圖 repo（有 GitHub 才需要；沒 GitHub 走本地模式）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習） | `ef03336081b5381e80be7249a1b55ac0a44a325152be41c0d04f2d09217276b7` |
 | [02-data-model.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/02-data-model.md) | 資料模型、功能規格、Actions 清單 | `1fa8b86052b68486e39a55a1b96464fa6a294bfeb227d3d61740c9cc40c555c9` |
 | [03-schedules.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/03-schedules.md) | 助理維護排程總表（建好後每一項都要設定，不要跳過）、原版素材包問卷通則（所有藍圖通用） | `1c38d008e1f5aefd8955999892f8c4f0f11cff778be2ce5216f3f08c248d6d03` |
 | [04-multiplayer-standards.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/blueprint-library/04-multiplayer-standards.md) | 藍圖撰寫標準：多人連線規範（硬門檻，附連線功能才適用）、藍圖撰寫標準：版本指紋與更新檢查（硬門檻）、注意事項（實作坑，逐條避開） | `0167004325858dfeaf54bfed19616b06b5b6f2e2bb2b29a7cd6eb63b6dcb3440` |
@@ -22,7 +22,7 @@
 
 指紋計算方式：依主檔 README.md、01 至 06 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
-版本指紋：`23e7211e`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`b1196e20`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
 | 5 | `05-empty-start.md` | f56184f6490e6000fefe6affee3c93971f32a6d82d75ac074571f9ad97cbcbca | 附檔 |
 | 6 | `06-repair-manual.md` | 203b32f5d2c5fb927851e411bbe8a36b8b26f37119ef6185b3524ae4547d7a5a | 附檔 |

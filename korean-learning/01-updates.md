@@ -1,5 +1,5 @@
 # 韓文學習 app 藍圖附檔：01-updates.md
-- **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。截圖數字為擷取當下值，僅供排版對照，不要求數字相同。
+- **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。每個分頁與子頁至少一張，缺一頁都不算齊。截圖數字為擷取當下值，僅供排版對照，不要求數字相同。
   - 今日主畫面：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/01-today-home.svg
   - 朗讀語音設定：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/02-settings-voice.svg
   - 文章庫：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/03-library.svg
