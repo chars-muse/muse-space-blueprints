@@ -14,12 +14,12 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型、功能規格、Actions 清單、助理維護排程總表（建好後每一項都要設定，不要跳過） | `dc7e671f1d76c17e8bfe9dd064b5be50ef2b56cde826a88463670cbd2f73522f` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型、功能規格、Actions 清單、助理維護排程總表（建好後每一項都要設定，不要跳過） | `74bfc34f05f7dd543a1509dc32e43d60bdedab4c099f88a0923a433259e92a66` |
 | [02-pitfalls.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/02-pitfalls.md) | 注意事項（實作坑）、空庫起始狀態、如何更新既有空間（更新檢查強制流程）、去識別化要求、重建驗證清單 | `7e3876af59be727788c01f5f8fdcaedecbfa1c354c0b93b6878f801f528e28da` |
 
 指紋計算方式：依主檔 README.md、01 至 03 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
-版本指紋：`7c8e82ea`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`efc9aad0`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
 | 2 | `02-pitfalls.md` | 7e3876af59be727788c01f5f8fdcaedecbfa1c354c0b93b6878f801f528e28da | 附檔 |
 | 3 | `03-repair-manual.md` | 575f0c1511d3e317c53f49577d94e94124add765b74037656fa0c308288d8dbe | 附檔 |
