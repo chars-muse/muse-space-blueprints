@@ -11,6 +11,18 @@
 > 本檔是主檔 README.md 的必讀附檔（本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、參數表（預設值，可整組替換）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型）。缺讀本檔視同未讀完藍圖。
 
 ## 本次更新（2026-12-20）
+
+- **原版截圖補齊**：地球主畫面、航運/新聞分頁、走勢、新聞列表、兩種詳情彈窗共 7 張（設定畫面不存在）。
+### 原版截圖清單（2026-12-20 採集，手機版）
+
+- 地球主畫面（全部）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/01-globe-all.svg
+- 航運要道分頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/02-shipping-tab.svg
+- 新聞焦點分頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/03-news-tab.svg
+- 布蘭特近 30 日走勢與航運列表：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/04-brent-trend-shipping.svg
+- 今日國際焦點新聞列表：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/05-news-list.svg
+- 焦點詳情彈窗（中東新聞）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/06-news-detail.svg
+- 焦點詳情彈窗（荷姆茲海峽）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/07-strait-detail.svg
+- 設定畫面：不存在（此空間無設定頁與面板）。
 - **問卷卡片本身也要用使用者語言（2026-12-20 實測）**：英文使用者實測發現介紹文字是英文、問卷卡片卻是中文（建置者照藍圖中文題目原樣寫入卡片）。修法：問卷卡的題目、選項、說明、摘要文字一律以使用者對話語言呈現，建置者自行翻譯卡片字串，不准照抄藍圖中文題目；卡片文字與使用者語言不一致＝問卷未完成。驗證：問卷卡截圖文字語言與使用者對話語言一致。
 - **問卷呈現語言跟隨使用者（2026-12-20）**：藍圖介紹與製作前問卷的呈現語言跟隨使用者對話語言——使用者用韓文對話，建置者就用韓文介紹這份藍圖、問卷題目與選項也全韓文呈現（藍圖原文是中文，建置者自行翻譯呈現，不需使用者先翻譯藍圖）。介面語言題決定的是建好空間的介面語言，與問卷呈現語言分開：問卷用使用者語言問，空間介面照選定語言產生。
 - **介面語言問卷擴充（2026-12-20）**：通用狀況第 4 題語言選項擴為繁中／簡中／英文／日文／韓文（不問文字風格）；介面字串一律放語言文字檔（依語言分檔），程式只讀字串鍵不寫死文案，新聞標題翻成選定語言，選日文建好的空間介面全日文。完成度面板加驗證項「介面語言」（語言檔鍵數與繁中基準一致、無殘留其他語言介面字）。已建置副本更新時：介面字串抽成文字檔、補面板驗證項，預設維持繁中。
