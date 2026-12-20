@@ -1,0 +1,60 @@
+# 02 製作方法、資料模型與量測方法
+
+## 製作方法總覽
+
+全端空間（前端 React＋後端 actions＋SQLite 儲存）。三頁籤共用一份資料：回報紀錄、排程清單、排程控制請求、算力取樣、排程成本。所有數字由後端 actions 計算後回傳，前端只呈現不重算（避免前後端口徑漂移）；前端僅做顯示格式化（單位換算、千分位）。
+
+建置順序：先建資料模型與 actions → 回報頁 → 排程頁 → 算力頁（雙水池→走勢→構成→量測摘要→排行榜）→ 完成度面板 → 註冊兩個排程工作 → 面板全綠交付。
+
+## 資料模型
+
+- **reports**：id、title、summary、category（問卷定版的分類白名單）、status（done 等狀態值）、completed_at（epoch）、created_at、updated_at。依完成時間由新到舊列出。
+- **schedules**：id（排程 job id）、title、description（中文一句說明）、schedule_key（5 欄 cron 表達式，Asia/Taipei）、enabled（bool）、owner（所屬分類鍵）、kind（`once` 一次性／`recurring` 週期性）。整批取代寫入（setschedules），停用的排程 enabled=false 一併存。
+- **schedule_requests**：id、schedule_id、op（pause／resume／stop）、status（pending／done）、created_at、done_at。
+- **quota_samples**：ts（epoch 秒，量測窗終點）、extra_tokens_yi（額外符元剩餘，億）、free_pct（免費額度已用百分比，整數）、extra_used_pct、free_reset_ts、total_tokens（量測窗全部 raw token，含對話）、window_start_ts（窗起點，省略＝上一筆取樣 ts）、schedule_tokens（窗內排程分類 token）、system_tokens（窗內系統背景分類 token）、jobs（JSON：[{id,count,seconds,tokens}]）。同 ts 重送覆蓋（冪等）。
+- **costs**：整批取代的排程成本量測（每排程：id、title、owner、執行次數、總秒數、token 總量、量測窗起訖）。已刪除的排程不在 costs 內、也不進排行榜。
+- **meta**：blueprint_fingerprint（後端登記的藍圖指紋）、free_pool_total_yi（免費池總額常數，預設 1）、free_pool_calibrated（bool，定版後 true）、prewindow_baseline_yi（量測窗前推估基準，見下）。
+
+## Actions 清單
+
+| action | 用途 | 參數要點 |
+|---|---|---|
+| addreport | 新增完成事項回報 | title、summary、category（白名單）、completed_at 可選 |
+| updatereport | 修改既有回報 | id＋要改的欄位 |
+| deletereport | 刪除一筆回報 | id |
+| listreports | 列出全部回報 | 依完成時間新→舊 |
+| setschedules | 整批推送排程清單 | schedules:[{id,title,description,schedule_key,enabled,owner,kind}]；**kind 必帶**（once／recurring），漏帶一次性會被誤顯示，後端缺 kind 時拒收或預設 recurring 並回警告 |
+| listschedules | 列出排程與更新時間 | — |
+| schedulerequest | 記下一筆排程控制請求 | {id, op: pause\|resume\|stop} |
+| listschedulerequests | 列待處理請求 | 只回 pending |
+| markschedulerequestdone | 標記請求已處理 | {id} |
+| quota_addsample | 寫入一筆算力取樣 | 見 quota_samples 欄位；同 ts 覆蓋 |
+| quota_getdashboard | 算力儀表彙總 | 回 status／samples／measurement／pools／composition／costs 彙總（見下） |
+| setcosts | 整批推送排程成本量測 | 每排程 token 總量、次數、秒數與量測窗 |
+
+quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, free_pct, free_reset_ts, sample_count, first_sample_ts, last_sample_ts, total_drop_yi}、samples[{ts,extra_tokens_yi,free_pct}] 時間序、measurement{window_start_ts, window_end_ts, measured_hours, total_tokens_per_day, schedule_tokens_per_day, non_schedule_tokens_per_day, coefficient_yi_per_100m_raw}、pools{free_total_yi, free_used_pct, free_remaining_yi, free_calibrated, extra_remaining_yi, extra_total_yi_approx, extra_used_pct, week_total_yi, week_free_yi, week_extra_yi, today_yi, today_official_jump_yi}、composition{today_total_yi, schedule_yi, system_yi, chat_yi, paid_by}、daily_drops[{date, drop_yi}]、costs（排行榜彙總）。
+
+## 直接 token 量測法（排程成本與構成的唯一口徑）
+
+不用估計、不用迴歸，直接讀平台的 token 紀錄：
+
+1. **資料源**：`muse.db` 的 `agent.agent_message_token_usage`（agent_id、input/output tokens、created_at epoch）。`agent.token_usage` 為空表、不要用。排程歸屬：`scheduler.job_runs.worker_agent_id` 對應排程執行，再展開其後代 agent（descendants）的 token 用量。
+2. **completion-time attribution**：token 歸屬以排程執行「完成時間」落在取樣窗內為準（不是開始時間），jobs[] 記該窗內每排程的執行次數、總秒數、token 總量。
+3. **三類分類**：排程（排程執行及其後代）；系統背景（`agent.agents.agent_type` ∈ {self_improvement_job, feed_pulse, space_task, private_copy}）；對話與手動工作＝總量減前兩類（殘差閉合，不另存）。三類加總必須等於 total_tokens，對帳差額顯示在量測摘要。
+4. **校準係數**：係數（億額度／1 億 raw token）＝量測窗內官方額度實際下降（億）÷ 窗內全部 raw token × 1 億。只用排程 token 算係數是錯的（排程通常只佔個位數百分比）。係數由後端依取樣窗即時計算，禁止寫死範例值。
+5. **加贈扣除**：額外池餘額上升（加贈）不計入消耗。累計消耗＝（首筆餘額－末筆餘額）＋窗內加贈總額；走勢圖標記加贈點與金額。每日下降把消耗歸到取樣當天（Asia/Taipei），加贈當天不產生負下降。
+6. **量測窗前推估基準**：若本週免費重置時間早於第一筆取樣，重置到取樣起點之間的消耗用同係數推估（該區間 raw token × 係數），存為 prewindow_baseline_yi 併入本週總消耗；量測滿一週後基準自動歸零（條件式套用：基準只在「重置時間 < 首筆取樣」時生效）。畫面註明「含重置後、量測窗前推估 X 億」。
+7. **免費池自校準**：免費週總額（token 等值）＝校準窗全部 raw token ÷ free_pct 上升百分比 × 100，再乘係數換成億額度。free_pct 是整數，跳動幾 % 後估計才穩；定版條件＝重置後 free_pct 再次達 100%（整週量測）或使用者指定結算日。定版後改 meta 的 free_pool_total_yi 並設 free_pool_calibrated=true，畫面移除「約估（測量中）」標示。校準期係數同樣以量測窗滾動計算。
+
+## 雙水池計算（扣款順序寫死）
+
+- 每週免費池優先消耗，扣完才動額外池。本週總消耗＝量測窗內消耗＋量測窗前推估基準；本週免費支付＝min（本週總消耗， 免費總額）；本週額外動用＝本週總消耗－本週免費支付。
+- 今日消耗＝今日三類 token × 係數（校準真實值），與今日算力構成卡共用同一數字。官方池以億為最小跳動單位：今日官方跳字 <1 億時，今日消耗小字註「校準值 · 官方池未滿 1 億尚未跳字」；跳字 ≥1 億時改註已跳字金額。
+- 構成卡支付拆分：今日免費池未用完時，今日消耗先扣免費剩餘、不足部分由額外池支付，文案如「今日 X 萬額度全由額外池支付」或「免費支付 A 萬＋額外支付 B 萬」，依 pools 拆分動態生成。
+- 日均安全線（定版後啟用）：安全線＝免費剩餘 ÷ 距重置天數；今日消耗超過安全線時顯示超支預警與預計用完日。充裕與超支兩分支都要實測（重置後第一週驗證）。
+
+## 排程整合（兩個排程工作）
+
+1. **算力取樣（每小時）**：讀官方額度狀態（extra_tokens_yi、free_pct、extra_used_pct、free_reset_ts）＋直接 token 量測（上一筆取樣至現在），推 quota_addsample 與 setcosts。寫入後讀回 quota_getdashboard 驗證 ts 與筆數。失敗只通知一次、不反覆重試。
+2. **排程請求處理（每小時）**：呼叫 listschedulerequests；逐筆執行（pause→停用、resume→啟用、stop→移除），執行後 markschedulerequestdone，再以 setschedules 整批推送最新清單（kind 必帶、中文 description 沿用、新排程補一句中文說明、停用的一併推 enabled=false）。沒請求就跳過。
+3. 排程工作本身也要出現在排程清單裡（自我登記），成本排行榜包含取樣排程自身的消耗——量測者也要被量測。
