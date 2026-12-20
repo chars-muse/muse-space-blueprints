@@ -1,12 +1,14 @@
 # 韓文學習 app 藍圖附檔：01-updates.md
 - **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。每個分頁與子頁至少一張，缺一頁都不算齊。截圖數字為擷取當下值，僅供排版對照，不要求數字相同。
-  - 今日主畫面：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/01-today-home.svg
-  - 朗讀語音設定：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/02-settings-voice.svg
+  - 今日首頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/01-today.svg
+  - 設定與等級選擇：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/02-settings-levels.svg
   - 文章庫：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/03-library.svg
-  - 文章閱讀頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/04-article-reading.svg
-  - 句子卡正面：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/05-sentence-card-front.svg
-  - 句子卡翻面：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/06-sentence-card-back.svg
-  - 複習題型選單：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/07-review-menu.svg
+  - 文章閱讀：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/04-reading.svg
+  - 句子卡正面：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/05-sentence-front.svg
+  - 句子卡背面：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/06-sentence-back.svg
+  - 複習選單：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/07-review-menu.svg
+  - 複習題目：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/08-review-quiz.svg
+  - 收藏：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/09-favorites.svg
 
 > 本檔是主檔 README.md 的必讀附檔（本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型、功能規格、Actions 清單、助理維護排程總表（建好後每一項都要設定，不要跳過））。缺讀本檔視同未讀完藍圖。
 
