@@ -47,7 +47,9 @@
 - `listattackrequests`：列出待執行出招（助理在對話中檢查、真的用技能做事後結案）
 - `completeattackrequest`：出招完成結案（先 `syncusage` 記使用次數結算大傷害，再結案記成長日誌）
 - `cancelattackrequest`：取消一筆待執行出招
-- `claimTrainingRun`：練功閘門（練功排程每 5 分鐘輕量觸發時先呼叫；到期且佇列有待練→`executed=true` 並更新 `lastTrainingRunAt`，助理才執行練功；未到期→`skipped=true` 安靜結束；到期但佇列空→`due=true`、`executed=false` 且不更新 `lastTrainingRunAt`。間隔讀設定 `trainingIntervalMinutes`，5／15／30／60、預設 15）
+- `claimTrainingRun`：練功閘門（練功排程每趟觸發時先呼叫，觸發間隔跟隨設定、見附檔 01；到期且佇列有待練→`executed=true` 並更新 `lastTrainingRunAt`，助理才執行練功；未到期→`skipped=true` 安靜結束；到期但佇列空→`due=true`、`executed=false` 且不更新 `lastTrainingRunAt`。間隔讀設定 `trainingIntervalMinutes`，5／15／30／60、預設 15）
+- `getSettings`：讀設定（練功間隔 `trainingIntervalMinutes`、檢查間隔 `checkIntervalMinutes` 15／30／60／120／180／360／720／1440 分鐘、通知與旁白等開關）；檢查間隔 >60 分鐘時回傳 `checkDue`（距 `lastPeriodicCheckAt` ≥ 間隔才 true），供排程判定完整檢查是否到期
+- `recordPeriodicCheck`：完整檢查全部完成後記錄本次檢查時間（更新 `lastPeriodicCheckAt`）；檢查間隔 >60 分鐘時必呼叫，≤60 分鐘以時鐘刻度對齊判定、可不呼叫
 - `tapattack`：點打攻擊（1 點傷害、連擊 10+ 暴擊 ×3、耗 1 體力；BOSS 點打上限 30% 血、小怪半額獎勵）
 - `setdefensestance`：開啟防禦姿態（24 小時減傷 +20%、出招傷害 -20%、冷卻 24 小時）
 - `buyitem`：商店購買（道具/強化/外觀，扣金幣寫帳本冪等；外觀購買自動裝備；季節限定檢查販售月份、特價日套用折扣）
