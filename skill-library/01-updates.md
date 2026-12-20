@@ -1,9 +1,9 @@
 # 空技能庫藍圖附檔：01-updates.md
 - **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。截圖數字為擷取當下值，僅供排版對照，不要求數字相同。
-  - 主畫面（MMORPG 角色區＋戰場）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/main.png
-  - 技能列表（列表模式）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/list.png
-  - 完成度面板（上）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/panel-top.png
-  - 完成度面板（下）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/panel-bottom.png
+  - 主畫面（MMORPG 角色區＋戰場）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/main.svg
+  - 技能列表（列表模式）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/list.svg
+  - 完成度面板（上）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/panel-top.svg
+  - 完成度面板（下）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/panel-bottom.svg
 
 > 本檔是主檔 README.md 的必讀附檔（本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時））。缺讀本檔視同未讀完藍圖。
 

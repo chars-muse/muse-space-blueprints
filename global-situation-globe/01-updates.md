@@ -1,12 +1,12 @@
 # 全球情勢地球空間藍圖附檔：01-updates.md
 - **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。截圖數字為擷取當下值，僅供排版對照，不要求數字相同。
-  - 主畫面 3D 地球：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/01-main-globe.png
-  - 地球旋轉視角：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/02-globe-rotated.png
-  - 指標卡＋航運列表：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/03-markets-chokepoints.png
-  - 新聞焦點列表：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/04-news-list.png
-  - 航運詳情彈窗：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/05-chokepoint-detail.png
-  - 新聞地區詳情彈窗：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/06-region-detail.png
-  - 頁尾資料來源：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/07-footer-sources.png
+  - 主畫面 3D 地球：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/01-main-globe.svg
+  - 地球旋轉視角：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/02-globe-rotated.svg
+  - 指標卡＋航運列表：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/03-markets-chokepoints.svg
+  - 新聞焦點列表：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/04-news-list.svg
+  - 航運詳情彈窗：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/05-chokepoint-detail.svg
+  - 新聞地區詳情彈窗：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/06-region-detail.svg
+  - 頁尾資料來源：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/screenshots/07-footer-sources.svg
 
 > 本檔是主檔 README.md 的必讀附檔（本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、參數表（預設值，可整組替換）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型）。缺讀本檔視同未讀完藍圖。
 

@@ -1,13 +1,13 @@
 # 追蹤對象動態追蹤空間藍圖附檔：01-updates.md
 - **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。截圖數字為擷取當下值，僅供排版對照，不要求數字相同。
-  - 首頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/01-home.png
-  - 動態列表：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/02-updates.png
-  - 照片牆：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/03-photowall.png
-  - 照片燈箱：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/04-photo-lightbox.png
-  - 日程月曆：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/05-schedule.png
-  - 限動：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/06-stories.png
-  - 我的最愛：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/07-favorites.png
-  - 3D 展牆：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/08-photowall-3d.png
+  - 首頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/01-home.svg
+  - 動態列表：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/02-updates.svg
+  - 照片牆：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/03-photowall.svg
+  - 照片燈箱：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/04-photo-lightbox.svg
+  - 日程月曆：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/05-schedule.svg
+  - 限動：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/06-stories.svg
+  - 我的最愛：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/07-favorites.svg
+  - 3D 展牆：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/screenshots/08-photowall-3d.svg
 
 > 本檔是主檔 README.md 的必讀附檔（本次更新（2026-12-18）、製作前先詢問使用者（情境式問卷）、追蹤對象參數表（範例：TWICE，可整組替換）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習））。缺讀本檔視同未讀完藍圖。
 
