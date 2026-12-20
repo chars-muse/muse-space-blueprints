@@ -126,6 +126,8 @@
 | dungeonProgress | 地下城通關紀錄（類別→已通關樓層；由真實 useCount 推導，紀錄僅存獎勵領取冪等鍵） |
 | stamina | 點打體力（上限 20，每分鐘回復 1 點；存最後回復時間戳推導，不需背景計時器） |
 | attackRequests | 出招/練功佇列（技能 slug、建立時間、狀態 pending/completed/cancelled、完成日期；上限 5 個待執行） |
+| trainingIntervalMinutes | 練功間隔設定（5／15／30／60 分鐘，預設 15；設定頁底部抽屜選完即存，schema 驗證非法值拒絕） |
+| lastTrainingRunAt | 上次練功執行時間（`claimTrainingRun` 閘門放行時更新；到期但佇列空不更新；下次練功時間＝此值＋trainingIntervalMinutes） |
 | defenseState | 防禦狀態（防禦姿態到期時間、護盾藥水到期時間、鐵壁卷軸數量、累計擋下傷害、格擋次數） |
 | tapDamage | 點打累計（每隻 BOSS/怪獸的點打傷害，用來執行 BOSS 點打上限 30% 與小怪半額獎勵判定） |
 | combatLogs | 戰鬥紀錄（來襲扣血、擊退、討伐、練功完成；進成長日誌顯示） |
