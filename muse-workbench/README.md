@@ -13,12 +13,12 @@
 1. 三頁籤：回報／排程／算力置頂等分、純文字標籤、選中實心底白字；深淺色雙主題逐頁驗證；點按無灰色方塊（全域透明 tap highlight，按下狀態截圖驗證）；觸控目標 ≥44px、文字 ≥12px、數字 tabular-nums；回頂 FAB 34px 半透明（opacity 0.88）不遮擋卡片文字。
 2. 回報頁：頂部摘要（今天完成 N 件＋近 7 天／累計）；即時搜尋（標題、摘要、分類，× 清除）；狀態藥丸可點同步篩選；分類篩選單行＋滾輪光 Bar 選擇器（唯一型態：中央固定光 Bar＋勾勾、滑動吸附不套用、點選套用關閉，不用原生 select）；清單依日期分組新→舊；回報卡（狀態圖示、標題、分類膠囊＋時間、摘要 line-clamp 4＋展開全文＋數字高亮、編輯／刪除）；錨點跳轉落地閃爍；清單分頁（首屏 ≤60 項，捲動載入）。
 3. 分類膠囊：分類由問卷定版（建議 6–9 類），每類固定色票、全部上色不准灰色，淺／深色成對、文字對比 ≥4.5:1 逐組實測。範例應援色：底 #FCC89B、邊框 #FF5FA2、字 #A4133C（深色底 #59331A、字 #FCC89B）；範例粉色：底 #FFD9E8、邊框 #F472B6、字 #9D174D（深色底 #4D1430、字 #FFC2DA）；系統分類玫瑰紅。
-4. 排程頁：狀態藥丸（全部／啟用中／已停用含計數）可點篩選；摘要雙欄（今日排程累計消耗、單次平均消耗）；即時搜尋＋ⓘ 說明；所屬／狀態／頻率三篩選器（滾輪光 Bar 選擇器，選項 >4 不攤按鈕）；排序三段（下次執行依頻率分組／今日累計／單次消耗改排行榜）；排程卡（名稱、狀態標籤、說明、所屬膠囊、頻率、下次執行、執行次數、今日與單次消耗、暫停／恢復／中止按鈕）；按下寫入待處理請求並即時顯示待處理態，每小時由排程請求處理工作執行後刷新；一次性排程顯示實際日期（kind 必帶）；已刪除排程不出現。心跳檢查屬個人排程、非本藍圖必做，沒有不算缺漏。
+4. 排程頁：狀態藥丸（全部／啟用中／已停用含計數）可點篩選；摘要雙欄（今日排程累計消耗、單次平均消耗）；即時搜尋＋ⓘ 說明；所屬／狀態／頻率三篩選器（滾輪光 Bar 選擇器，選項 >4 不攤按鈕）；排序三段（下次執行依頻率分組／今日累計／單次消耗改排行榜）；排程卡（名稱、狀態標籤、說明、所屬膠囊、頻率、下次執行、執行次數、今日與單次消耗、暫停／恢復／中止按鈕）；按下寫入待處理請求並即時顯示待處理態，每小時由排程請求處理工作執行後刷新；一次性排程顯示實際日期（kind 必帶）；已刪除排程不出現。setschedules 推送範圍＝使用者全部排程＋heartbeat 一筆（runtime 系統排程、每 30 分鐘，owner=system、顯示「心跳檢查」，由 runtime 提供不需建立、漏帶＝清單不完整）；feed-pulse 等系統內部排程不逐筆列入。
 5. 算力雙水池卡：免費週池優先消耗、扣完才動額外池。免費池大數字（剩餘或「已用完」）＋副標（剩餘／已用％／總額）＋已用進度條＋重置時間；額外池剩餘大數字＋副標（總額約／已用％）＋已用條＋帳務行（本週已動用＋量測窗前推估註記，不重複總消耗）；卡底雙欄：今日消耗（校準真實值，與構成卡同一數字；官方池未滿 1 億未跳字時小字註明）vs 本週累計消耗（含免費＋額外拆分小字）；最後取樣行。免費總額自校準：常數預設約估 1 億並標「約估（測量中）」，依附檔 02 校準法定版後改常數，不得寫死範例值。
 6. 算力走勢：額外符元剩餘折線（24 小時／7 天切換、加贈點虛線標記與金額標籤、累計消耗註記含加贈已扣除）；每日下降長條（萬額度，消耗歸取樣當天）。
 7. 今日算力構成：總額標題、支付拆分行（依雙水池動態生成）、三類堆疊條（排程任務／系統背景／對話與手動工作，小段 min-width 8px）、三列明細（金額＋百分比，排程列可展開明細）。三類加總＝總額。
 8. 量測摘要：量測窗區間（收合顯示時數、展開顯示完整區間不重複）；四宮格（全部消耗、排程合計、非排程、校準係數）；對帳行數字成立。校準係數＝窗內官方下降÷窗內全部 raw token，由量測計算、禁止寫死。
-9. 排程成本排行榜：每日／每週／單次三段切換（每週＝每日×7），名次照模式值；每卡含名次、名稱、所屬膠囊、頻率、執行次數、均值（異常高橘字）、右欄核心數字、相對進度條；已刪除排程不進排行榜。排行榜只列使用者排程，系統背景（系統資訊脈衝 feed_pulse 等）不進榜、不佔名次，只計入今日算力構成的系統背景類，資料源只取排程成本（setcosts）；右欄校準值 0<值<1 萬顯示「<1 萬」，不得出現「校準 0 萬」而 token 非 0。
+9. 排程成本排行榜：每日／每週／單次三段切換（每週＝每日×7），名次照模式值；每卡含名次、名稱、所屬膠囊、頻率、執行次數、均值（異常高橘字）、右欄核心數字、相對進度條；已刪除排程不進排行榜。排行榜只列使用者排程，系統背景（系統資訊脈衝 feed_pulse 等）不進榜、不佔名次，只計入今日算力構成的系統背景類，資料源只取排程成本（setcosts）；量測窗 token 合計為 0 的排程不佔名次（榜尾未編號區塊或不顯示）；右欄校準值 0<值<1 萬顯示「<1 萬」或兩位小數實值，不得出現「校準 0 萬」而 token 非 0。
 10. 直接 token 量測（硬規格）：讀 muse.db 的 agent_message_token_usage，排程歸屬經 job_runs.worker_agent_id 展開後代，completion-time attribution；三類分類（排程／系統背景 agent_type 集合／對話殘差閉合）；加贈扣除；量測窗前推估基準條件式套用。方法細節見附檔 02。
 11. 排程整合：算力取樣（每小時，推 quota_addsample＋setcosts，寫入後讀回驗證）與排程請求處理（每小時，執行請求→標記完成→setschedules 整批推送，kind 必帶）兩個排程工作；排程授權用排程專屬授權，不要求使用者每次按同意；取樣排程自身也進清單與排行榜。
 12. 完成度檢測面板：專頁逐項 true/false 實際量測（32 項，附檔 04），false 紅字附跳轉；含藍圖指紋（後端登記、面板顯示、藍圖指紋三處一致）；介面語言項以渲染文字自證殘留掃描；算力取樣排程實跑證據（排程存在且啟用、最近取樣 ≤2 小時、setcosts 後數字有變）；全綠需面板截圖＋頭像 3/3＋字體讀回。
@@ -31,13 +31,13 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `6640ed64c8753259d45d747c735276c1cc301ea0f176a09342dc52d879c3aa5b` |
-| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合 | `6a22f3ca22e06a038c96158680bf7b0772b30f60a0f02bb8353a2f39da215680` |
-| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（回報／排程／算力逐頁、膠囊色票、版面硬規則） | `6b6391ce9f609ade4c6a91ccea521a4a065d913558fad151ae21435f5d4f43dd` |
-| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（32 項面板量測證據） | `0e1c55aa49aed74763210dacac64a9ed336227be9806dd0f16be244f5c247657` |
-| [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md) | 症狀修補手冊 | `c86c2cc4907cfe44c4e8d18268a9338d6b27146e195efac1bef7e2e8ce7c2c5f` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `4a7abe178781fec55eff4c6ceaab57445ac29bab78e36ec5fd2fc59b19d683eb` |
+| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合 | `5c83024ec43f0195368185bd6532ad45ae916f7039e58d598f0e4f6ef8b5c190` |
+| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（回報／排程／算力逐頁、膠囊色票、版面硬規則） | `25937d87bf4aa60c5374b9a1fd8daa9240d5943a8ced18dca470940ffc8d956e` |
+| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（32 項面板量測證據） | `4325b56f39eec89759486b66252466f4044b98afd721512523ff9ad5ff83eda6` |
+| [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md) | 症狀修補手冊 | `fa5ca86ba46076b31717e511d610c0d19afafd4384a111e90d7419775fd6a999` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`c9b8e6b6`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`66578ab1`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）

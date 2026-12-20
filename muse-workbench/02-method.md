@@ -23,7 +23,7 @@
 | updatereport | 修改既有回報 | id＋要改的欄位 |
 | deletereport | 刪除一筆回報 | id |
 | listreports | 列出全部回報 | 依完成時間新→舊 |
-| setschedules | 整批推送排程清單 | schedules:[{id,title,description,schedule_key,enabled,owner,kind}]；**kind 必帶**（once／recurring），漏帶一次性會被誤顯示，後端缺 kind 時拒收或預設 recurring 並回警告 |
+| setschedules | 整批推送排程清單 | schedules:[{id,title,description,schedule_key,enabled,owner,kind}]；**kind 必帶**（once／recurring），漏帶一次性會被誤顯示，後端缺 kind 時拒收或預設 recurring 並回警告；**推送範圍**＝使用者全部排程＋heartbeat 一筆（runtime 系統排程、每 30 分鐘，owner=system、顯示「心跳檢查」，由 runtime 提供不需建立、漏帶＝清單不完整）；feed-pulse 等系統內部排程不逐筆列入（成本由構成卡系統背景類涵蓋） |
 | listschedules | 列出排程與更新時間 | — |
 | schedulerequest | 記下一筆排程控制請求 | {id, op: pause\|resume\|stop} |
 | listschedulerequests | 列待處理請求 | 只回 pending |
