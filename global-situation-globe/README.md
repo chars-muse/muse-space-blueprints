@@ -14,13 +14,13 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、參數表（預設值，可整組替換）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `b1a31205212e113edce7e43f5518c9c62c394901cdbe888544c084f2f73968b7` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、參數表（預設值，可整組替換）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `c36dae468c4af7a5efe19f661c6bf1990b15cac75dddaab490baf0d3a9d67b4f` |
 | [02-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/02-features.md) | 功能規格、Actions 清單、助理維護排程總表（建好後每一項都要設定，不要跳過）、注意事項（實作坑，逐條避開）、空庫起始狀態 | `d91a98629bfd4b6639723dc6bf7c938dc3d776d82f4e359f5b672da4847538f5` |
 | [03-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/global-situation-globe/03-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求、重建驗證清單 | `a2800e5c70f72ef277d8f2b724a0803196ab6b51aa0ca52b037c3a397a5a522a` |
 
 指紋計算方式：依主檔 README.md、01 至 04 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
-版本指紋：`90e89063`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`e2b1ae30`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
 | 3 | `03-update-flow.md` | a2800e5c70f72ef277d8f2b724a0803196ab6b51aa0ca52b037c3a397a5a522a | 附檔 |
 | 4 | `04-repair-manual.md` | a2f145431f1b0534b621ed5d0a7351bcdd7cb55f55a12c397a5cbf96e4ddafc8 | 附檔 |
