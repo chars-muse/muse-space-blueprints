@@ -14,14 +14,14 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/01-updates.md) | 本次更新（2026-12-18）、製作前先詢問使用者（情境式問卷）、追蹤對象參數表（範例：TWICE，可整組替換）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習） | `222e000eea9995b2010d05d7789314670fbc3d7c153b7f43c23a188d318422c9` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/01-updates.md) | 本次更新（2026-12-18）、製作前先詢問使用者（情境式問卷）、追蹤對象參數表（範例：TWICE，可整組替換）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習） | `10a154c858788c5db573743f2ab3eaa44ca00e2f5e814399892b4175fc5dc4b3` |
 | [02-data-model.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/02-data-model.md) | 資料模型、功能規格、Actions 清單 | `bbffe071124e03354fc1c0a71838284389ba3ab4ad72905fdb64a96915d4d136` |
 | [03-notification-cards.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/03-notification-cards.md) | 通知卡規格（正式章節）、助理維護排程總表（建好後每一項都要設定，不要跳過）、公開版同步（啟用時）、注意事項（實作坑）、空庫起始狀態 | `9aed20605f2d7b3632312c012fe0b989c86b134962362a17dfc96082cae186f5` |
 | [04-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/04-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求、重建驗證清單 | `886ab5d8180cfc9d4841fae98cb278141254526caf88de308ddba01a53113a7d` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
-版本指紋：`5fdaecec`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`acd11e12`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
 | 4 | `04-update-flow.md` | 886ab5d8180cfc9d4841fae98cb278141254526caf88de308ddba01a53113a7d | 附檔 |
 | 5 | `05-repair-manual.md` | cf0121d6ef4319ddb8e5f1770e5f3b8075010480f01f6f0b2d7e5aa9ca84c3d5 | 附檔 |
