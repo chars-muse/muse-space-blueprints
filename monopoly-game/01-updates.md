@@ -1,5 +1,13 @@
 # 地產大亨藍圖附檔：01-updates.md
-- **原版截圖對照（2026-12-20 實測）**：建置者照文字規格做容易漏版面密度、間距與層次；建置前先取得原版空間各主要畫面的截圖（主畫面、列表、詳情、設定、面板等），建置時逐畫面對照截圖排版，完成度驗證要附「原版截圖 vs 新版截圖」並排對照證據，版面明顯偏離原版＝未完成。截圖只作版面對照，不取代文字規格與面板實測；截圖需去識別化（不含個人資料畫面）後才可隨藍圖分享。
+- **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。截圖數字為擷取當下值，僅供排版對照，不要求數字相同。
+  - 大廳（建房/加入）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/01-lobby.png
+  - 房間等待大廳：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/03-room-waiting.png
+  - 3D 棋盤（跟隨鏡頭）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/04-board.png
+  - 棋盤已擲骰狀態：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/05-board-rolled.png
+  - 機會/命運立體大卡：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/06-event-card.png
+  - 設定頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/07-settings.png
+  - 完成度檢測專頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/08-panel.png
+  - 離開房間彈窗：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/monopoly-game/screenshots/09-leave-dialog.png
 
 > 本檔是主檔 README.md 的必讀附檔（本次更新（2026-12-16））。缺讀本檔視同未讀完藍圖。
 

@@ -1,5 +1,12 @@
 # 韓文學習 app 藍圖附檔：01-updates.md
-- **原版截圖對照（2026-12-20 實測）**：建置者照文字規格做容易漏版面密度、間距與層次；建置前先取得原版空間各主要畫面的截圖（主畫面、列表、詳情、設定、面板等），建置時逐畫面對照截圖排版，完成度驗證要附「原版截圖 vs 新版截圖」並排對照證據，版面明顯偏離原版＝未完成。截圖只作版面對照，不取代文字規格與面板實測；截圖需去識別化（不含個人資料畫面）後才可隨藍圖分享。
+- **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。截圖數字為擷取當下值，僅供排版對照，不要求數字相同。
+  - 今日主畫面：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/01-today-home.png
+  - 朗讀語音設定：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/02-settings-voice.png
+  - 文章庫：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/03-library.png
+  - 文章閱讀頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/04-article-reading.png
+  - 句子卡正面：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/05-sentence-card-front.png
+  - 句子卡翻面：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/06-sentence-card-back.png
+  - 複習題型選單：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/korean-learning/screenshots/07-review-menu.png
 
 > 本檔是主檔 README.md 的必讀附檔（本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型、功能規格、Actions 清單、助理維護排程總表（建好後每一項都要設定，不要跳過））。缺讀本檔視同未讀完藍圖。
 

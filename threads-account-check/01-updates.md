@@ -1,5 +1,9 @@
 # 01 本次更新與製作前問卷
-- **原版截圖對照（2026-12-20 實測）**：建置者照文字規格做容易漏版面密度、間距與層次；建置前先取得原版空間各主要畫面的截圖（主畫面、列表、詳情、設定、面板等），建置時逐畫面對照截圖排版，完成度驗證要附「原版截圖 vs 新版截圖」並排對照證據，版面明顯偏離原版＝未完成。截圖只作版面對照，不取代文字規格與面板實測；截圖需去識別化（不含個人資料畫面）後才可隨藍圖分享。
+- **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。截圖數字為擷取當下值，僅供排版對照，不要求數字相同。
+  - 主畫面（12 方塊，帳號已遮蔽）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/screenshots/01-main.png
+  - 方塊子頁（空清單結構）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/screenshots/02-box-subpage-empty.png
+  - 設定頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/screenshots/03-settings.png
+  - 完成度面板 30/30：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/screenshots/04-panel.png
 
 ## 本次更新（2026-12-20）
 
