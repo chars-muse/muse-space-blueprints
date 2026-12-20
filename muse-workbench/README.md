@@ -18,11 +18,11 @@
 6. 算力走勢：額外符元剩餘折線（24 小時／7 天切換、加贈點虛線標記與金額標籤、累計消耗註記含加贈已扣除）；每日下降長條（萬額度，消耗歸取樣當天）。
 7. 今日算力構成：總額標題、支付拆分行（依雙水池動態生成）、三類堆疊條（排程任務／系統背景／對話與手動工作，小段 min-width 8px）、三列明細（金額＋百分比，排程列可展開明細）。三類加總＝總額。
 8. 量測摘要：量測窗區間（收合顯示時數、展開顯示完整區間不重複）；四宮格（全部消耗、排程合計、非排程、校準係數）；對帳行數字成立。校準係數＝窗內官方下降÷窗內全部 raw token，由量測計算、禁止寫死。
-9. 排程成本排行榜：每日／每週／單次三段切換（每週＝每日×7），名次照模式值；每卡含名次、名稱、所屬膠囊、頻率、執行次數、均值（異常高橘字）、右欄核心數字、相對進度條；已刪除排程不進排行榜。
+9. 排程成本排行榜：每日／每週／單次三段切換（每週＝每日×7），名次照模式值；每卡含名次、名稱、所屬膠囊、頻率、執行次數、均值（異常高橘字）、右欄核心數字、相對進度條；已刪除排程不進排行榜。排行榜只列使用者排程，系統背景（系統資訊脈衝 feed_pulse 等）不進榜、不佔名次，只計入今日算力構成的系統背景類，資料源只取排程成本（setcosts）；右欄校準值 0<值<1 萬顯示「<1 萬」，不得出現「校準 0 萬」而 token 非 0。
 10. 直接 token 量測（硬規格）：讀 muse.db 的 agent_message_token_usage，排程歸屬經 job_runs.worker_agent_id 展開後代，completion-time attribution；三類分類（排程／系統背景 agent_type 集合／對話殘差閉合）；加贈扣除；量測窗前推估基準條件式套用。方法細節見附檔 02。
 11. 排程整合：算力取樣（每小時，推 quota_addsample＋setcosts，寫入後讀回驗證）與排程請求處理（每小時，執行請求→標記完成→setschedules 整批推送，kind 必帶）兩個排程工作；排程授權用排程專屬授權，不要求使用者每次按同意；取樣排程自身也進清單與排行榜。
 12. 完成度檢測面板：專頁逐項 true/false 實際量測（31 項，附檔 04），false 紅字附跳轉；含藍圖指紋（後端登記、面板顯示、藍圖指紋三處一致）；介面語言項以渲染文字自證殘留掃描；全綠需面板截圖＋頭像 3/3＋字體讀回。
-13. 版面與用字硬規則：數字未滿 1 億用萬、真實 0 不帶萬、剩餘與總額同單位、進度條語意與大數字一致；同資訊只出現一次（重複卡合併）；「一定會看」的資訊攤開不收合；數字格防切字（flex:1 1 0、min-width:0、clamp 字級，320–360px 驗證）；分隔點不落行首；一功能一入口；`lang` 設所選語言（繁中 zh-Hant-TW）。
+13. 版面與用字硬規則：數字未滿 1 億用萬、真實 0 不帶萬、萬單位小值（0<值<1 萬）顯示「<1 萬」、剩餘與總額同單位、進度條語意與大數字一致；同資訊只出現一次（重複卡合併）；「一定會看」的資訊攤開不收合；數字格防切字（flex:1 1 0、min-width:0、clamp 字級，320–360px 驗證）；分隔點不落行首；一功能一入口；`lang` 設所選語言（繁中 zh-Hant-TW）。
 
 修補手冊直達：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md（出問題先開這份照症狀編號修，不要整份重讀）
 ## 附檔清單
@@ -31,13 +31,13 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `a499d0849beedaf1c26b54532688f22ec2375ec008d22b164854b8db0591abaa` |
-| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合 | `e84d193b5abd6bc23e73a0a0c725ca4631e08aacaf332fad556b2c4ef018cf65` |
-| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（回報／排程／算力逐頁、膠囊色票、版面硬規則） | `a0490fff19685b2319bd8918a2ac9dcdd40ff8f5f042b919dcfd40b25b180eb0` |
-| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（31 項面板量測證據） | `f16cbc6b8b6ed0a613a53d3d2b0a3934145833adac2932c7936111954930dbf7` |
-| [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md) | 症狀修補手冊 | `0a00386143f70d4ecb57761c65c1df86d1f2fb44a4f1849d104a2548b1b4752a` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `c12442e0ed292e472cb614d791fc7eb7c46d61615f1356619cf859a978b71136` |
+| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合 | `6a22f3ca22e06a038c96158680bf7b0772b30f60a0f02bb8353a2f39da215680` |
+| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（回報／排程／算力逐頁、膠囊色票、版面硬規則） | `87745746850e43ec3db02e09134bae8e30fd5dee580ba2eb71630390462b83c6` |
+| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（31 項面板量測證據） | `94f2a7f6f71025fa25988385eec40ee3d858a2b37888e546d97c704100836ade` |
+| [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md) | 症狀修補手冊 | `0810b0843bf7383d79de9e0ef25f5744ec9d786dec84192179528e6e0ea6b411` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`73cc5f21`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`8b5dad1a`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
