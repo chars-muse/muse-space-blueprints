@@ -1,13 +1,23 @@
 # 空技能庫藍圖附檔：01-updates.md
-- **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。截圖數字為擷取當下值，僅供排版對照，不要求數字相同。
-  - 主畫面（MMORPG 角色區＋戰場）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/main.svg
-  - 技能列表（列表模式）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/list.svg
-  - 完成度面板（上）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/panel-top.svg
-  - 完成度面板（下）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/panel-bottom.svg
+- **截圖即排版範本（2026-12-20）**：本藍圖附原版截圖（screenshots/ 資料夾）。文字規格管功能與數字，截圖管排版——建置者照截圖的版面配置、間距、層次與密度排版；建置前先開截圖逐頁對照。驗證時新版截圖與範本並排比對，排版明顯偏離範本＝未完成。每個分頁與子頁至少一張，缺一頁都不算齊。截圖數字為擷取當下值，僅供排版對照，不要求數字相同；房號與隊友名字已遮蔽。
+  - 技能練功主頁（MMORPG 主畫面）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/01-main.svg
+  - 技能列表（技能樹）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/02-skill-list.svg
+  - 技能詳情彈窗：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/03-skill-detail.svg
+  - 裝備頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/04-equipment.svg
+  - 商店頁：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/05-shop.svg
+  - 組隊-BOSS：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/06-party-boss.svg
+  - 組隊-隊友（含房號與人物卡，房號已遮蔽）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/07-party-teammates.svg
+  - 組隊-聯軍：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/08-party-raid.svg
+  - 組隊-大廳（招募卡與手動申請表單）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/09-party-lobby.svg
+  - 組隊-申請（我的申請／收到的申請）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/10-party-applications.svg
+  - 設定頁（完成度檢測入口在上方）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/11-settings.svg
+  - 完成度面板上半：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/12-panel-top.svg
+  - 完成度面板下半：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/screenshots/13-panel-bottom.svg
 
 > 本檔是主檔 README.md 的必讀附檔（本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時））。缺讀本檔視同未讀完藍圖。
 
 ## 本次更新（2026-12-20）
+- **組隊「邀請」分頁移除（2026-12-20，已建置副本更新時照此移除）**：組隊頁分頁從六個變五個（BOSS／隊友／聯軍／大廳／申請），邀請分頁整頁移除，不要保留空分頁。邀請頁原有內容全併入隊友頁：上方先放房號／邀請碼（6 碼＋複製房號）與人物卡（複製人物卡），下方保留手動填 6 碼房號申請（含名字必需欄位、已在隊伍中守門提示）與「從大廳選隊伍」自動帶碼捷徑。大廳點卡自動帶碼申請流程不變；BOSS 頁、申請頁、玩法說明中指向邀請頁籤的文案同步改指隊友頁。驗證：分頁列只剩五個；隊友頁上方依序為房號、人物卡，其後才是隊伍列表；手動申請表單在隊友頁內且名字欄位必需。
 
 - **面板量測登錄原子合併＋開啟自動實掃（2026-12-20，朋友副本實測根因）**：朋友副本面板卡在 15/21——逐頁逛完分數不動，根因是量測登錄整包覆寫、各畫面登錄互相蓋掉。規格改為：登錄以「畫面＋項目」為鍵逐項原子合併寫入（只更新該鍵，通過紀錄持久化且不被後續失敗覆寫）；完成度面板開啟時有未實測項就自動實掃全部畫面（約 10 秒、顯示掃描中），不用逐頁逛、不用手動按。驗證見附檔 12「面板量測登錄原子合併」、修補見附檔 15 症狀 17。
 - **藍圖更新時頭像素材要跟著換新（2026-12-20 朋友副本實測）**：套用藍圖更新時，頭像三處（戰場/角色卡/列表）素材雜湊要與目前素材包 manifest 比對，舊素材或 placeholder 一律換成新版並重新登錄三處實測；只更新規格文字、頭像素材沒換＝更新未完成。驗證見附檔 12「頭像」項。
@@ -15,7 +25,7 @@
 - **大廳卡必須帶 recruiting 欄位（2026-12-20 跨副本實測）**：大廳卡（/rooms/LOBBY1/skillLobby/{房號}）必須含 recruiting 布林值並與隊伍房 recruiting 同步；缺欄位時其他副本以 recruiting==true 篩選會看不到該隊（本隊大廳卡缺欄位、朋友大廳看不到本隊實測）。fbLobbyWrite 寫卡時一律帶 recruiting 與 inviteCode（與隊伍房一致）；關閉招募寫 false 或移除卡片。驗證見附檔 12「組隊 Firebase 同步」項。
 
 - **成員同步以 Firebase members 為唯一真相（2026-12-20 實測）**：隊友離開後隊長面板仍顯示該隊友——本機 teammates 未跟 Firebase 對帳。規格：getparty 與所有顯示處（隊友頁、組隊按鈕人數、BOSS/戰場隊伍資訊、大廳卡 members 數）每次開啟/輪詢都以 Firebase `/rooms/{房號}/skillParty/members` 為準同步，離開/加入/被移除即時反映；已離開者不得被本機寫回或補寫復活。驗證：成員離開後 getparty teammates 不含該員、partySize 與 members 一致、四處顯示一致。
-- **邀請碼顯示一律 6 碼房號（2026-12-20 實測）**：邀請頁主顯示、複製按鈕、人物卡「房號／邀請碼」行都用 6 碼房號（如房間 6 碼）；DH- 個人碼只能作次要小字標明個人碼，不得當加入碼呈現（朋友照 DH- 碼填入會加入失敗）。
+- **邀請碼顯示一律 6 碼房號（2026-12-20 實測）**：隊友頁房號主顯示、複製按鈕、人物卡「房號／邀請碼」行都用 6 碼房號（如房間 6 碼）；DH- 個人碼只能作次要小字標明個人碼，不得當加入碼呈現（朋友照 DH- 碼填入會加入失敗）。
 - **大廳手機版面（2026-12-20 實測）**：招募卡列表佔主要版面、單欄完整顯示（手機至少完整 3 張卡、無文字裁切、無橫向溢出、底部按鈕不遮內容）；說明文字收進切換按鈕不佔大塊；房號輸入精簡化、佔位「6 碼房號」。
 
 - **申請者已加入判定以 members 為準（2026-12-20 實測）**：隊長同意後隊員端仍顯示「申請中」（重開也一樣）——根因是申請者端只看本地申請狀態，隊長端同意後清掉申請節點，申請者永遠等不到狀態變化。修法：申請者端每次進組隊頁/申請頁籤/大廳與重開，都以隊長房 Firebase members 含自己的 6 碼為唯一「已加入」判定（成員鍵 DH- 形狀或名字雜湊也認），查到在名單就把本地申請改為已加入、寫入隊伍並顯示隊伍；不得因本地角色非 solo、partyCode 已有值、本地申請過期/取消/被拒就跳過不查；已離開/被移除的結案紀錄不靠殘留名單復活。
@@ -23,7 +33,7 @@
 
 ## 本次更新（2026-12-19）
 
-- **組隊加入自動帶房號＋申請走 Firebase（2026-12-19）**：大廳招募卡展開後，邀請碼改為可點的「用此碼加入」chip，點擊自動填入上方邀請碼輸入框並捲動聚焦，卡片底部標明「房號已自動帶入」；邀請頁籤新增「從大廳選隊伍」招募列表（隊長名＋人數＋房號），點選自動填碼一鍵送出，不知道號碼也能組隊。申請傳遞改走 Firebase：applyParty 送出時把申請（人物卡摘要、申請者邀請碼、時間）寫入隊長隊伍房 `/rooms/{房號6碼}/skillParty/applications/{申請者邀請碼}`，隊長開申請頁籤即在「收到的申請」看到待同意申請（listApplications 同步），同意走 acceptApplication 寫入成員、同意/拒絕後清除該節點；助理訊息轉傳保留為備援。隊長同意制不變（不得改成點了直接入隊）；已在隊伍中/滿員/需求等級守門、手動貼碼（未公開隊伍）、7 天過期與取消/拒絕流程保留。fbPartySync 整包覆寫必須保留 applications 節點（不得洗掉待同意申請）。
+- **組隊加入自動帶房號＋申請走 Firebase（2026-12-19）**：大廳招募卡展開後，邀請碼改為可點的「用此碼加入」chip，點擊自動填入上方邀請碼輸入框並捲動聚焦，卡片底部標明「房號已自動帶入」；隊友頁手動申請區新增「從大廳選隊伍」招募列表（隊長名＋人數＋房號），點選自動填碼一鍵送出，不知道號碼也能組隊。申請傳遞改走 Firebase：applyParty 送出時把申請（人物卡摘要、申請者邀請碼、時間）寫入隊長隊伍房 `/rooms/{房號6碼}/skillParty/applications/{申請者邀請碼}`，隊長開申請頁籤即在「收到的申請」看到待同意申請（listApplications 同步），同意走 acceptApplication 寫入成員、同意/拒絕後清除該節點；助理訊息轉傳保留為備援。隊長同意制不變（不得改成點了直接入隊）；已在隊伍中/滿員/需求等級守門、手動貼碼（未公開隊伍）、7 天過期與取消/拒絕流程保留。fbPartySync 整包覆寫必須保留 applications 節點（不得洗掉待同意申請）。
 
 ## 本次更新（2026-12-18）
 
