@@ -21,7 +21,7 @@
 9. 排程成本排行榜：每日／每週／單次三段切換，名次與排序照模式值；模式口徑對應——每日主數字 tokens_per_day（token/天、校準萬/天、佔排程％、左欄均值小字）；每週主數字每日×7（token/週、校準萬/週）；單次主數字單次均值 avg_tokens_per_run（token/次、校準萬/次＝均值×校準係數活值），單次模式排序與進度條以均值為準、隱藏佔排程％與均值小字（主數字已是均值，不重複）、區塊加隨模式切換的口徑註記；每卡含名次、名稱、所屬膠囊、頻率、執行次數、均值（異常高橘字：單次均值 ≥ max（10 萬 token，合格樣本中位數×3）才標；合格樣本＝非零且執行 ≥5 次，執行 <5 不標也不進中位數，合格樣本 <3 不標任何異常）、右欄核心數字、相對進度條；已刪除排程不進排行榜。排行榜只列使用者排程，系統背景（系統資訊脈衝 feed_pulse 等）不進榜、不佔名次，只計入今日算力構成的系統背景類，資料源只取排程成本（setcosts）；量測窗 token 合計為 0 的排程不佔名次（榜尾未編號區塊或不顯示）；右欄校準值 0<值<1 萬顯示「<1 萬」或兩位小數實值，不得出現「校準 0 萬」而 token 非 0。
 10. 直接 token 量測（硬規格）：讀 muse.db 的 agent_message_token_usage，排程歸屬經 job_runs.worker_agent_id 展開後代，completion-time attribution；三類分類（排程／系統背景 agent_type 集合／對話殘差閉合）；加贈扣除；量測窗前推估基準條件式套用。方法細節見附檔 02。
 11. 排程整合：算力取樣（每小時，推 quota_addsample＋setcosts，寫入後讀回驗證）與排程請求處理（每小時，執行請求→標記完成→setschedules 整批推送，kind 必帶）兩個排程工作；排程授權用排程專屬授權，不要求使用者每次按同意；取樣排程自身也進清單與排行榜。
-12. 完成度檢測面板：位於 3+1 頂部列自檢圖示鈕開啟的底部抽屜內（抽屜規格見附檔 03：高約 2/3、sticky 標題、JS 接管捲動、✕／下滑／遮罩關閉回原分頁、面板常駐 DOM 關閉時 visibility:hidden），逐項 true/false 實際量測（32 項，附檔 04），false 紅字附跳轉；抽屜標題列膠囊顯示「指紋 <8 碼> · 32/32 完成」（未全綠顯示「完成 N/32 · 未完成 M 項」），圖示鈕燈號與膠囊完成數同一量測來源、兩者必須一致（全綠綠燈、任一 false 琥珀燈）；即時量測項以目前資料與畫面實測，證據登錄項須有綁定目前指紋的證據（`panel_evidence` 表＋`registerPanelEvidence`／`listPanelEvidence`／`deletePanelEvidence`，登錄後後端回讀確認），混合項兩邊都要過，缺證據或證據指紋不符＝false，指紋變動後舊證據自動失效須重登錄；藍圖指紋三處一致（後端 `blueprint_meta` 以 `setBlueprintFingerprint` 登記、前端 expected-fingerprint 常數、藍圖指紋）；介面語言項以渲染文字自證殘留掃描；算力取樣排程實跑證據（排程存在且啟用、最近取樣 ≤2 小時、setcosts 後數字有變）；全綠需抽屜開啟態上下段截圖存證（上段膠囊指紋＋完成數、下段末項與交付證據區，截圖 SHA-256 與登錄 detail 核對一致）＋頭像 3/3＋字體讀回。
+12. 完成度檢測面板：位於 3+1 頂部列自檢圖示鈕開啟的底部抽屜內（抽屜規格見附檔 03：高約 2/3、sticky 標題、JS 接管捲動、✕／下滑／遮罩關閉回原分頁、面板常駐 DOM 關閉時 visibility:hidden），逐項 true/false 實際量測（32 項，附檔 04；清單收合呈現——單行標題列、false 預設展開、點列展開證據，遮罩不用 blur、動畫只用 transform，效能規格見附檔 03），false 紅字附跳轉；抽屜標題列膠囊顯示「指紋 <8 碼> · 32/32 完成」（未全綠顯示「完成 N/32 · 未完成 M 項」），圖示鈕燈號與膠囊完成數同一量測來源、兩者必須一致（全綠綠燈、任一 false 琥珀燈）；即時量測項以目前資料與畫面實測，證據登錄項須有綁定目前指紋的證據（`panel_evidence` 表＋`registerPanelEvidence`／`listPanelEvidence`／`deletePanelEvidence`，登錄後後端回讀確認），混合項兩邊都要過，缺證據或證據指紋不符＝false，指紋變動後舊證據自動失效須重登錄；藍圖指紋三處一致（後端 `blueprint_meta` 以 `setBlueprintFingerprint` 登記、前端 expected-fingerprint 常數、藍圖指紋）；介面語言項以渲染文字自證殘留掃描；算力取樣排程實跑證據（排程存在且啟用、最近取樣 ≤2 小時、setcosts 後數字有變）；全綠需抽屜開啟態上下段截圖存證（上段膠囊指紋＋完成數、下段末項與交付證據區，截圖 SHA-256 與登錄 detail 核對一致）＋頭像 3/3＋字體讀回。
 13. 版面與用字硬規則：數字未滿 1 億用萬、真實 0 不帶萬、萬單位小值（0<值<1 萬）顯示「<1 萬」、剩餘與總額同單位、進度條語意與大數字一致；同資訊只出現一次（重複卡合併）；「一定會看」的資訊攤開不收合；數字格防切字（flex:1 1 0、min-width:0、clamp 字級，320–360px 驗證）；分隔點不落行首；一功能一入口；`lang` 設所選語言（繁中 zh-Hant-TW）。
 
 修補手冊直達：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md（出問題先開這份照症狀編號修，不要整份重讀）
@@ -31,13 +31,13 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `dd9406b6b6f199944bbf5ae6474e49c1ebc854e3c1cec21a70082b5ca3a27483` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `7566f0a09af947d115063fc3862ef9648144707d39e698e9dd301708123d9ea1` |
 | [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合 | `5a44dfc770701aa474143ae0ddd8eae6f2f0f8934c801f1e2e3a4f595c903f09` |
-| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（3+1 頂部列與自檢燈號、回報／排程／算力逐頁、膠囊色票、版面硬規則、完成度抽屜與證據登錄） | `6cf205afc96d9017bf2528a8556944193dc1bf0e8d93a2c983ae45495e14f3a4` |
-| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（32 項面板量測證據） | `6eabc38f649016767b66695542b596bad9e5ccf7f3cff3b90bbfa85cefb8f1ab` |
+| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（3+1 頂部列與自檢燈號、回報／排程／算力逐頁、膠囊色票、版面硬規則、完成度抽屜與證據登錄） | `17a7c39c1d57aeded68b8c6f4c9fd504418df88200f69231deb4494b405b2f94` |
+| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（32 項面板量測證據） | `886ccff076c0ae9881841ca709abfd232a93fd7124de4525d267cc2d46bd9074` |
 | [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md) | 症狀修補手冊 | `92456ac7399095a0c8b88f0c67bb3a44f6001eb52488474829a8a7325b3ea58c` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`4d836aba`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`5a86cde2`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
