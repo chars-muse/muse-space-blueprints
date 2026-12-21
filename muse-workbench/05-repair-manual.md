@@ -71,3 +71,6 @@ setschedules 推送範圍錯：漏帶 heartbeat、或把 feed-pulse 等系統內
 
 ## S23 單次模式主數字仍是每日量／單位不對應
 切到「單次」模式主數字仍顯示 tokens_per_day（token/天），單次均值只在左欄小字，模式與數字口徑脫鉤。修法：三模式主數字與單位對應——每日 tokens_per_day（token/天、校準萬/天、佔排程％、左欄均值小字）；每週每日×7（token/週、校準萬/週）；單次 avg_tokens_per_run（token/次），校準改萬/次＝均值×校準係數活值（coefficient_yi_per_100m_tokens×10000/1e8），排序與進度條以均值為準，隱藏佔排程％與「均 X萬」小字，區塊加隨模式切換的口徑註記；異常高判定不變。驗證三模式各截圖＋手算抽查 2 列（單次主數字＝avg_tokens_per_run、每週＝tokens_per_day×7）。面板 #14。
+
+## S24 面板證據項變 false（證據綁舊指紋／截圖雜湊不符）
+藍圖同步換指紋後證據列仍綁舊指紋，或截圖重截後登錄 detail 的 SHA-256 與檔案實際值不符，面板判證據項 false。修法：以 `listPanelEvidence` 讀回全部證據列，逐列以新指紋 `registerPanelEvidence` 重登錄（內容沿用既有摘要與截圖路徑），detail 雜湊改以檔案實際 SHA-256 核對後登錄；重登錄後再 `listPanelEvidence` 讀回確認全部列 fingerprint＝目前指紋、雜湊一致，並重截面板上下段存證。缺列的證據項直接補登錄，不要改面板判定遷就。面板 #29。

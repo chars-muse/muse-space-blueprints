@@ -2,9 +2,9 @@
 
 ## 製作方法總覽
 
-全端空間（前端 React＋後端 actions＋SQLite 儲存）。三頁籤共用一份資料：回報紀錄、排程清單、排程控制請求、算力取樣、排程成本。所有數字由後端 actions 計算後回傳，前端只呈現不重算（避免前後端口徑漂移）；前端僅做顯示格式化（單位換算、千分位）。
+全端空間（前端 React＋後端 actions＋SQLite 儲存）。四頁籤共用一份資料：回報紀錄、排程清單、排程控制請求、算力取樣、排程成本、完成度面板證據、藍圖指紋登記。所有數字由後端 actions 計算後回傳，前端只呈現不重算（避免前後端口徑漂移）；前端僅做顯示格式化（單位換算、千分位）。
 
-建置順序：先建資料模型與 actions → 回報頁 → 排程頁 → 算力頁（雙水池→走勢→構成→量測摘要→排行榜）→ 完成度面板 → 註冊兩個排程工作 → 面板全綠交付。
+建置順序：先建資料模型與 actions → 回報頁 → 排程頁 → 算力頁（雙水池→走勢→構成→量測摘要→排行榜）→ 設定頁（完成度面板＋證據登錄＋指紋登記）→ 註冊兩個排程工作 → 逐項量測登錄、面板全綠交付。
 
 ## 資料模型
 
@@ -14,6 +14,8 @@
 - **quota_samples**：ts（epoch 秒，量測窗終點）、extra_tokens_yi（額外符元剩餘，億）、free_pct（免費額度已用百分比，整數）、extra_used_pct、free_reset_ts、total_tokens（量測窗全部 raw token，含對話）、window_start_ts（窗起點，省略＝上一筆取樣 ts）、schedule_tokens（窗內排程分類 token）、system_tokens（窗內系統背景分類 token）、jobs（JSON：[{id,count,seconds,tokens}]）。同 ts 重送覆蓋（冪等）。
 - **costs**：整批取代的排程成本量測（每排程：id、title、owner、執行次數、總秒數、token 總量、量測窗起訖）。已刪除的排程不在 costs 內、也不進排行榜。
 - **meta**：blueprint_fingerprint（後端登記的藍圖指紋）、free_pool_total_yi（免費池總額常數，預設 1）、free_pool_calibrated（bool，定版後 true）、prewindow_baseline_yi（量測窗前推估基準，見下）。
+- **blueprint_meta**：單列（id=1）：fingerprint（後端登記的藍圖指紋，8 碼小寫十六進位）、updated_at。前端 expected-fingerprint 常數須與此值一致，藍圖同步時兩處一起更新。
+- **panel_evidence**：完成度面板證據登錄，一列一項：item_key（主鍵，小寫英數與連字號）、fingerprint（證據綁定的藍圖指紋）、summary（面板顯示的證據摘要）、detail（選填長紀錄：截圖路徑、SHA-256、量測值）、registered_at。證據綁指紋：指紋變動後舊指紋列讀回為失效，面板判該項 false 直到以新指紋重登錄；缺列＝缺證據＝false。
 
 ## Actions 清單
 
@@ -31,8 +33,22 @@
 | quota_addsample | 寫入一筆算力取樣 | 見 quota_samples 欄位；同 ts 覆蓋 |
 | quota_getdashboard | 算力儀表彙總 | 回 status／samples／measurement／pools／composition／costs 彙總（見下） |
 | setcosts | 整批推送排程成本量測 | 每排程 token 總量、次數、秒數與量測窗 |
+| getBlueprintMeta | 讀回後端登記的藍圖指紋 | 回 blueprint_fingerprint 與 updated_at，供三處比對 |
+| setBlueprintFingerprint | 登記藍圖指紋到後端 meta | fingerprint（8 碼小寫十六進位）；藍圖同步時與前端 expected-fingerprint 常數一起更新，兩處必須一致 |
+| registerPanelEvidence | 登錄完成度面板證據 | {fingerprint, entries:[{item_key, summary, detail?}]}；同 item_key 覆寫（upsert）；寫入後回傳自資料庫讀回的列（registered），呼叫端以回讀確認寫入，不以本地狀態為準 |
+| listPanelEvidence | 讀回全部已登錄證據與後端指紋 | 回 {blueprint_fingerprint, evidence:[{item_key, fingerprint, summary, detail, registered_at}]}；面板以此判定證據項（缺列或指紋不符＝false） |
+| deletePanelEvidence | 刪除一筆面板證據 | {item_key}；刪後該項回到缺證據 false |
 
 quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, free_pct, free_reset_ts, sample_count, first_sample_ts, last_sample_ts, total_drop_yi}、samples[{ts,extra_tokens_yi,free_pct}] 時間序、measurement{window_start_ts, window_end_ts, measured_hours, total_tokens_per_day, schedule_tokens_per_day, non_schedule_tokens_per_day, coefficient_yi_per_100m_raw}、pools{free_total_yi, free_used_pct, free_remaining_yi, free_calibrated, extra_remaining_yi, extra_total_yi_approx, extra_used_pct, week_total_yi, week_free_yi, week_extra_yi, today_yi, today_official_jump_yi}、composition{today_total_yi, schedule_yi, system_yi, chat_yi, paid_by}、daily_drops[{date, drop_yi}]、costs（排行榜彙總）。
+
+## 完成度面板證據登錄（證據綁指紋）
+
+面板 32 項分三類：即時量測項（以目前資料與畫面實測）、證據登錄項（空間內無法即時量測的截圖、沙箱讀回測試、SHA 紀錄，由建置者驗證後登錄）、混合項（兩邊都要過）。證據登錄規則：
+
+1. **綁指紋**：每列證據帶登錄時的藍圖指紋。面板以 `listPanelEvidence` 讀回判定：缺列＝false；列的 fingerprint ≠ 目前指紋（前端 expected-fingerprint 常數）＝失效 false，面板顯示「證據綁定舊指紋，須重登錄」。指紋變動（藍圖同步）後，全部證據列須以新指紋重登錄，內容沿用既有摘要與截圖路徑，但 detail 內的雜湊須與檔案實際值重新核對。
+2. **寫入回讀**：`registerPanelEvidence` 以 item_key upsert，寫入後回傳自資料庫讀回的列；登錄者核對回讀列數與內容才算登錄成功。`deletePanelEvidence` 刪列後該項回到缺證據 false。
+3. **指紋三處一致**：後端 `blueprint_meta`（`setBlueprintFingerprint` 登記、`getBlueprintMeta` 讀回）、前端 expected-fingerprint 常數、藍圖指紋，三處在每次藍圖同步時一起更新；面板 #29 以三處比對判定。
+4. **截圖存證核對**：證據 detail 記錄截圖路徑與 SHA-256（前 16 碼以上）；登錄前以檔案實際雜湊核對，雜湊不符（例如截圖重截後未更新登錄）視為證據鏈瑕疵，須以正確雜湊重登錄。
 
 ## 直接 token 量測法（排程成本與構成的唯一口徑）
 
