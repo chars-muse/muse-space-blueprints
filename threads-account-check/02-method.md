@@ -47,8 +47,7 @@
 
 1. Threads 連接器取貼文（post 指令取 post_id）或帳號近 5 篇貼文（profile-threads，需 user-id），fetch-post-comments 取留言者（post-ids 需數字 id、一次 ≤10）。
 2. 逐一 user-profile 補 follower_count、following_count、post_count、bio、has_anonymous_profile_picture、is_private。Threads 的 country/current_city 永遠為空，不可用。
-3. 所在地用 Instagram 連接器 user-profile 查 country（回傳如 台灣／中國／香港／日本）；查不到＝未分享。
-3b. 年份證據：建立年份以 Threads 加入年份為準（2023-07 上線起）；profile 無建立日期，以 Threads 最早活動段判定——profile-threads 以 --until 2025-01-01 分段先分 pre-2025／2025+，再以 2024-01-01 或 2026-01-01 細分，寫 account_year_band 與 account_year_evidence。判定成立條件：分段回空且 has_next_page=false（確無更早貼文）或分段回傳到貼文（以其日期歸段）；分段回空但 has_next_page=true＝不結論，改以 --after 游標逐頁往舊走（上限 30 頁），以走訪中跨過切點的最舊日期歸段，仍未跨切點＝unknown 並註明走訪頁數與最舊日期。post_count=0＝unknown。Instagram 年份不直接當 Threads 年份（僅記錄參考）；無 Threads 證據＝unknown；2023-07 之前的日期視為資料異常標 unknown。只對機器人分 ≥2 的帳號補抓（高嫌疑與門檻邊優先），節奏同第 4 點；429 後冷卻至少 15 分鐘再續、續跑節奏更保守（單 worker、15–20 秒）。
+3. 所在地與加入年份同一次抓取（不分兩輪補抓）：所在地用 Instagram 連接器 user-profile 查 country/current_city（回傳如 台灣／中國／香港／日本）；查不到＝未分享。加入年份同一次判定，建立年份以 Threads 加入年份為準（2023-07 上線起），來源優先序：(1) Threads 個人檔案回應的加入日期欄位（連接器目前未提供此欄位，抓取端偵測欄位、有了自動採用）；(2) Threads 最早活動年份段判定——profile-threads 與 profile-replies 以 --until 2025-01-01 分段先分 pre-2025／2025+，再以 2024-01-01 或 2026-01-01 細分，寫 account_year_band 與 account_year_evidence。判定成立條件：分段回空且 has_next_page=false（確無更早貼文）或分段回傳到貼文（以其日期歸段）；分段回空但 has_next_page=true＝不結論，改以 --after 游標逐頁往舊走（上限 30 頁），以走訪中跨過切點的最舊日期歸段，仍未跨切點＝unknown 並註明走訪頁數與最舊日期。post_count=0＝unknown。Instagram 年份不直接當 Threads 年份（僅記錄參考）；無 Threads 證據＝unknown；2023-07 之前的日期視為資料異常標 unknown。每位留言者抓個人資料時同一次完成所在地＋年份判定（不限機器人分數），節奏同第 4 點；429 立即停止本輪、已抓先存檔、下輪續抓。既有批次在規則定版前未抓年份者，可事後以同方法補抓（補抓節奏更保守：單 worker、15–20 秒、429 後冷卻至少 15 分鐘再續）。
 4. 節奏低調：每個請求間隔 8–15 秒、平行 ≤2；遇 429 立即停止本輪、記錄時間、下輪再試，不重試轟炸。
 5. 計分特徵在掃描端或後端一致計算（附檔 03 公式）；comment 取第一則留言的 text/url/ts/likes；dup_comment＝同批有其他帳號留相同原文；follows_you 取 author_follows_you。
 6. savescan 推入、updatescanrequest 標 done 寫統計 note；排程工作用排程專屬授權，不要求使用者每次按同意。
