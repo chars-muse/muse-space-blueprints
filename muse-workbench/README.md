@@ -33,13 +33,13 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `058a9266ebe69ec27c81abe3b73fbceffdc019e7ec03e8838dbea751b7017363` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `4a3e2c2996f02a1ce0df7f912281187040ed55f12b214bc6fde99e27e659d8a5` |
 | [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合 | `9a806e96a76bcc791a37d39a35e9cbd1019e0d05963e54a5bbb5a821f01a0703` |
-| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（3+1 頂部列與自檢燈號、回報／排程／算力逐頁、膠囊色票、版面硬規則、完成度抽屜與證據登錄） | `b57d47927fe092c7f98884c9dcb9ad43d1a5e5cd37f06e03ae1178b83a2292a6` |
-| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（32 項面板量測證據） | `1b139576d10be0eaa36ee6be91538661ac41bc28b8ef92b8c0c289258ab1cb49` |
+| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（3+1 頂部列與自檢燈號、回報／排程／算力逐頁、膠囊色票、版面硬規則、完成度抽屜與證據登錄） | `a786d93764b6565b5793b01a2baa6601654d7f05936d95ee39bf3449898fbf87` |
+| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（32 項面板量測證據） | `86d04be54737217076f9ec02ef57db527761b8915b8cb25bec1ef59fcf3049c7` |
 | [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md) | 症狀修補手冊 | `51b96a965fdbfb0ca09920277e9cc9a9add26713111bd831aa3aa04cbb3ad24b` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`859aa8d7`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`0d02d00c`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
