@@ -44,6 +44,7 @@ free_reset_ts 未更新或 pools 拆分未依重置切週。修法：取樣帶�
 ## S14 點按出現灰色／白色方塊
 修法：全域透明 tap-highlight＋按鈕透明底、:active 無灰底；附按下狀態截圖驗證，只查原始碼不算通過。面板 #27。
 面板 #27 判 false 但畫面無灰方塊時，先看證據欄：若寫「計算值（瀏覽器未回報）」，屬量測探測讀不到值、非 CSS 缺失——改三段判定（樣式表掃描＋計算值未回報不單獨判 false＋按下截圖，見附檔 04 #27），不要遷就探測去改 CSS。
+Firefox 專屬症狀：Chrome 面板全綠、Firefox #27 false 且明細寫「樣式表掃描全域 transparent=false＋計算值瀏覽器未回報」——Firefox 不支援 `-webkit-tap-highlight-color`（CSS.supports 回 false），解析時丟棄該宣告，`*` 規則經 CSSOM 序列化只剩 `* { }`，cssText 掃描必然找不到、計算值也回報空字串。修法：第 (1) 段改掃原始樣式文字（`<style>` textContent＋同源樣式表 fetch 文字，找全域 `*` 規則含 transparent 值），CSSOM 掃描降為輔助來源，明細寫明判定來源；規則真的不存在或值非 transparent 仍判 false，不得放寬。不要為了讓 Firefox 掃到而改 CSS 寫法。
 
 ## S15 清單開啟卡骨架屏
 一次全載。修法：首屏只載第一頁（40–60 項）、捲動觸發下一頁；篩選搜尋後端或索引執行；量測首屏請求數與傳輸量修前修後對照。面板 #9。
