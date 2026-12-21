@@ -2,6 +2,8 @@
 
 ## 本次更新（2026-12-21）
 
+- **貼上設計改版＋面板補齊 41 項（2026-12-22 定版）**：(1) 移除「貼上」按鈕（受限 WebView 讀不到剪貼簿，永遠無反應的按鈕只會顯得像故障且擠壓提示字），輸入框橫向拉滿，placeholder「貼文連結、@帳號或關鍵字」完整顯示（覆蓋層 pointer-events:none、user-select:none，input placeholder 留空）；輸入框右側改動態 × 清除鈕（空白時隱藏、有值時出現，點按一鍵清空並自動聚焦）；聚焦有值全選、空值只放游標；onPaste 自動清理——含 threads.com／threads.net 網址萃取純網址、分享文案萃取網址或 @帳號、純關鍵字原樣保留；貼上絕不跳轉；全域按鈕 user-select:none。先前「貼上降級」方案（聚焦＋提示）由本設計取代。(2) 完成度面板補齊兩項，39→41 項：標籤清單三方一致探針（標籤說明 63 顆＝特徵 42＋條件 4＋指標／來源 17、計分引擎標籤集合、評判準則項數機器人 25／網軍 16 三方核對，差異列清單）；帳號掃描探針（requestscan 建帳號請求→savescan→done 全流程，驗證後刪探針）。評判準則導覽膠囊數字同步為機器人計分（25）｜網軍計分（16）。截圖範本更新（10-scan-request 換新：無貼上鈕、輸入框拉滿；16-paste-fallback 換新：× 清除鈕與貼上萃取；07-panel 41/41）。細節見 README 第 6、9、11 項與 03-features 連結掃描頁、04-verification 第 4、12 項。
+
 - **貼上降級再修＋勾選框僅框可切換（2026-12-21 深夜定版）**：(1) 貼上降級修正：剪貼簿讀取失敗時，欄位為空只聚焦、游標置於開頭，不全選——全選空欄位會讓長按選單變成複製／全部選取／網頁搜尋／分享組、沒有「貼上」項（使用者實機影片證據）；欄位有值時才全選（方便整段換掉）；placeholder 不可被選取。降級提示與 3 秒淡出、有值隱藏、長連結顯示尾段維持。(2) 「同時掃描轉發與引用者」只有勾選框本身可切換，點文字或列空白不切換（防隨手點旁邊誤勾）；勾選記憶維持。面板探針同步（空欄位聚焦不全選、長按出貼上、點文字不切換、點框切換），面板維持 39 項。細節見 README 第 9、11 項與 03-features 連結掃描頁、04-verification 第 4 項。
 - **連結掃描頁三微調（2026-12-21 深夜定版）**：(1) 貼上鈕降級：剪貼簿讀取失敗時自動聚焦輸入框並全選既有文字，提示「已聚焦，長按輸入框選『貼上』。」3 秒後自動淡出、輸入框有值時立即隱藏；輸入內容超過寬度時顯示尾段（長連結看得到後段 ID）。(2) 「同時掃描轉發與引用者」勾選狀態記住上次選擇（存 app_settings，預設不勾，下次開啟維持）。(3) 請求卡數據膠囊改以該請求自己的批次為範圍即時重算，膠囊列前標「批次 N 範圍」（單批請求只算該批：實測批次 42 共 43 人、機器人高嫌疑 6、網軍嫌疑 32、重疊 1；合併請求算其成員批次），不再借用全部批次或合併範圍數字。面板探針同步（貼上降級、勾選記憶、卡片範圍數字），面板維持 39 項。截圖範本更新（10-scan-request 換新、新增 16-paste-fallback 貼上降級提示）。細節見 README 第 9、11 項與 03-features 連結掃描頁、04-verification 第 4 項。
 - **關鍵字掃描＋跨文聯防（2026-12-21 使用者核准）**：連結掃描輸入一般文字（非網址、非 @帳號）自動切關鍵字掃描：輸入框下方滑出條件區，改左右對齊雙列（2026-12-21 深夜定版）：第一列左「🔥 爆文門檻」、右「愛心 ≥ 1,000 ▾」（點按切換不限熱度，▾ 明示可調整，0＝不限熱度）；第二列左「抓取篇數」、右「前 3 篇／前 5 篇」雙切換（預設前 3 篇）。標籤與按鈕同列不換行、不擠壓斷行，觸控目標 ≥44px。流程：送出→searching 搜尋中（排程以 Threads 搜尋多抓候選約 20 篇、依 min_likes 過濾取前 max_posts 篇、updatekeywordresults 寫回）→awaiting_confirm 待確認（卡片列貼文清單：作者／愛心數／標題／連結，撈不到達門檻貼文時明示並可改不限熱度重撈）→使用者確認（confirmkeywordrequest）→逐篇掃留言者（每篇一批次、savescan 帶 keyword_request_id／keyword 歸屬，留言分頁與低調節奏不變）→done；取消（cancelkeywordrequest）與改門檻重撈（retrykeywordrequest）皆可。請求卡來源膠囊三色區分（貼文／帳號／關鍵字）、數字即時重算、批次連結去點狀底線。聯防：批次選擇器新增「「關鍵字」合併（N篇）」群組合併範圍；同模板留言聚類跨篇計算；請求卡戰報膠囊「跨文同夥 N 人／命中模板 N 則」點按跳群組聯集篩選；詳細日誌列來源貼文清單。聯防強化四機制：(1) 群組共現降噪——關鍵字群組內共現須 ≥3 篇且同步 ≤10 分鐘或同模板留言才計固定同夥出沒，否則只掛「跨文出沒」標籤不計分；(2) 話題作者保護——群組貼文作者不計網軍分；(3) 新訊號跨文掃街洗版 +3（同一帳號在同群組 ≥3 篇留言且時間跨度 ≤15 分鐘，2 篇不中；signal_points 第 12 項 cross_post_sweep，0–3 可調）；(4) 分段冷卻——請求欄位 comment_cap=300 與篇間隨機冷卻 15–30 秒供排程讀取。完成度面板擴為 39 項（新增關鍵字掃描探針：輸入偵測、狀態流轉、三色膠囊、即時重算、群組合併、降噪、話題作者、掃街 3 篇命中／2 篇不中、戰報數字一致）。截圖範本更新（06-settings 計分區、07-panel 39/39、新增 14-keyword-condition 條件列、15-keyword-searching 搜尋中卡）。細節見 README 第 2、7、9、10、11 項與 02-method、03-features、04-verification 第 4 項。
@@ -62,7 +64,7 @@
   - 彈窗同夥區（同模板群成員列）：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/screenshots/13-popup-accomplice.svg
   - 關鍵字掃描條件列：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/screenshots/14-keyword-condition.svg
   - 關鍵字搜尋中請求卡：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/screenshots/15-keyword-searching.svg
-  - 貼上降級提示與請求卡批次範圍：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/screenshots/16-paste-fallback.svg
+  - 貼上設計（× 清除鈕與網址萃取）與請求卡批次範圍：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/screenshots/16-paste-fallback.svg
 
 ## 本次更新（2026-12-20）
 
