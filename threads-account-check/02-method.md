@@ -14,21 +14,22 @@
 - batch_accounts：batch_id、username（正規化：小寫、去 @ 前綴）、display_name、follower_count、following_count、post_count、bio、has_avatar、is_private、country、current_city、comments（同批留言數）、comment_text、comment_url、comment_ts、comment_likes、flags、feature_tags、account_year_band（2023／2024／2025／2026／unknown，Threads 加入年份）、account_year_evidence（證據文字）、original_count（原創串文總數，null＝發文比例計算中）、media_originals（原創串文中帶影音則數：media_type 為 IMAGE／CAROUSEL／VIDEO 者，null＝未量測）、original_estimated（達 200 上限以時間密度推估）、activity_evidence（原創計數證據）、liker_total／liker_accomplice／liker_checked（互動來源檢查：總讚、同夥讚、是否已查）、ig_post_count（IG 貼文數，null＝未量測）、ig_video_count（IG 影音／Reels 則數，null＝未量測；>0 觸發 IG 有發影音 -1）、ig_is_verified（IG 驗證帳號）、ig_is_private（IG 私人帳號）、ig_has_anonymous_profile_picture（IG 無頭像）、threads_is_private（Threads 私人帳號）、threads_has_anonymous_profile_picture（Threads 無頭像）、threads_is_verified（Threads 驗證帳號；驗證扣分以 IG 或 Threads 任一驗證判定）、reply_activity（回覆時間分布量測：sample_n 樣本數、max_gap_hours 最長空檔小時、interval_cv 間隔變異係數、evidence 證據文字；null＝未量測）。活動型態（純留言型／常自己發文／中間帶）由後端以 original_count ÷ post_count 與設定門檻 original_ratio_threshold（預設 25）推導，不另存型態欄位。
 - decisions：username、decisions（mute/restrict/block 陣列）、updated_at。
 - handled_accounts：username、handled_at。
-- scan_requests：id、input（連結或帳號）、status（pending/done/failed）、note、created_at、include_reposts_quotes（是否同時掃描轉發與引用者，預設 false）。
-- app_settings：scan_schedule_enabled、scan_interval_hours、scan_max_batches、low_key_mode、connector_status、connector_checked_at、blueprint_fingerprint、original_ratio_threshold（原創占比門檻，預設 25）、signal_points（難判定訊號計分：fixed_reply／fixed_cooccur／fixed_partner／topic_single／no_sleep／accomplice_likes／ignored_replies 七項各 0／1／2，預設 0／2／2／1／2／1／1；0＝只掛標籤不計分）。
+- scan_requests：id、input（連結或帳號）、status（pending/done/failed）、note、created_at、include_reposts_quotes（是否同時掃描轉發與引用者，預設 false）；關鍵字掃描欄位：type（post／account／keyword）、keyword、min_likes（爆文門檻，預設 1000、0＝不限熱度）、max_posts（抓取篇數 3 或 5，預設 3）、keyword_results（搜尋寫回貼文清單：author／likes／title／url）、comment_cap（分段冷卻上限 300）、關鍵字狀態 searching／awaiting_confirm／confirmed／cancelled。scan_batches 帶 keyword_request_id／keyword 歸屬關鍵字群組。
+- app_settings：scan_schedule_enabled、scan_interval_hours、scan_max_batches、low_key_mode、connector_status、connector_checked_at、blueprint_fingerprint、original_ratio_threshold（原創占比門檻，預設 25）、signal_points（難判定訊號計分十二項：fixed_reply 0、fixed_cooccurrence 2、fixed_partner 2、single_topic_reply 1、no_sleep_gap 2、accomplice_likes 1、zero_reply_interaction 1、template_group 2、template_comment 2、meta_ai_summon 1、local_tag_disguise 1 各 0／1／2、cross_post_sweep 3 為 0–3；0＝只掛標籤不計分）。
 
-去重複：username 正規化後唯一；同一帳號多批出現＝重疊，appearances 逐批保留（作者、留言內容、留言連結、貼文連結、掃描時間、comment_ts 該則留言時間戳）。comment_edges：留言接話配對（from_username 回覆 to_username 的留言），savescan 帶入 comment_edges 陣列（每筆 from_username、to_username、comment_ts、comment_url），後端以正規化 username 存入並累計配對次數；雙方互回各 ≥3 次或單向 ≥3 次觸發「固定接話搭檔」標籤（只掛標籤不計分，signal_points.fixed_reply 預設 0；2026-12-21 抽查定案）。固定同夥出沒（同對帳號在 ≥3 個不同來源同時出現）與固定搭檔（同對帳號在 ≥2 批的 comment_ts 時間差 ≤2 分鐘）由後端以 appearances 的來源與 comment_ts 推導，不另存欄位。難判定訊號分數（固定接話搭檔／固定同夥出沒／固定搭檔／話題單一／全天候無休／自己人互讚／留言沒人理）由計分函式讀 app_settings.signal_points 套用，設定變更即全站重算，標籤說明與評判準則顯示跟隨設定。
+去重複：username 正規化後唯一；同一帳號多批出現＝重疊，appearances 逐批保留（作者、留言內容、留言連結、貼文連結、掃描時間、comment_ts 該則留言時間戳）。comment_edges：留言接話配對（from_username 回覆 to_username 的留言），savescan 帶入 comment_edges 陣列（每筆 from_username、to_username、comment_ts、comment_url），後端以正規化 username 存入並累計配對次數；雙方互回各 ≥3 次或單向 ≥3 次觸發「固定接話搭檔」標籤（只掛標籤不計分，signal_points.fixed_reply 預設 0；2026-12-21 抽查定案）。固定同夥出沒（同對帳號在 ≥3 個不同來源同時出現）與固定搭檔（同對帳號在 ≥2 批的 comment_ts 時間差 ≤2 分鐘）由後端以 appearances 的來源與 comment_ts 推導，不另存欄位。難判定訊號分數（固定接話搭檔／固定同夥出沒／固定搭檔／話題單一／全天候無休／自己人互讚／留言沒人理／同模板帳號群／同模板留言／召喚 AI 洗版／本土標籤偽裝）由計分函式讀 app_settings.signal_points 套用，設定變更即全站重算，標籤說明與評判準則顯示跟隨設定。同模板帳號群、同模板留言、召喚 AI 洗版、本土標籤偽裝皆由後端以既有資料推導（帳號名模板鍵與詞幹分群、appearances comment_text 骨架相似聚類與 @meta.ai 提及計數、bio 本土標籤關鍵字），不另存欄位；getscan 最外層回 template_groups（key／stem／count／members 含分數）供群組檢視，每帳號回 template_group。
 
 ## Actions 清單
 
 - getscan（可帶 batch_id 或 group_key）：回批次清單（依同來源分組的合併呈現項，見下「批次合併呈現」）、該批或該合併項帳號（含計分、標籤、appearances）、重疊、決定、已處理、統計。帶任一成員 batch_id 或 group_key 皆回傳該分組合併後的帳號清單與重算統計。
 - savescan：推入新批次（batch 來源資訊＋accounts 陣列＋可選 comment_edges 接話配對陣列），後端正規化去重複、算特徵與計分；accounts 每筆 appearances 帶 comment_ts（該則留言時間戳），供固定搭檔判定。
 - setdecision：username＋action 陣列（mute/restrict/block 多選），樂觀更新由前端做、後端冪等。
-- requestscan／listscanrequests／updatescanrequest／deletescanrequest：掃描請求 CRUD；同一 input 已有 pending 時不重複建立。
+- requestscan／listscanrequests／updatescanrequest／deletescanrequest：掃描請求 CRUD；同一 input 已有 pending 時不重複建立。requestscan 給 keyword（一般文字）記為關鍵字掃描、狀態 searching。
+- updatekeywordresults／confirmkeywordrequest／cancelkeywordrequest／retrykeywordrequest：關鍵字搜尋結果寫回（轉 awaiting_confirm）、使用者確認（轉 confirmed 待逐篇掃描）、取消（cancelled）、改門檻重撈（清除舊結果回 searching）。
 - deletebatch：刪批次（僅探針/誤掃清理用，正常掃描資料不刪）。刪合併呈現項時逐一刪除其全部成員批次；刪除前先標示受影響的成員批號與批數供確認，確認後才逐批刪除。刪單批（非合併項）維持刪該批。
 - updatebatchcomments：回填留言時間/連結等欄位。
 - updatebatchfeatures：回填特徵欄位（含 country、current_city、account_year_band、account_year_evidence、ig_post_count、ig_video_count、ig_is_verified、ig_is_private、ig_has_anonymous_profile_picture、threads_is_private、threads_has_anonymous_profile_picture、threads_is_verified、reply_activity），逐帳號更新、回報 missing。
-- getsettings／updatesettings：排程設定與判定設定讀寫（含 original_ratio_threshold 與 signal_points 七項 0／1／2；signal_points 變更後計分即時重算）。
+- getsettings／updatesettings：排程設定與判定設定讀寫（含 original_ratio_threshold 與 signal_points 十二項（十一項 0／1／2＋cross_post_sweep 0–3）；signal_points 變更後計分即時重算）。
 - setconnectorstatus：寫入連接器狀態與檢查時間。
 - setblueprintfingerprint：寫入藍圖指紋並登錄綁定證據。
 
