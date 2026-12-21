@@ -30,13 +30,13 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回） | `c913a37c37e72a7893892cbcdf0fb4b7c84507c742329ddda361b6760737a121` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回） | `8dcc25e1d399a8cd0cb699e09b330221b6510d1835d3f31ca282507a5ed3c985` |
 | [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/02-method.md) | 製作方法、資料模型、Actions 清單、掃描方法（Threads＋Instagram 所在地）、排程設定 | `0283fa91e66d4b7127effa9a7740982a9e59007b0c5d9c5b8c7fc9d032ab7023` |
-| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/03-features.md) | 功能規格（主頁、子頁、彈窗、標籤說明、評判準則、計分細節、版面硬規則） | `dd23afa3a913a306555993e816a9f8c51771ea248276a5346d3efeb8dac6775c` |
+| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/03-features.md) | 功能規格（主頁、子頁、彈窗、標籤說明、評判準則、計分細節、版面硬規則） | `889697e3b907543b1c5cb5141b22389b30dcae59b0d34a40583cab04f601c1d7` |
 | [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/04-verification.md) | 重建驗證清單（逐項量測證據） | `4f4ed9ca1e13a14a6d8a66fb0b3fafc1bb5d14a3bfcffb912b63d06c3bfcd998` |
 | [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/05-repair-manual.md) | 症狀修補手冊 | `dcfb3725d4a6b48004d18be0919f2dc6b63792d08e2f11e7cfaaeb20d48f71cf` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`01265128`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`a89309b1`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
