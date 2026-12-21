@@ -21,16 +21,27 @@
 
 ## Actions 清單
 
-- getscan（可帶 batch_id）：回批次清單、該批帳號（含計分、標籤、appearances）、重疊、決定、已處理、統計。
+- getscan（可帶 batch_id 或 group_key）：回批次清單（依同來源分組的合併呈現項，見下「批次合併呈現」）、該批或該合併項帳號（含計分、標籤、appearances）、重疊、決定、已處理、統計。帶任一成員 batch_id 或 group_key 皆回傳該分組合併後的帳號清單與重算統計。
 - savescan：推入新批次（batch 來源資訊＋accounts 陣列），後端正規化去重複、算特徵與計分。
 - setdecision：username＋action 陣列（mute/restrict/block 多選），樂觀更新由前端做、後端冪等。
 - requestscan／listscanrequests／updatescanrequest／deletescanrequest：掃描請求 CRUD；同一 input 已有 pending 時不重複建立。
-- deletebatch：刪批次（僅探針/誤掃清理用，正常掃描資料不刪）。
+- deletebatch：刪批次（僅探針/誤掃清理用，正常掃描資料不刪）。刪合併呈現項時逐一刪除其全部成員批次；刪除前先標示受影響的成員批號與批數供確認，確認後才逐批刪除。刪單批（非合併項）維持刪該批。
 - updatebatchcomments：回填留言時間/連結等欄位。
 - updatebatchfeatures：回填特徵欄位（含 country、current_city、account_year_band、account_year_evidence），逐帳號更新、回報 missing。
 - getsettings／updatesettings：排程設定讀寫。
 - setconnectorstatus：寫入連接器狀態與檢查時間。
 - setblueprintfingerprint：寫入藍圖指紋並登錄綁定證據。
+
+## 批次合併呈現（getscan 分組）
+
+同一來源分段掃描會留下多個批次（先掃部分留言、再續掃其餘），批次清單若逐批呈現，同一來源會被看成多個來源、統計也會重複計。合併呈現是呈現層分組，規則如下：
+
+- **同來源定義**：兩批符合任一條件即同來源——(1) 貼文連結正規化後相同（正規化：去除查詢字串與尾斜線、主機與路徑大小寫統一）；(2) 作者相同，且兩批的留言連結（comment_url 集合）有交集。share 連結每次產生都不同、不可只靠連結比對，故 (2) 為必要備援。同來源關係具傳遞性：A 與 B 同來源、B 與 C 同來源，則 A、B、C 同一分組。
+- **合併項欄位**：分組後的每一筆呈現項含 group_key（分組鍵，查詢用）、member_batch_ids（成員批號陣列）、batch_count（成員批數；>1 即合併項，呈現標示「N 批合併」）、total（去重複人數：成員帳號以正規化 username 去重複後計數）、scanned_at（取成員中最新掃描時間）、author 與 url（取最新成員的來源，呈現一個來源連結按鈕：貼文掃描「原貼文 ↗」、帳號掃描「帳號 ↗」）。單批分組（batch_count=1）即原批次本身，欄位同上。
+- **合併查詢口徑**：getscan 帶任一成員 batch_id 或該分組 group_key，回傳合併帳號清單與重算統計——帳號以正規化 username 去重複合併，同一帳號在多個成員批出現時 appearances 逐批保留（留言內容、留言連結、貼文連結、掃描時間逐批可查），方塊人數、機器人／網軍計分與各項統計以合併後清單重算，不得把成員批統計直接相加。
+- **重疊只算不同來源**：跨批重疊以分組（來源）為計數單位，帳號出現在 ≥2 個不同分組才算重疊；同一分組內的成員批互不算重疊。此口徑與「同貼文重掃不算重疊」一致，分組即來源單位，計分（機器人跨批重疊 +1、網軍 ≥2 來源 +2／≥3 來源 +3）與重疊帳號方塊皆用分組數判定。
+- **底層資料不刪**：合併只影響呈現與查詢分組，scan_batches 與 batch_accounts 的原始批次資料不動、不刪、不改寫；分組條件不成立時自然回復逐批呈現。
+- **刪除合併項**：deletebatch 刪合併項時逐一刪除其全部成員批次，刪除前先標示受影響的成員批號與批數供使用者確認；僅探針／誤掃清理用，正常掃描資料不刪（既有原則不變）。
 
 ## 掃描方法（助理端，寫進排程工作指令）
 
