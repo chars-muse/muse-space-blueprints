@@ -11,23 +11,23 @@
 ## 資料模型
 
 - scan_batches：id、author、url、source（來源說明）、scanned_at、total。
-- batch_accounts：batch_id、username（正規化：小寫、去 @ 前綴）、display_name、follower_count、following_count、post_count、bio、has_avatar、is_private、country、current_city、comments（同批留言數）、comment_text、comment_url、comment_ts、comment_likes、flags、feature_tags、account_year_band（2023／2024／2025／2026／unknown，Threads 加入年份）、account_year_evidence（證據文字）、original_count（原創串文總數，null＝發文比例計算中）、media_originals（原創串文中帶影音則數：media_type 為 IMAGE／CAROUSEL／VIDEO 者，null＝未量測）、original_estimated（達 200 上限以時間密度推估）、activity_evidence（原創計數證據）、liker_total／liker_accomplice／liker_checked（互動來源檢查：總讚、同夥讚、是否已查）。活動型態（純留言型／常自己發文／中間帶）由後端以 original_count ÷ post_count 與設定門檻 original_ratio_threshold（預設 25）推導，不另存型態欄位。
+- batch_accounts：batch_id、username（正規化：小寫、去 @ 前綴）、display_name、follower_count、following_count、post_count、bio、has_avatar、is_private、country、current_city、comments（同批留言數）、comment_text、comment_url、comment_ts、comment_likes、flags、feature_tags、account_year_band（2023／2024／2025／2026／unknown，Threads 加入年份）、account_year_evidence（證據文字）、original_count（原創串文總數，null＝發文比例計算中）、media_originals（原創串文中帶影音則數：media_type 為 IMAGE／CAROUSEL／VIDEO 者，null＝未量測）、original_estimated（達 200 上限以時間密度推估）、activity_evidence（原創計數證據）、liker_total／liker_accomplice／liker_checked（互動來源檢查：總讚、同夥讚、是否已查）、ig_post_count（IG 貼文數，null＝未量測）、ig_is_verified（IG 驗證帳號）、ig_is_private（IG 私人帳號）、ig_has_anonymous_profile_picture（IG 無頭像）、threads_is_private（Threads 私人帳號）、threads_has_anonymous_profile_picture（Threads 無頭像）、threads_is_verified（Threads 驗證帳號；驗證扣分以 IG 或 Threads 任一驗證判定）、reply_activity（回覆時間分布量測：sample_n 樣本數、max_gap_hours 最長空檔小時、interval_cv 間隔變異係數、evidence 證據文字；null＝未量測）。活動型態（純留言型／常自己發文／中間帶）由後端以 original_count ÷ post_count 與設定門檻 original_ratio_threshold（預設 25）推導，不另存型態欄位。
 - decisions：username、decisions（mute/restrict/block 陣列）、updated_at。
 - handled_accounts：username、handled_at。
-- scan_requests：id、input（連結或帳號）、status（pending/done/failed）、note、created_at。
+- scan_requests：id、input（連結或帳號）、status（pending/done/failed）、note、created_at、include_reposts_quotes（是否同時掃描轉發與引用者，預設 false）。
 - app_settings：scan_schedule_enabled、scan_interval_hours、scan_max_batches、low_key_mode、connector_status、connector_checked_at、blueprint_fingerprint。
 
-去重複：username 正規化後唯一；同一帳號多批出現＝重疊，appearances 逐批保留（作者、留言內容、留言連結、貼文連結、掃描時間）。
+去重複：username 正規化後唯一；同一帳號多批出現＝重疊，appearances 逐批保留（作者、留言內容、留言連結、貼文連結、掃描時間、comment_ts 該則留言時間戳）。comment_edges：留言接話配對（from_username 回覆 to_username 的留言），savescan 帶入 comment_edges 陣列（每筆 from_username、to_username、comment_ts、comment_url），後端以正規化 username 存入並累計配對次數；配對 ≥3 次觸發「固定接話」網軍 +2（雙方各 +2）。固定共現（同對帳號在 ≥3 個不同來源同時出現）與固定搭檔（同對帳號在 ≥2 批的 comment_ts 時間差 ≤2 分鐘）由後端以 appearances 的來源與 comment_ts 推導，不另存欄位。
 
 ## Actions 清單
 
 - getscan（可帶 batch_id 或 group_key）：回批次清單（依同來源分組的合併呈現項，見下「批次合併呈現」）、該批或該合併項帳號（含計分、標籤、appearances）、重疊、決定、已處理、統計。帶任一成員 batch_id 或 group_key 皆回傳該分組合併後的帳號清單與重算統計。
-- savescan：推入新批次（batch 來源資訊＋accounts 陣列），後端正規化去重複、算特徵與計分。
+- savescan：推入新批次（batch 來源資訊＋accounts 陣列＋可選 comment_edges 接話配對陣列），後端正規化去重複、算特徵與計分；accounts 每筆 appearances 帶 comment_ts（該則留言時間戳），供固定搭檔判定。
 - setdecision：username＋action 陣列（mute/restrict/block 多選），樂觀更新由前端做、後端冪等。
 - requestscan／listscanrequests／updatescanrequest／deletescanrequest：掃描請求 CRUD；同一 input 已有 pending 時不重複建立。
 - deletebatch：刪批次（僅探針/誤掃清理用，正常掃描資料不刪）。刪合併呈現項時逐一刪除其全部成員批次；刪除前先標示受影響的成員批號與批數供確認，確認後才逐批刪除。刪單批（非合併項）維持刪該批。
 - updatebatchcomments：回填留言時間/連結等欄位。
-- updatebatchfeatures：回填特徵欄位（含 country、current_city、account_year_band、account_year_evidence），逐帳號更新、回報 missing。
+- updatebatchfeatures：回填特徵欄位（含 country、current_city、account_year_band、account_year_evidence、ig_post_count、ig_is_verified、ig_is_private、ig_has_anonymous_profile_picture、threads_is_private、threads_has_anonymous_profile_picture、reply_activity），逐帳號更新、回報 missing。
 - getsettings／updatesettings：排程設定讀寫。
 - setconnectorstatus：寫入連接器狀態與檢查時間。
 - setblueprintfingerprint：寫入藍圖指紋並登錄綁定證據。
@@ -45,15 +45,15 @@
 
 ## 掃描方法（助理端，寫進排程工作指令）
 
-1. Threads 連接器取貼文（post 指令取 post_id）或帳號近 5 篇貼文（profile-threads，需 user-id），fetch-post-comments 取留言者（post-ids 需數字 id、一次 ≤10）。
+1. Threads 連接器取貼文（post 指令取 post_id）或帳號近 5 篇貼文（profile-threads，需 user-id），fetch-post-comments 取留言者（post-ids 需數字 id、一次 ≤10）。掃描請求勾選「同時掃描轉發與引用者」（include_reposts_quotes=true）時，另抓該貼文的轉發者與引用者一併入庫，appearances 來源標記「轉發」或「引用」（留言者標記留言），計分與去重複口徑不變。
 2. 逐一 user-profile 補 follower_count、following_count、post_count、bio、has_anonymous_profile_picture、is_private。Threads 的 country/current_city 永遠為空，不可用。
-3. 所在地與加入年份同一次抓取（不分兩輪補抓）：所在地用 Instagram 連接器 user-profile 查 country/current_city（回傳如 台灣／中國／香港／日本）；查不到＝未分享。加入年份同一次判定，建立年份以 Threads 加入年份為準（2023-07 上線起），來源優先序：(1) Threads 個人檔案回應的加入日期欄位（連接器目前未提供此欄位，抓取端偵測欄位、有了自動採用）；(2) user_id 門檻推算——user_id 是底層 IG 註冊順序，user_id ≥ 17841475000000000 代表 IG 本身 2025 年中後才註冊，Threads 年份帶必為 2025+，直接定案免探測（證據註明「user_id 門檻推算（ID ≥ 17841475000000000，IG 2025 年中後註冊）」與實際 ID，account_year_band 寫 2025）；此推算單向成立，ID 小於門檻不可推論（早期 IG 可能 2026 才開通 Threads，實測反例存在），門檻以下進第 (3) 步；(3) Threads 最早活動年份段判定——profile-threads 與 profile-replies 以 --until 2025-01-01 分段先分 pre-2025／2025+，再以 2024-01-01 或 2026-01-01 細分，寫 account_year_band 與 account_year_evidence。判定成立條件：分段回空且 has_next_page=false（確無更早貼文）或分段回傳到貼文（以其日期歸段）；分段回空但 has_next_page=true＝不結論，改以 --after 游標逐頁往舊走（上限 30 頁），以走訪中跨過切點的最舊日期歸段，仍未跨切點＝unknown 並註明走訪頁數與最舊日期。post_count=0＝unknown。Instagram 年份不直接當 Threads 年份（僅記錄參考）；無 Threads 證據＝unknown；2023-07 之前的日期視為資料異常標 unknown。每位留言者抓個人資料時同一次完成所在地＋年份判定＋原創總數計數（不限機器人分數），原創總數以 profile-threads 分頁抓到底（上限 200 則，超過以首末時間密度推估、original_estimated=true 並在 activity_evidence 註明），同一次分頁逐則讀 media_type 累計原創影音則數（IMAGE／CAROUSEL／VIDEO 計入 media_originals，純文字不計；輪播以則計、不以子圖計），寫 original_count／original_estimated／media_originals／activity_evidence 與所在地、年份同筆入庫；不得以首頁抽樣比例代替全生涯計數。連接器呼叫收斂：已抓資料一律重用、不重複讀同一帳號；Instagram 個人檔案只在 Threads 資料不足以判年份或占比時才用，能用 Threads 連接器解決的不打 Instagram；批量補抓（年份或占比）先算清單總數、集中分批抓取並在每批之間停下等使用者確認，不連續轟炸。節奏同第 4 點；429 立即停止本輪、已抓先存檔、下輪續抓。既有批次在規則定版前未抓年份者，可事後以同方法補抓（補抓節奏更保守：單 worker、15–20 秒、429 後冷卻至少 15 分鐘再續）；原創占比未量測者標「發文比例計算中」、暫以現行計分，補抓清單保存於助理端、分批補抓後重算。補抓由掃描排程承接（見「排程設定」補抓步驟）：排程無掃描工作時跑補抓，不得讓待抓清單無排程可達——待抓清單存在而排程只處理掃描請求，是排程缺陷、須修復（2026-12-21 實測發現並修復）。
+3. 所在地與加入年份同一次抓取（不分兩輪補抓）：所在地用 Instagram 連接器 user-profile 查 country/current_city（回傳如 台灣／中國／香港／日本）；查不到＝未分享。加入年份同一次判定，建立年份以 Threads 加入年份為準（2023-07 上線起），來源優先序：(1) Threads 個人檔案回應的加入日期欄位（連接器目前未提供此欄位，抓取端偵測欄位、有了自動採用）；(2) user_id 門檻推算——user_id 是底層 IG 註冊順序，user_id ≥ 17841475000000000 代表 IG 本身 2025 年中後才註冊，Threads 年份帶必為 2025+，直接定案免探測（證據註明「user_id 門檻推算（ID ≥ 17841475000000000，IG 2025 年中後註冊）」與實際 ID，account_year_band 寫 2025）；此推算單向成立，ID 小於門檻不可推論（早期 IG 可能 2026 才開通 Threads，實測反例存在），門檻以下進第 (3) 步；(3) Threads 最早活動年份段判定——profile-threads 與 profile-replies 以 --until 2025-01-01 分段先分 pre-2025／2025+，再以 2024-01-01 或 2026-01-01 細分，寫 account_year_band 與 account_year_evidence。判定成立條件：分段回空且 has_next_page=false（確無更早貼文）或分段回傳到貼文（以其日期歸段）；分段回空但 has_next_page=true＝不結論，改以 --after 游標逐頁往舊走（上限 30 頁），以走訪中跨過切點的最舊日期歸段，仍未跨切點＝unknown 並註明走訪頁數與最舊日期。post_count=0＝unknown。Instagram 年份不直接當 Threads 年份（僅記錄參考）；無 Threads 證據＝unknown；2023-07 之前的日期視為資料異常標 unknown。每位留言者抓個人資料時同一次完成所在地＋年份判定＋原創總數計數（不限機器人分數），原創總數以 profile-threads 分頁抓到底（上限 200 則，超過以首末時間密度推估、original_estimated=true 並在 activity_evidence 註明），同一次分頁逐則讀 media_type 累計原創影音則數（IMAGE／CAROUSEL／VIDEO 計入 media_originals，純文字不計；輪播以則計、不以子圖計），寫 original_count／original_estimated／media_originals／activity_evidence 與所在地、年份同筆入庫；不得以首頁抽樣比例代替全生涯計數。連接器呼叫收斂：已抓資料一律重用、不重複讀同一帳號；Instagram 個人檔案只在 Threads 資料不足以判年份或占比時才用，能用 Threads 連接器解決的不打 Instagram；批量補抓（年份或占比）先算清單總數、集中分批抓取並在每批之間停下等使用者確認，不連續轟炸。節奏同第 4 點；429 立即停止本輪、已抓先存檔、下輪續抓。既有批次在規則定版前未抓年份者，可事後以同方法補抓（補抓節奏更保守：單 worker、15–20 秒、429 後冷卻至少 15 分鐘再續）；原創占比未量測者標「發文比例計算中」、暫以現行計分，補抓清單保存於助理端、分批補抓後重算。補抓由掃描排程承接（見「排程設定」補抓步驟）：排程無掃描工作時跑補抓，不得讓待抓清單無排程可達——待抓清單存在而排程只處理掃描請求，是排程缺陷、須修復（2026-12-21 實測發現並修復）。IG 側欄位（真人防誤殺用）同一次個人資料抓取取得：Instagram user-profile 同時讀 ig_post_count（貼文數）、ig_is_verified（驗證）、ig_is_private（私人）、ig_has_anonymous_profile_picture（無頭像），Threads 側 is_private／has_anonymous_profile_picture 寫 threads_is_private／threads_has_anonymous_profile_picture，與所在地、年份、原創總數同筆入庫，不另開一輪。回覆時間分布（reply_activity）只量高嫌疑（機器人分 ≥5）與邊緣層（3–4 分）帳號：以 profile-replies 取回覆時間戳樣本，算 sample_n（樣本數）、max_gap_hours（最長連續空檔小時）、interval_cv（間隔變異係數＝間隔標準差÷平均間隔），evidence 註明樣本範圍與判定依據；樣本 <20 不判定（reply_activity 寫樣本數與「樣本不足」證據、不計分）。
 4. 節奏低調：每個請求間隔 8–15 秒、平行 ≤2；遇 429 立即停止本輪、記錄時間、下輪再試，不重試轟炸。
-5. 計分特徵在掃描端或後端一致計算（附檔 03 公式）；comment 取第一則留言的 text/url/ts/likes；dup_comment＝同批有其他帳號留相同原文；follows_you 取 author_follows_you。
+5. 計分特徵在掃描端或後端一致計算（附檔 03 公式）；comment 取第一則留言的 text/url/ts/likes；dup_comment＝同批有其他帳號留相同原文；follows_you 取 author_follows_you。接話配對：留言若為回覆另一留言者，記 comment_edges 一筆（from＝回覆者、to＝被回覆者、comment_ts、comment_url），savescan 一併帶入。
 6. savescan 推入、updatescanrequest 標 done 寫統計 note；排程工作用排程專屬授權，不要求使用者每次按同意。
 
 ## 排程設定
 
 - 設定存 app_settings；排程工作每小時喚醒讀設定：未開啟或距上次掃描未滿間隔直接結束不回報；無 pending 請求結束。
-- 補抓步驟（2026-12-21 加入）：本輪無掃描工作（無 scanning 續掃、無 pending 請求）時，排程跑原創占比與原創影音補抓：自待抓清單取至多 20 人（機器人分 4–5 分層優先，其次依分數高至低），低調節奏逐人抓 profile-threads 分頁計數（原創總數＋原創影音則數），組檔以 updatebatchfeatures 推入並以 getscan 驗證跨門檻變化；429 立即停輪、已抓先存下輪續。回報口徑：有人跨越高嫌疑門檻或待抓清單歸零才在掃描副聊天留一行，例行輪次靜默。清單歸零後補抓步驟自動閒置（清單再現待抓者時續跑）。
+- 補抓步驟（2026-12-21 加入）：本輪無掃描工作（無 scanning 續掃、無 pending 請求）時，排程跑原創占比與原創影音補抓：自待抓清單取至多 20 人（機器人分 4–5 分層優先，其次依分數高至低），低調節奏逐人抓 profile-threads 分頁計數（原創總數＋原創影音則數），組檔以 updatebatchfeatures 推入並以 getscan 驗證跨門檻變化；429 立即停輪、已抓先存下輪續。回報口徑：有人跨越高嫌疑門檻或待抓清單歸零才在掃描副聊天留一行，例行輪次靜默。清單歸零後補抓步驟自動閒置（清單再現待抓者時續跑）。補抓同輪一併量測 IG 側欄位（ig_post_count／ig_is_verified／ig_is_private／ig_has_anonymous_profile_picture）與高嫌疑／邊緣層的 reply_activity（回覆時間分布），同筆推入。
 - 每輪最多掃 scan_max_batches 批（預設 1）；完成才回報一行：批號、帳號數、重疊數、機器人高嫌疑數。
