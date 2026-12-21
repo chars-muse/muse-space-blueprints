@@ -36,7 +36,7 @@
 | [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/04-verification.md) | 重建驗證清單（逐項量測證據） | `c933d9e3732c7e237deef3766a9f8e3a0e478666200ecde1634a36b6d210a56e` |
 | [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/05-repair-manual.md) | 症狀修補手冊 | `dcfb3725d4a6b48004d18be0919f2dc6b63792d08e2f11e7cfaaeb20d48f71cf` |
 
-指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `e1bc2e6c`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
+指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
 版本指紋：`e1bc2e6c`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
