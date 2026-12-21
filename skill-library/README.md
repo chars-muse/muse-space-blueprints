@@ -22,9 +22,9 @@
 10. 寵物：寵物圖鑑、餵食、等級徽記。
 11. 地下城與遠征：地下城入口卡與樓層進度、遠征地圖與獎勵。
 12. 玩法說明：整螢幕全頁、3 步新手引導、屬性說明章節（數字以程式實際值為準）。
-13. 排程 6 項：每日學習、定期檢查（含觸發間隔同步步）、練功觸發（跟隨設定）、每週維護、每月復盤、每日戰況卡（建立後查證啟用中）；每日戰況結算含使用紀錄對帳步（逐筆比對紀錄檔與空間、雙向修正、未入庫補登、結果一行回報），每週維護含完整對帳（細節附檔 08）。練功排程與定期檢查分離（2026-12-20，2026-12-21 改觸發方式）：練功排程的觸發間隔跟隨設定，不固定高頻喚醒做閘門檢查（固定 5 分鐘喚醒已被移除：每次喚醒都耗算力，未到期的喚醒全是浪費）。觸發分鐘數＝min（練功間隔， 檢查間隔>60 分鐘時取 60 否則檢查間隔）；每小時由閒置檢查排程讀 `getSettings` 後同步觸發頻率（設定改了下一小時自動跟上）。每趟先過 `claimTrainingRun` 閘門作安全網，依設定頁「練功間隔」（底部抽屜 5／15／30／60 分鐘、預設 15、選完即存，顯示上次/下次練功時間）到期且佇列有待練才執行；未到期安靜結束，到期佇列空不更新上次執行時間。練功成果清理（刪修改時間逾 3 小時的成果檔＋清空的目錄）併入練功排程每趟執行，不另建清理排程（獨立清理排程已移除，不要建兩個練功相關排程）。完整檢查照「檢查間隔」執行（設定頁選擇器 8 選項：15／30／60 分鐘＋1／2／3／6／12／24 小時；≤60 分鐘用時鐘刻度對齊判定到期、>60 分鐘用 `getSettings` 的 `checkDue` 判定、完成後呼叫 `recordPeriodicCheck` 記錄），練功不被檢查間隔綁住（細節附檔 01、13、14）。
+13. 排程 6 項：每日學習、定期檢查（含觸發間隔同步步）、練功觸發（跟隨設定）、每週維護、每月復盤、每日戰況卡（建立後查證啟用中）；每日戰況結算含使用紀錄對帳步（逐筆比對紀錄檔與空間、雙向修正、未入庫補登、結果一行回報），每週維護含完整對帳（細節附檔 08）。練功排程與定期檢查分離（2026-12-20，2026-12-21 改觸發方式）：練功排程的觸發間隔跟隨設定，不固定高頻喚醒做閘門檢查（固定 5 分鐘喚醒已被移除：每次喚醒都耗算力，未到期的喚醒全是浪費）。觸發分鐘數＝min（練功間隔， 檢查間隔>60 分鐘時取 60 否則檢查間隔）；每小時由閒置檢查排程讀 `getSettings` 後同步觸發頻率（設定改了下一小時自動跟上）。每趟先過 `claimTrainingRun` 閘門作安全網，依設定頁「練功間隔」（底部抽屜 5／15／30 分鐘＋1／2／3／6 小時共 7 值、未設定預設 60 分鐘、選完即存，顯示上次/下次練功時間；已存設定不因預設變更被覆寫）到期（上次練功＋間隔）且佇列有待練才執行；未到期安靜結束，到期佇列空不更新上次執行時間。檢查間隔未設定預設同為 60 分鐘。**排程清單鎖定（2026-12-21）**：技能庫排程只准藍圖清單內的 6 項（每日學習、定期檢查、練功觸發、每日結算/戰報、每週維護、每月復盤），清單外排程一律禁止新增；大廳招募狀態由定期檢查順帶處理，不另建大廳招募檢查排程（細節附檔 08）。練功成果清理（刪修改時間逾 3 小時的成果檔＋清空的目錄）併入練功排程每趟執行，不另建清理排程（獨立清理排程已移除，不要建兩個練功相關排程）。完整檢查照「檢查間隔」執行（設定頁選擇器 8 選項：15／30／60 分鐘＋1／2／3／6／12／24 小時；≤60 分鐘用時鐘刻度對齊判定到期、>60 分鐘用 `getSettings` 的 `checkDue` 判定、完成後呼叫 `recordPeriodicCheck` 記錄），練功不被檢查間隔綁住（細節附檔 01、13、14）。
 14. 素材包：圖像包與音樂包各自獨立詢問、預設使用原版；使用時逐檔 SHA-256 驗證（圖像 452 檔、音樂 35 檔），不符停下回報。
-15. 完成度檢測面板：設定頁逐項 true/false（對應以上 1–14 的關鍵項，含「組隊 Firebase 同步」實測項、「房間註冊表」實測項與「練功觸發跟隨設定」實測項——四件證據齊全才 true：排程清單讀回觸發存在且啟用、getSettings 兩間隔算出的期望觸發分鐘數與實際一致、實跑 skipped/executed 證據、改間隔後同步跟上；實際讀 `/rooms/REGST1/registry/{本隊房號}` 確認登記存在且 players 為目前隊員才 true）＋藍圖指紋，實際量測、false 紅字。含「字級收斂」實測項：全空間字級只用四階 32/20/14/12px（主標題/大數字 32、區塊標題 20、內文 14、輔助小字 12，最小 12px，禁止更小字級與階外任意值）；面板逐頁（列表/詳情/戰場/商店/裝備/組隊/設定）掛載時實際掃描 computed font-size 集合登錄彙總，缺頁或出現階外字級即 false，並登錄逐頁實測證據。細節見附檔 14、驗證見附檔 12、修補見附檔 15 症狀 14。量測登錄一律原子合併（以「畫面＋項目」為鍵逐項合併，禁止整包覆寫互相蓋掉）；面板開啟有未實測項就自動實掃全部畫面（約 10 秒），不用逐頁逛。驗證見附檔 12「面板量測登錄原子合併」、修補見附檔 15 症狀 17。
+15. 完成度檢測面板：設定頁逐項 true/false（對應以上 1–14 的關鍵項，含「組隊 Firebase 同步」實測項、「房間註冊表」實測項、「練功觸發跟隨設定」實測項與「排程清單與間隔預設」實測項（排程集合與藍圖清單逐項一致、多一條少一條 false；未設定預設檢查/練功皆 60 分鐘；練功選項 7 值齊全；觸發 ≤60 分鐘）——四件證據齊全才 true：排程清單讀回觸發存在且啟用、getSettings 兩間隔算出的期望觸發分鐘數與實際一致、實跑 skipped/executed 證據、改間隔後同步跟上；實際讀 `/rooms/REGST1/registry/{本隊房號}` 確認登記存在且 players 為目前隊員才 true）＋藍圖指紋，實際量測、false 紅字。含「字級收斂」實測項：全空間字級只用四階 32/20/14/12px（主標題/大數字 32、區塊標題 20、內文 14、輔助小字 12，最小 12px，禁止更小字級與階外任意值）；面板逐頁（列表/詳情/戰場/商店/裝備/組隊/設定）掛載時實際掃描 computed font-size 集合登錄彙總，缺頁或出現階外字級即 false，並登錄逐頁實測證據。細節見附檔 14、驗證見附檔 12、修補見附檔 15 症狀 14。量測登錄一律原子合併（以「畫面＋項目」為鍵逐項合併，禁止整包覆寫互相蓋掉）；面板開啟有未實測項就自動實掃全部畫面（約 10 秒），不用逐頁逛。驗證見附檔 12「面板量測登錄原子合併」、修補見附檔 15 症狀 17。
 
 
 修補手冊直達：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/15-repair-manual.md（出問題先開這份對症狀編號修，不要整份重讀）
@@ -34,24 +34,24 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `cd095f30177d440a4885197563f921fbc6853eddea7de17de3298fa1bb57f629` |
-| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/02-method.md) | 製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `e6902d0ad46bf9efcb6b2d5d736f809c52da9c63db62995920f41f9721ec1a07` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `c83e0e89bc119ebc178f8ef9f931bb010714fb6973371f4bf765ada1697cef3a` |
+| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/02-method.md) | 製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `b352e20bcf6ff50731b6f364d3ac0f2906948922660bfd2bb7558aac2adc64dc` |
 | [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/03-features.md) | 功能規格 | `3361aa4588ba2101f3c2366c5d3df1b8387933c297c0c4f118b8d9881a9f25fe` |
 | [04-features-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/04-features-b.md) | 功能規格 | `2ea8e6e8a6f2e83b1cdc0bd59e3f8ff14c4047722a9302fb3b89fce4e5881b31` |
 | [05-features-c.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/05-features-c.md) | 功能規格 | `d0bfe07a7c29e461a2c0016dd82f7bfbbf522601202d5c3383ee13d1beb313ff` |
 | [06-features-d.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/06-features-d.md) | 功能規格 | `a84d3cb2c85ba0344b1f0defbd1671ec7f02d31131ab8833463f4220ef1f8813` |
-| [07-features-e.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/07-features-e.md) | 功能規格、Actions 清單、助理維護規則（寫進你自己的工作守則） | `feda58cdf10125996347f8521b3518db9bd5df165f5519768ad3b108a9aa4d14` |
-| [08-daily-schedules.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/08-daily-schedules.md) | 每日學習排程（建議設定）、助理維護排程總表（建好後每一項都要設定，不要跳過）、美感升級步驟（安裝後必做，之後每週維護） | `0c3f2b5b247dcba4721f66383c690acdc135726c3c12ea4998333825a7b3d23b` |
+| [07-features-e.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/07-features-e.md) | 功能規格、Actions 清單、助理維護規則（寫進你自己的工作守則） | `67c94103678fda551e70f42b744701b2187c8b276bc262e8322e35a152253b92` |
+| [08-daily-schedules.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/08-daily-schedules.md) | 每日學習排程（建議設定）、助理維護排程總表（建好後每一項都要設定，不要跳過）、美感升級步驟（安裝後必做，之後每週維護） | `3cd707f0373ccad7fa7aea391349324155a38b021d79e3a3e3961029e730c443` |
 | [09-pitfalls.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/09-pitfalls.md) | 注意事項（實作坑，逐條避開）、空庫起始狀態 | `72339fa2134a814456aafab5dccfeab234819cc5542705797487fd66b1f4c55e` |
 | [10-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/10-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求 | `ae13bc5103bf8f2e7e812de9a9e6944a8bfb095dfb22ed35d0671bed362f16c2` |
 | [11-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/11-verification.md) | 重建驗證清單 | `17d2644aca1669ccaccff84af2e4032fab552ec669d5af4919031ad0e8b16d4e` |
-| [12-verification-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/12-verification-b.md) | 重建驗證清單、2026-12-13 更新：聊天卡片系統與好友組隊大廳 | `9a8ba407fc57b3ffdf3be48e9fd53f2afebd1952c8db975d1ce983d5f1461e6e` |
-| [13-version-supplement.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/13-version-supplement.md) | 2026-12-13 補強：版本、更新與開局學習、流程補完（2026-12-13 檢查後補上）、旁白與像素動圖實作規格（照抄可重現）、技能進化技巧（多用才會變強） | `51888d6dd0c1ea54e17d46562784793e1519c22bfc66573e4c32360c3bfe12c1` |
-| [14-style-checklist.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/14-style-checklist.md) | 風格樣式檢驗清單（逐項驗，缺一不可） | `ab3e10e82cfabd3d4f53045d1106f1971ddb6ebe2aabff63a913aef2b5e843b4` |
+| [12-verification-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/12-verification-b.md) | 重建驗證清單、2026-12-13 更新：聊天卡片系統與好友組隊大廳 | `dd757cb175215a99d382af39adb07aea2f3a0bb9acb0411cc0619f8086b4c818` |
+| [13-version-supplement.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/13-version-supplement.md) | 2026-12-13 補強：版本、更新與開局學習、流程補完（2026-12-13 檢查後補上）、旁白與像素動圖實作規格（照抄可重現）、技能進化技巧（多用才會變強） | `3122642d2971ba978107749a03f80218a97929d89bd3ebb46dae4e0a7789d071` |
+| [14-style-checklist.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/14-style-checklist.md) | 風格樣式檢驗清單（逐項驗，缺一不可） | `ad2bc1a425da3d71d0c91e5d9120b8b4c1d08ad8c7f60555dffe74cb03b0b3e7` |
 
 指紋計算方式：依主檔 README.md、01 至 15 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`e4baa0c2`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`aedca542`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
-| 15 | `15-repair-manual.md` | f1a612bb2de615f6ad7d8a29453b2fda2783ad673d502f60c2cd105a2f35f6c8 | 附檔 |
+| 15 | `15-repair-manual.md` | 08ab43690f29a7613a3129773942bdcf64da6200fbcca57fae06e11a7b0f93b5 | 附檔 |
