@@ -75,7 +75,8 @@
 ### 組隊大廳（Firebase 公開招募）
 
 - 大廳是獨立全屏頁（自己的標題列與返回），篩選用按鈕列（chips）不用下拉選單；隊伍卡兩欄格狀、分頁切換、點卡展開；建立隊伍與我的申請按鈕固定可見；卡片邊框不可被容器裁切。
-- 資料位置（全部落在資料庫規則 `/rooms/{6 碼}` 內，不需改規則）：大廳索引 `/rooms/LOBBY1/skillLobby`（固定 6 碼房）；隊伍房 `/rooms/{隊長邀請 6 碼}/skillParty`；聯軍房 `/rooms/{聯軍 6 碼}/skillRaid`。大廳卡欄位：captain/level/boss/members/maxMembers/requireLevel/message/inviteCode/recruiting/updatedAt。
+- 資料位置（全部落在資料庫規則 `/rooms/{6 碼}` 內，不需改規則）：大廳索引 `/rooms/LOBBY1/skillLobby`（固定 6 碼房）；隊伍房 `/rooms/{隊長邀請 6 碼}/skillParty`；聯軍房 `/rooms/{聯軍 6 碼}/skillRaid`。大廳卡欄位：captain/level/boss/members/maxMembers/requireLevel/message/inviteCode/recruiting/updatedAt/week/captainKey。week＝本週一日期（台北時間，週一正規化：當週週一的 YYYY-MM-DD）；captainKey＝隊長身分鍵（Threads 帳號 id 優先，無 id 時名字＋等級）。
+- **大廳生命週期（2026-12-21 實測三缺陷定版）**：(1) 只列本週卡——week 非本週的卡自動下架（跨週後舊卡不殘留），未招募（recruiting=false）不列入。(2) 隊長身分鍵去重——同一 captainKey 只保留最新一張卡（updatedAt 最新），其餘下架；隊長建新招募卡取代自己的舊卡，不得一人兩卡。(3) 入隊下架——隊長加入別人隊伍（以 Firebase members 為準：自己在別隊 members 內且非該隊隊長）時，自己的招募卡自動下架；離隊後不自動復活，要重新招募才重新上架。(4) 清理冪等——任一副本讀大廳（fbLobbyRead）時執行正規化：下架上週卡、同身分鍵去重、入隊者卡下架；重跑結果一致、無副作用疊加。(5) 只下架索引不刪房間——下架只移除 `/rooms/LOBBY1/skillLobby` 內的卡，隊伍房 `/rooms/{房號}/skillParty` 的 members/boss/applications 一律保留，不得因下架刪除或重置房間資料。(6) 按鈕三態——未入隊顯示「申請加入」；自己的隊伍顯示「我的隊伍」；已在其他隊伍顯示「已在其他隊伍」（停用態），禁止用「已在隊伍中」這種會誤讀成人在該隊的文案。驗證：Firebase 讀回索引只剩本週招募卡、無同 captainKey 重複、上週卡與入隊者卡不在索引、被下架隊伍房間資料仍在；大廳截圖按鈕三態正確；正規化重跑兩次索引不變。
 - 後端 actions（前端只呼叫自己的後端）：`fbLobbyRead`（seq 未變回 unchanged meta）、`fbLobbyWrite`（寫/清自己的大廳卡）、`fbPartySync`（隊伍房全量對齊）、`fbPartyDamage`（本週傷害寫入）、`fbRaidSync`／`fbRaidDamage`（聯軍同理）、`fbSyncCheck`（自檢：大廳卡讀回一致、總傷害＝成員加總、ETag 重試實測）。
 - 寫入規則：ETag 樂觀鎖＋412 重試（重讀最新值後重套變更，附退避）；只寫變動欄位；累計傷害以 max 冪等（重送同值不重複計、舊值不得蓋新值）；隊伍總傷害以 Firebase 為準，頁面顯示與 Firebase 讀回必須一致。
 - 刷新：停留在大廳/組隊頁時低頻刷新（約 10 秒一次，走 meta 快速路徑；無變化回應約 50 bytes 等級）。組隊是非回合制，不用回合制的高頻輪詢；流量估算：一次攻擊寫入數百 bytes，一天數十次攻擊，一個月不到 1MB。

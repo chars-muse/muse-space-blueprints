@@ -18,7 +18,7 @@
 6. 商店：底部滑出面板、像素商人與對話泡泡、道具/裝備/強化/外觀四分頁、外觀分頭像外觀與戰場背景兩子分類、購買自動裝備、帳本冪等、金幣餘額。
 7. 裝備面板：像素小人＋六部位技能格（屬性對應、收藏並裝備一鍵）、部位裝備道具、物理/魔法雙攻防。
 8. 技能樹：依屬性分區、節點點開詳情、熟練階級動畫（精通發光/大師粒子/傳說全屏）。
-9. 組隊（Firebase 同步，照地產大亨同等硬規格）：組隊大廳、邀請碼、隊伍 BOSS 戰、隊員貢獻。大廳、隊伍傷害與聯軍一律走 Firebase Realtime Database，經空間後端 action 代理（前端直連 Firebase 網域＝失敗，iframe 同源限制下必然被擋）。資料結構寫死：大廳索引 `/rooms/LOBBY1/skillLobby`、隊伍房 `/rooms/{隊長邀請6碼}/skillParty`、聯軍房 `/rooms/{聯軍6碼}/skillRaid`，RTDB 規則只開 `/rooms/{6碼}` 讀寫（`$room.matches(/^[A-Z0-9]{6}$/)`，根目錄讀寫全關）。後端 actions 必備：`fbLobbyRead`／`fbLobbyWrite`／`fbPartySync`／`fbPartyDamage`／`fbRaidSync`／`fbRaidDamage`／`fbSyncCheck`。寫入一律 ETag 樂觀鎖（if-match）＋412 重讀重套、只寫變動欄位、累計傷害取 max 冪等（重送不重複計）；無變化讀取走 meta 快速路徑（seq 未變只回 meta，≤100 bytes 等級）。申請與核准走助理訊息附人物卡，核准後成員寫入隊伍房；隊長關閉招募大廳卡消失、重開卡回來；解散聯軍清大廳殘留卡與聯軍房。GitHub 大廳檔案不是同步來源，傷害包只留手動備援。完成證據（缺一＝未完成）：fbSyncCheck 全 true 輸出（大廳卡寫入後讀回一致、隊伍總傷害＝成員加總、ETag 412 重試成功）、攻擊後 Firebase 房間總傷害更新且頁面一致、關閉招募後大廳卡消失截圖、meta 無變化回應大小數字。房間註冊表必做：隊伍房/聯軍房建立、隊員加入離開、傷害同步心跳（60 秒節流，先讀登記判斷）由後端登記到 `/rooms/REGST1/registry/{房號}`（欄位 code、kind（skillParty 或 skillRaid）、players、createdAt、lastSeenAt、seq），解散隊伍刪登記；大廳 LOBBY1 不登記；登記失敗不影響組隊同步。讓監控能自動發現房間與隊員。細節見附檔 12、13；同步異常照附檔 15 症狀 10 修，監控看不到房間照症狀 15 修。
+9. 組隊（Firebase 同步，照地產大亨同等硬規格）：組隊大廳、邀請碼、隊伍 BOSS 戰、隊員貢獻。大廳、隊伍傷害與聯軍一律走 Firebase Realtime Database，經空間後端 action 代理（前端直連 Firebase 網域＝失敗，iframe 同源限制下必然被擋）。資料結構寫死：大廳索引 `/rooms/LOBBY1/skillLobby`、隊伍房 `/rooms/{隊長邀請6碼}/skillParty`、聯軍房 `/rooms/{聯軍6碼}/skillRaid`，RTDB 規則只開 `/rooms/{6碼}` 讀寫（`$room.matches(/^[A-Z0-9]{6}$/)`，根目錄讀寫全關）。後端 actions 必備：`fbLobbyRead`／`fbLobbyWrite`／`fbPartySync`／`fbPartyDamage`／`fbRaidSync`／`fbRaidDamage`／`fbSyncCheck`。寫入一律 ETag 樂觀鎖（if-match）＋412 重讀重套、只寫變動欄位、累計傷害取 max 冪等（重送不重複計）；無變化讀取走 meta 快速路徑（seq 未變只回 meta，≤100 bytes 等級）。申請與核准走助理訊息附人物卡，核准後成員寫入隊伍房；隊長關閉招募大廳卡消失、重開卡回來；解散聯軍清大廳殘留卡與聯軍房。大廳生命週期（2026-12-21）：只列本週卡（week=本週一、台北時間週一正規化）、隊長身分鍵去重（Threads id 優先、否則名字＋等級，同鍵只留最新）、隊長入隊後招募卡自動下架且離隊不自動復活、清理冪等（讀大廳時正規化）、只下架索引不刪隊伍房資料、按鈕三態（申請加入／我的隊伍／已在其他隊伍）。GitHub 大廳檔案不是同步來源，傷害包只留手動備援。完成證據（缺一＝未完成）：fbSyncCheck 全 true 輸出（大廳卡寫入後讀回一致、隊伍總傷害＝成員加總、ETag 412 重試成功）、攻擊後 Firebase 房間總傷害更新且頁面一致、關閉招募後大廳卡消失截圖、meta 無變化回應大小數字、大廳生命週期讀回（索引只剩本週卡、無同身分鍵重複、被下架房間資料仍在、按鈕三態截圖）。房間註冊表必做：隊伍房/聯軍房建立、隊員加入離開、傷害同步心跳（60 秒節流，先讀登記判斷）由後端登記到 `/rooms/REGST1/registry/{房號}`（欄位 code、kind（skillParty 或 skillRaid）、players、createdAt、lastSeenAt、seq），解散隊伍刪登記；大廳 LOBBY1 不登記；登記失敗不影響組隊同步。讓監控能自動發現房間與隊員。細節見附檔 12、13；同步異常照附檔 15 症狀 10 修，監控看不到房間照症狀 15 修。
 10. 寵物：寵物圖鑑、餵食、等級徽記。
 11. 地下城與遠征：地下城入口卡與樓層進度、遠征地圖與獎勵。
 12. 玩法說明：整螢幕全頁、3 步新手引導、屬性說明章節（數字以程式實際值為準）。
@@ -34,7 +34,7 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `44eb760e6525449604e8e5460ff33a8c862943fc466205bdc470bd92a6e6f783` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/01-updates.md) | 本次更新（2026-12-16）、製作前先詢問使用者（情境式問卷）、原版素材包（圖像包＋音樂包，問卷第 2、3 步分別選「使用」時） | `cd095f30177d440a4885197563f921fbc6853eddea7de17de3298fa1bb57f629` |
 | [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/02-method.md) | 製作方法（順序）、製作時用到的技能（開工前先詢問是否學習）、資料模型 | `e6902d0ad46bf9efcb6b2d5d736f809c52da9c63db62995920f41f9721ec1a07` |
 | [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/03-features.md) | 功能規格 | `3361aa4588ba2101f3c2366c5d3df1b8387933c297c0c4f118b8d9881a9f25fe` |
 | [04-features-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/04-features-b.md) | 功能規格 | `2ea8e6e8a6f2e83b1cdc0bd59e3f8ff14c4047722a9302fb3b89fce4e5881b31` |
@@ -44,14 +44,14 @@
 | [08-daily-schedules.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/08-daily-schedules.md) | 每日學習排程（建議設定）、助理維護排程總表（建好後每一項都要設定，不要跳過）、美感升級步驟（安裝後必做，之後每週維護） | `0c3f2b5b247dcba4721f66383c690acdc135726c3c12ea4998333825a7b3d23b` |
 | [09-pitfalls.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/09-pitfalls.md) | 注意事項（實作坑，逐條避開）、空庫起始狀態 | `72339fa2134a814456aafab5dccfeab234819cc5542705797487fd66b1f4c55e` |
 | [10-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/10-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求 | `ae13bc5103bf8f2e7e812de9a9e6944a8bfb095dfb22ed35d0671bed362f16c2` |
-| [11-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/11-verification.md) | 重建驗證清單 | `adf55d807399422f6c8386df0f77ed4582b5cb40db90b06d08c614f9f2d5504d` |
-| [12-verification-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/12-verification-b.md) | 重建驗證清單、2026-12-13 更新：聊天卡片系統與好友組隊大廳 | `b8d8a81fd61ca4446c38d2c3803bac23ce49bce43f5d920cf9021de405a3dab2` |
-| [13-version-supplement.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/13-version-supplement.md) | 2026-12-13 補強：版本、更新與開局學習、流程補完（2026-12-13 檢查後補上）、旁白與像素動圖實作規格（照抄可重現）、技能進化技巧（多用才會變強） | `653b33418598fb39494d4a683c907d4113f1fe00109e7b47a057d3c46611b0ae` |
-| [14-style-checklist.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/14-style-checklist.md) | 風格樣式檢驗清單（逐項驗，缺一不可） | `823dffe02ba91d8ac44293cabbde011b65b46bedd684c129f475cf26e06dd05e` |
+| [11-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/11-verification.md) | 重建驗證清單 | `17d2644aca1669ccaccff84af2e4032fab552ec669d5af4919031ad0e8b16d4e` |
+| [12-verification-b.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/12-verification-b.md) | 重建驗證清單、2026-12-13 更新：聊天卡片系統與好友組隊大廳 | `9a8ba407fc57b3ffdf3be48e9fd53f2afebd1952c8db975d1ce983d5f1461e6e` |
+| [13-version-supplement.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/13-version-supplement.md) | 2026-12-13 補強：版本、更新與開局學習、流程補完（2026-12-13 檢查後補上）、旁白與像素動圖實作規格（照抄可重現）、技能進化技巧（多用才會變強） | `51888d6dd0c1ea54e17d46562784793e1519c22bfc66573e4c32360c3bfe12c1` |
+| [14-style-checklist.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/skill-library/14-style-checklist.md) | 風格樣式檢驗清單（逐項驗，缺一不可） | `ab3e10e82cfabd3d4f53045d1106f1971ddb6ebe2aabff63a913aef2b5e843b4` |
 
 指紋計算方式：依主檔 README.md、01 至 15 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`74276f7f`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`e4baa0c2`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
-| 15 | `15-repair-manual.md` | 221a56af5930abc0a958806b3f8b73889aa1add2145f555903ac073845e44c69 | 附檔 |
+| 15 | `15-repair-manual.md` | f1a612bb2de615f6ad7d8a29453b2fda2783ad673d502f60c2cd105a2f35f6c8 | 附檔 |
