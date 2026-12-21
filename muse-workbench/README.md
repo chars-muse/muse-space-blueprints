@@ -6,11 +6,13 @@
 
 建置前第一步：先逐題問完製作前問卷（附檔 01），每題以選項卡問、附逐題讀回紀錄，才開始建置；「沿用預設一鍵確認」不算問完。
 
+技能版本檢查（建置與更新都適用）：建置/更新前先查技能庫所需技能的最新指紋，與本藍圖記載指紋對照；指紋不同（技能已更新）時，先讀新版技能差異並套用新規則再建置，不得假設技能還停在藍圖寫作時的版本、不得用舊版技能規則交付；完成回報附技能指紋對照（藍圖記載 vs 實際使用，逐技能列出）。本藍圖記載技能指紋：impeccable `b6aba12d`（2026-12-21，含抽屜撕裂規則與工作台十條數據規則）；list-virtualization、chat-card-reporting 以技能庫當下指紋為準並在回報列出。
+
 ## 必做功能總覽（主檔即完整清單，附檔是細節）
 
 以下每一項都是必做，缺任一項＝未完成；完成度檢測面板逐項對應。建置者即使只讀主檔，也要能照這份清單做齊；附檔提供每項的細節規格與數字。
 
-1. 3+1 頂部列：左側回報／排程／算力三等分膠囊切換器（grid 三等分、高 38px、純文字標籤、選中實心底白字），右側 gap 8px 一顆獨立圓形自檢圖示鈕（38×38px、高度與選中膠囊切齊、1.5px 邊框、20px 打勾盾牌圖示）；圖示鈕自帶狀態燈號——32/32 淺綠底 #e6f0ec＋墨綠 #14533c 打勾盾牌（邊框 #b9d8c9；深色底 #17352a、字 #8fd8b8、邊框 #2c5c47），任一 false 琥珀底 #fef3c7＋深琥珀 #92400e「!」＋呼吸光暈（邊框 #d97706、光暈 rgb(217 119 6 / 0.4)、2.2s ease-in-out 循環、prefers-reduced-motion 時改靜態光暈；深色底 #453208、字 #fcd34d、邊框 #b45309），量測中中性灰盾牌；點鈕不切換分頁、從底部滑出完成度抽屜（高約螢幕 2/3、sticky 標題區＋drag handle＋✕、JS 接管捲動、✕／下滑／遮罩關閉回原分頁）；深淺色雙主題逐頁驗證；點按無灰色方塊（全域透明 tap highlight，按下狀態截圖驗證）；觸控目標 ≥44px（圖示鈕 38px 視覺尺寸、min-height 38px 對齊膠囊列為定版例外）、文字 ≥12px、數字 tabular-nums；回頂 FAB 34px 半透明（opacity 0.88）不遮擋卡片文字。
+1. 3+1 頂部列：左側回報／排程／算力三等分膠囊切換器（grid 三等分、高 38px、純文字標籤、選中實心底白字），右側 gap 8px 一顆獨立圓形自檢圖示鈕（38×38px、高度與選中膠囊切齊、1.5px 邊框、20px 打勾盾牌圖示）；圖示鈕自帶狀態燈號——32/32 淺綠底 #e6f0ec＋墨綠 #14533c 打勾盾牌（邊框 #b9d8c9；深色底 #17352a、字 #8fd8b8、邊框 #2c5c47），任一 false 琥珀底 #fef3c7＋深琥珀 #92400e「!」＋呼吸光暈（邊框 #d97706、光暈 rgb(217 119 6 / 0.4)、2.2s ease-in-out 循環、prefers-reduced-motion 時改靜態光暈；深色底 #453208、字 #fcd34d、邊框 #b45309），量測中中性灰盾牌；點鈕不切換分頁、從底部滑出完成度抽屜（高約螢幕 2/3、sticky 標題區＋drag handle＋✕、JS 接管捲動、✕／下滑／遮罩關閉回原分頁）；深淺色雙主題逐頁驗證；點按無灰色方塊（全域透明 tap highlight，按下狀態截圖驗證）；觸控目標 ≥44px（圖示鈕 38px 視覺尺寸、min-height 38px 對齊膠囊列為定版例外）、文字 ≥12px、數字 tabular-nums；回頂 FAB 34×34px 實心（不透明，半透明浮鈕＝缺陷）、觸控目標 ≥44px（含外距）、不遮擋卡片文字，清單底部預留安全距（FAB 高＋16px 以上）使最後一項完整可見。
 2. 回報頁：頂部摘要（今天完成 N 件＋近 7 天／累計）；即時搜尋（標題、摘要、分類，× 清除）；狀態藥丸可點同步篩選；分類篩選單行＋滾輪光 Bar 選擇器（唯一型態：中央固定光 Bar＋勾勾、滑動吸附不套用、點選套用關閉，不用原生 select）；清單依日期分組新→舊；回報卡（狀態圖示、標題、分類膠囊＋時間、摘要 line-clamp 4＋展開全文＋數字高亮、編輯／刪除）；錨點跳轉落地閃爍；清單分頁（首屏 ≤60 項，捲動載入）。
 3. 分類膠囊：分類由問卷定版（建議 6–9 類），每類固定色票、全部上色不准灰色，淺／深色成對、文字對比 ≥4.5:1 逐組實測。範例應援色：底 #FCC89B、邊框 #FF5FA2、字 #A4133C（深色底 #59331A、字 #FCC89B）；範例粉色：底 #FFD9E8、邊框 #F472B6、字 #9D174D（深色底 #4D1430、字 #FFC2DA）；系統分類玫瑰紅。
 4. 排程頁：狀態藥丸（全部／啟用中／已停用含計數）可點篩選；摘要雙欄（今日排程累計消耗、單次平均消耗）；即時搜尋＋ⓘ 說明；所屬／狀態／頻率三篩選器（滾輪光 Bar 選擇器，選項 >4 不攤按鈕）；排序三段（下次執行依頻率分組／今日累計／單次消耗改排行榜）；排程卡（名稱、狀態標籤、說明、所屬膠囊、頻率、下次執行、執行次數、今日與單次消耗、暫停／恢復／中止按鈕）；按下寫入待處理請求並即時顯示待處理態，每小時由排程請求處理工作執行後刷新；一次性排程顯示實際日期（kind 必帶）；已刪除排程不出現。setschedules 推送範圍＝使用者全部排程＋heartbeat 一筆（runtime 系統排程、每 30 分鐘，owner=system、顯示「心跳檢查」，由 runtime 提供不需建立、漏帶＝清單不完整）；feed-pulse 等系統內部排程不逐筆列入。
@@ -21,8 +23,8 @@
 9. 排程成本排行榜：每日／每週／單次三段切換，名次與排序照模式值；模式口徑對應——每日主數字 tokens_per_day（token/天、校準萬/天、佔排程％、左欄均值小字）；每週主數字每日×7（token/週、校準萬/週）；單次主數字單次均值 avg_tokens_per_run（token/次、校準萬/次＝均值×校準係數活值），單次模式排序與進度條以均值為準、隱藏佔排程％與均值小字（主數字已是均值，不重複）、區塊加隨模式切換的口徑註記；每卡含名次、名稱、所屬膠囊、頻率、執行次數、均值（異常高橘字：單次均值 ≥ max（10 萬 token，合格樣本中位數×3）才標；合格樣本＝非零且執行 ≥5 次，執行 <5 不標也不進中位數，合格樣本 <3 不標任何異常）、右欄核心數字、相對進度條；已刪除排程不進排行榜。排行榜只列使用者排程，系統背景（系統資訊脈衝 feed_pulse 等）不進榜、不佔名次，只計入今日算力構成的系統背景類，資料源只取排程成本（setcosts）；量測窗 token 合計為 0 的排程不佔名次（榜尾未編號區塊或不顯示）；右欄校準值 0<值<1 萬顯示「<1 萬」或兩位小數實值，不得出現「校準 0 萬」而 token 非 0。
 10. 直接 token 量測（硬規格）：讀 muse.db 的 agent_message_token_usage，排程歸屬經 job_runs.worker_agent_id 展開後代，completion-time attribution；三類分類（排程／系統背景 agent_type 集合／對話殘差閉合）；加贈扣除；量測窗前推估基準條件式套用。方法細節見附檔 02。
 11. 排程整合：算力取樣（每小時，推 quota_addsample＋setcosts，寫入後讀回驗證）與排程請求處理（每小時，執行請求→標記完成→setschedules 整批推送，kind 必帶）兩個排程工作；排程授權用排程專屬授權，不要求使用者每次按同意；取樣排程自身也進清單與排行榜。
-12. 完成度檢測面板：位於 3+1 頂部列自檢圖示鈕開啟的底部抽屜內（抽屜規格見附檔 03：高約 2/3、sticky 標題、原生合成器捲動（pan-y，JS 不寫 scrollTop）＋到頂下拉/標題下拉/✕／遮罩關閉回原分頁、面板常駐 DOM 關閉時 visibility:hidden），逐項 true/false 實際量測（32 項，附檔 04；清單收合呈現——單行標題列、false 預設展開、點列展開證據，遮罩不用 blur、動畫只用 transform，效能規格見附檔 03），false 紅字附跳轉；抽屜標題列膠囊顯示「指紋 <8 碼> · 32/32 完成」（未全綠顯示「完成 N/32 · 未完成 M 項」），圖示鈕燈號與膠囊完成數同一量測來源、兩者必須一致（全綠綠燈、任一 false 琥珀燈）；即時量測項以目前資料與畫面實測，證據登錄項須有綁定目前指紋的證據（`panel_evidence` 表＋`registerPanelEvidence`／`listPanelEvidence`／`deletePanelEvidence`，登錄後後端回讀確認），混合項兩邊都要過，缺證據或證據指紋不符＝false，指紋變動後舊證據自動失效須重登錄；藍圖指紋三處一致（後端 `blueprint_meta` 以 `setBlueprintFingerprint` 登記、前端 expected-fingerprint 常數、藍圖指紋）；介面語言項以頂部列渲染文字＋抽屜靜態文案＋32 項資料字串掃描自證殘留（證據懶渲染，掃資料不掃 DOM）；算力取樣排程實跑證據（排程存在且啟用、最近取樣 ≤2 小時、setcosts 後數字有變）；全綠需抽屜開啟態上下段截圖存證（上段膠囊指紋＋完成數、下段末項與交付證據區，截圖 SHA-256 與登錄 detail 核對一致）＋頭像 3/3＋字體讀回。
-13. 版面與用字硬規則：數字未滿 1 億用萬、真實 0 不帶萬、萬單位小值（0<值<1 萬）顯示「<1 萬」、剩餘與總額同單位、進度條語意與大數字一致；同資訊只出現一次（重複卡合併）；「一定會看」的資訊攤開不收合；數字格防切字（flex:1 1 0、min-width:0、clamp 字級，320–360px 驗證）；分隔點不落行首；一功能一入口；`lang` 設所選語言（繁中 zh-Hant-TW）。
+12. 完成度檢測面板：位於 3+1 頂部列自檢圖示鈕開啟的底部抽屜內（抽屜規格見附檔 03：高約 2/3、sticky 標題、原生合成器捲動（pan-y，JS 不寫 scrollTop）＋到頂下拉/標題下拉/✕／遮罩關閉回原分頁、面板常駐 DOM 關閉時 visibility:hidden），逐項 true/false 實際量測（32 項，附檔 04；清單收合呈現——單行標題列、false 預設展開、點列展開證據，遮罩不用 blur、動畫只用 transform，效能規格見附檔 03；撕裂檢查：滑動中段截圖至少 3 張逐張檢查列號連續單調、無舊列/新列重疊殘影、標題下無內容穿透，並附幀數據（開啟與捲動平均幀 ms、掉幀率、longtask 次數，修前/修後對照並註明量測時主機 load，load 波動大時只報結構指標不宣稱 fps 改善），真觸控拖曳證據（滾輪與程式 scrollTop 探針不算）），false 紅字附跳轉；抽屜標題列膠囊顯示「指紋 <8 碼> · 32/32 完成」（未全綠顯示「完成 N/32 · 未完成 M 項」），圖示鈕燈號與膠囊完成數同一量測來源、兩者必須一致（全綠綠燈、任一 false 琥珀燈）；即時量測項以目前資料與畫面實測，證據登錄項須有綁定目前指紋的證據（`panel_evidence` 表＋`registerPanelEvidence`／`listPanelEvidence`／`deletePanelEvidence`，登錄後後端回讀確認），混合項兩邊都要過，缺證據或證據指紋不符＝false，指紋變動後舊證據自動失效須重登錄；藍圖指紋三處一致（後端 `blueprint_meta` 以 `setBlueprintFingerprint` 登記、前端 expected-fingerprint 常數、藍圖指紋）；介面語言項以頂部列渲染文字＋抽屜靜態文案＋32 項資料字串掃描自證殘留（證據懶渲染，掃資料不掃 DOM）；算力取樣排程實跑證據（排程存在且啟用、最近取樣 ≤2 小時、setcosts 後數字有變）；全綠需抽屜開啟態上下段截圖存證（上段膠囊指紋＋完成數、下段末項與交付證據區，截圖 SHA-256 與登錄 detail 核對一致）＋頭像 3/3＋字體讀回。
+13. 版面與用字硬規則：數字未滿 1 億用萬、真實 0 不帶萬、萬單位小值（0<值<1 萬）顯示「<1 萬」、剩餘與總額同單位、進度條語意與大數字一致；同資訊只出現一次（同來源/同主題多筆紀錄在列表合併為一筆標「N 批合併」、統計逐欄重算去重核對、底層原始資料不刪）；「一定會看」的資訊攤開不收合；數字格防切字（flex:1 1 0、min-width:0、clamp 字級，320–360px 驗證）；分隔點不落行首；一功能一入口；`lang` 設所選語言（繁中 zh-Hant-TW）。
 
 修補手冊直達：https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md（出問題先開這份照症狀編號修，不要整份重讀）
 ## 附檔清單
@@ -31,13 +33,13 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `7566f0a09af947d115063fc3862ef9648144707d39e698e9dd301708123d9ea1` |
-| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合 | `5a44dfc770701aa474143ae0ddd8eae6f2f0f8934c801f1e2e3a4f595c903f09` |
-| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（3+1 頂部列與自檢燈號、回報／排程／算力逐頁、膠囊色票、版面硬規則、完成度抽屜與證據登錄） | `17a7c39c1d57aeded68b8c6f4c9fd504418df88200f69231deb4494b405b2f94` |
-| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（32 項面板量測證據） | `886ccff076c0ae9881841ca709abfd232a93fd7124de4525d267cc2d46bd9074` |
-| [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md) | 症狀修補手冊 | `92456ac7399095a0c8b88f0c67bb3a44f6001eb52488474829a8a7325b3ea58c` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-21）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `be8fe4a80fbbb067e6f879616cdd68980bf5ccc29572ddf7603652df2d18eae8` |
+| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合 | `9a806e96a76bcc791a37d39a35e9cbd1019e0d05963e54a5bbb5a821f01a0703` |
+| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（3+1 頂部列與自檢燈號、回報／排程／算力逐頁、膠囊色票、版面硬規則、完成度抽屜與證據登錄） | `b8d7f207f1f3ff355adda3bf867aa5e8a38bc1217b3a605f02433f04eef43ab3` |
+| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（32 項面板量測證據） | `0d71c3638ae7d59063b39014b2bd1fa77e3035989af33890544160bbf230b829` |
+| [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md) | 症狀修補手冊 | `901195e4ae5795e54269163b4a9c2b6a0afd60b4373aed010c6a4ded43ee4d84` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`13573334`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`62fd2e82`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
