@@ -21,7 +21,7 @@
 
 | action | 用途 | 參數要點 |
 |---|---|---|
-| addreport | 新增完成事項回報 | title、summary、category（白名單）、completed_at 可選 |
+| addreport | 新增完成事項回報 | title、summary、category（白名單）、completed_at 可選、compute 可選{raw_tokens,estimated,method}（使用算力結算） |
 | updatereport | 修改既有回報 | id＋要改的欄位 |
 | deletereport | 刪除一筆回報 | id |
 | listreports | 列出全部回報 | 依完成時間新→舊 |
@@ -31,7 +31,8 @@
 | listschedulerequests | 列待處理請求 | 只回 pending |
 | markschedulerequestdone | 標記請求已處理 | {id} |
 | quota_addsample | 寫入一筆算力取樣 | 見 quota_samples 欄位；同 ts 覆蓋 |
-| quota_getdashboard | 算力儀表彙總 | 回 status／samples／measurement／pools／composition／costs 彙總（見下） |
+| quota_setcategories | 寫入十類分類快照 | measured_at（台北 ISO）、ranges{today,week,all:{total_tokens,total_calls,categories[{key,tokens,calls,detail}]}}；整批取代只存最新、total 以十類加總為準、帶 detail 類以 detail 加總為準、寫入讀回驗證 |
+| quota_getdashboard | 算力儀表彙總（含 categories 十類快照） | 回 status／samples／measurement／pools／composition／costs 彙總（見下） |
 | setcosts | 整批推送排程成本量測 | 每排程 token 總量、次數、秒數與量測窗 |
 | getBlueprintMeta | 讀回後端登記的藍圖指紋 | 回 blueprint_fingerprint 與 updated_at，供三處比對 |
 | setBlueprintFingerprint | 登記藍圖指紋到後端 meta | fingerprint（8 碼小寫十六進位）；藍圖同步時與前端 expected-fingerprint 常數一起更新，兩處必須一致 |
@@ -72,7 +73,7 @@ quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, fre
 
 ## 排程整合（兩個排程工作）
 
-1. **算力取樣（每小時）**：讀官方額度狀態（extra_tokens_yi、free_pct、extra_used_pct、free_reset_ts）＋直接 token 量測（上一筆取樣至現在），推 quota_addsample 與 setcosts。寫入後讀回 quota_getdashboard 驗證 ts 與筆數。失敗只通知一次、不反覆重試。
+1. **算力取樣（每小時）**：讀官方額度狀態（extra_tokens_yi、free_pct、extra_used_pct、free_reset_ts）＋直接 token 量測（上一筆取樣至現在），推 quota_addsample、setcosts 與 quota_setcategories（十類三區間：今天台北 00:00 起、本週週一 00:00 起、全部）。寫入後讀回 quota_getdashboard 驗證 ts 與筆數。失敗只通知一次、不反覆重試。
 2. **排程請求處理（每小時）**：呼叫 listschedulerequests；逐筆執行（pause→停用、resume→啟用、stop→移除），執行後 markschedulerequestdone，再以 setschedules 整批推送最新清單（kind 必帶、中文 description 沿用、新排程補一句中文說明、停用的一併推 enabled=false）。沒請求就跳過。
 3. 排程工作本身也要出現在排程清單裡（自我登記），成本排行榜包含取樣排程自身的消耗——量測者也要被量測。
 4. 觸發間隔跟隨設定：觸發分鐘數＝min（工作間隔，檢查間隔>60 時取 60 否則檢查間隔）；使用者把間隔設 60 分鐘，觸發就 60 分鐘跑一次，禁止再疊一層固定短間隔（如 5 分鐘）輪詢閘門空轉檢查；設定變更後同步更新觸發間隔，並讀回排程定義確認 interval 與推導一致，不一致自動修正或警示。
