@@ -11,7 +11,7 @@
 - **reports**：id、title、summary、category（問卷定版的分類白名單）、status（done 等狀態值）、completed_at（epoch）、created_at、updated_at。依完成時間由新到舊列出。
 - **schedules**：id（排程 job id）、title、description（中文一句說明）、schedule_key（5 欄 cron 表達式，Asia/Taipei）、enabled（bool）、owner（所屬分類鍵）、kind（`once` 一次性／`recurring` 週期性）。整批取代寫入（setschedules），停用的排程 enabled=false 一併存。
 - **schedule_requests**：id、schedule_id、op（pause／resume／stop）、status（pending／done）、created_at、done_at。
-- **quota_samples**：ts（epoch 秒，量測窗終點）、extra_tokens_yi（額外符元剩餘，億）、free_pct（免費額度已用百分比，整數）、extra_used_pct、free_reset_ts、total_tokens（量測窗全部 raw token，含對話）、window_start_ts（窗起點，省略＝上一筆取樣 ts）、schedule_tokens（窗內排程分類 token）、system_tokens（窗內系統背景分類 token）、jobs（JSON：[{id,count,seconds,tokens}]）。同 ts 重送覆蓋（冪等）。
+- **quota_samples**：ts（epoch 秒，量測窗終點）、extra_tokens_yi（額外符元剩餘，億）、free_pct（免費額度已用百分比，整數）、extra_used_pct、free_reset_ts、total_tokens（量測窗全部原始詞元，含對話）、window_start_ts（窗起點，省略＝上一筆取樣 ts）、schedule_tokens（窗內排程分類 token）、system_tokens（窗內系統背景分類 token）、jobs（JSON：[{id,count,seconds,tokens}]）。同 ts 重送覆蓋（冪等）。
 - **costs**：整批取代的排程成本量測（每排程：id、title、owner、執行次數、總秒數、token 總量、量測窗起訖）。已刪除的排程不在 costs 內、也不進排行榜。
 - **meta**：blueprint_fingerprint（後端登記的藍圖指紋）、free_pool_total_yi（免費池總額常數，預設 1）、free_pool_calibrated（bool，定版後 true）、prewindow_baseline_yi（量測窗前推估基準，見下）。
 - **blueprint_meta**：單列（id=1）：fingerprint（後端登記的藍圖指紋，8 碼小寫十六進位）、updated_at。前端 expected-fingerprint 常數須與此值一致，藍圖同步時兩處一起更新。
@@ -59,10 +59,10 @@ quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, fre
 1. **資料源**：`muse.db` 的 `agent.agent_message_token_usage`（agent_id、input/output tokens、created_at epoch）。`agent.token_usage` 為空表、不要用。排程歸屬：`scheduler.job_runs.worker_agent_id` 對應排程執行，再展開其後代 agent（descendants）的 token 用量。
 2. **completion-time attribution**：token 歸屬以排程執行「完成時間」落在取樣窗內為準（不是開始時間），jobs[] 記該窗內每排程的執行次數、總秒數、token 總量。jobs[] 與 setcosts 只含使用者排程（排程清單中的 cron 排程）：系統背景（feed_pulse、self_improvement_job、space_task、private_copy 等）的執行紀錄不寫入 jobs[]，只計入 system_tokens 與構成卡的系統背景類；排行榜資料源只取排程成本（setcosts），系統背景不進排行榜、不佔名次。
 3. **三類分類**：排程（排程執行及其後代）；系統背景（`agent.agents.agent_type` ∈ {self_improvement_job, feed_pulse, space_task, private_copy}）；對話與手動工作＝總量減前兩類（殘差閉合，不另存）。三類加總必須等於 total_tokens，對帳差額顯示在量測摘要。
-4. **校準係數**：係數（億額度／1 億 raw token）＝量測窗內官方額度實際下降（億）÷ 窗內全部 raw token × 1 億。只用排程 token 算係數是錯的（排程通常只佔個位數百分比）。係數由後端依取樣窗即時計算，禁止寫死範例值。
+4. **校準係數**：係數（億額度／1 億原始詞元）＝量測窗內官方額度實際下降（億）÷ 窗內全部原始詞元 × 1 億。只用排程 token 算係數是錯的（排程通常只佔個位數百分比）。係數由後端依取樣窗即時計算，禁止寫死範例值。
 5. **加贈扣除**：額外池餘額上升（加贈）不計入消耗。累計消耗＝（首筆餘額－末筆餘額）＋窗內加贈總額；走勢圖標記加贈點與金額。每日下降把消耗歸到取樣當天（Asia/Taipei），加贈當天不產生負下降。
-6. **量測窗前推估基準**：若本週免費重置時間早於第一筆取樣，重置到取樣起點之間的消耗用同係數推估（該區間 raw token × 係數），存為 prewindow_baseline_yi 併入本週總消耗；量測滿一週後基準自動歸零（條件式套用：基準只在「重置時間 < 首筆取樣」時生效）。畫面註明「含重置後、量測窗前推估 X 億」。
-7. **免費池自校準**：免費週總額（token 等值）＝校準窗全部 raw token ÷ free_pct 上升百分比 × 100，再乘係數換成億額度。free_pct 是整數，跳動幾 % 後估計才穩；定版條件＝重置後 free_pct 再次達 100%（整週量測）或使用者指定結算日。定版後改 meta 的 free_pool_total_yi 並設 free_pool_calibrated=true，畫面移除「約估（測量中）」標示。校準期係數同樣以量測窗滾動計算。
+6. **量測窗前推估基準**：若本週免費重置時間早於第一筆取樣，重置到取樣起點之間的消耗用同係數推估（該區間原始詞元 × 係數），存為 prewindow_baseline_yi 併入本週總消耗；量測滿一週後基準自動歸零（條件式套用：基準只在「重置時間 < 首筆取樣」時生效）。畫面註明「含重置後、量測窗前推估 X 億」。
+7. **免費池自校準**：免費週總額（token 等值）＝校準窗全部原始詞元 ÷ free_pct 上升百分比 × 100，再乘係數換成億額度。free_pct 是整數，跳動幾 % 後估計才穩；定版條件＝重置後 free_pct 再次達 100%（整週量測）或使用者指定結算日。定版後改 meta 的 free_pool_total_yi 並設 free_pool_calibrated=true，畫面移除「約估（測量中）」標示。校準期係數同樣以量測窗滾動計算。
 
 ## 雙水池計算（扣款順序寫死）
 
