@@ -58,7 +58,7 @@ quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, fre
 
 1. **資料源**：`muse.db` 的 `agent.agent_message_token_usage`（agent_id、input/output tokens、created_at epoch）。`agent.token_usage` 為空表、不要用。排程歸屬：`scheduler.job_runs.worker_agent_id` 對應排程執行，再展開其後代 agent（descendants）的 token 用量。
 2. **completion-time attribution**：token 歸屬以排程執行「完成時間」落在取樣窗內為準（不是開始時間），jobs[] 記該窗內每排程的執行次數、總秒數、token 總量。jobs[] 與 setcosts 只含使用者排程（排程清單中的 cron 排程）：系統背景（feed_pulse、self_improvement_job、space_task、private_copy 等）的執行紀錄不寫入 jobs[]，只計入 system_tokens 與構成卡的系統背景類；排行榜資料源只取排程成本（setcosts），系統背景不進排行榜、不佔名次。
-3. **三類分類**：排程（排程執行及其後代）；系統背景（`agent.agents.agent_type` ∈ {self_improvement_job, feed_pulse, space_task, private_copy}）；對話與手動工作＝總量減前兩類（殘差閉合，不另存）。三類加總必須等於 total_tokens，對帳差額顯示在量測摘要。
+3. **三類分類**：排程（排程執行及其後代）；系統背景（`agent.agents.agent_type` ∈ {self_improvement_job, feed_pulse, space_task, private_copy}）；主副聊天室與手動工作＝總量減前兩類（殘差閉合，不另存）。三類加總必須等於 total_tokens，對帳差額顯示在量測摘要。
 4. **校準係數**：係數（億額度／1 億原始詞元）＝量測窗內官方額度實際下降（億）÷ 窗內全部原始詞元 × 1 億。只用排程 token 算係數是錯的（排程通常只佔個位數百分比）。係數由後端依取樣窗即時計算，禁止寫死範例值。
 5. **加贈扣除**：額外池餘額上升（加贈）不計入消耗。累計消耗＝（首筆餘額－末筆餘額）＋窗內加贈總額；走勢圖標記加贈點與金額。每日下降把消耗歸到取樣當天（Asia/Taipei），加贈當天不產生負下降。
 6. **量測窗前推估基準**：若本週免費重置時間早於第一筆取樣，重置到取樣起點之間的消耗用同係數推估（該區間原始詞元 × 係數），存為 prewindow_baseline_yi 併入本週總消耗；量測滿一週後基準自動歸零（條件式套用：基準只在「重置時間 < 首筆取樣」時生效）。畫面註明「含重置後、量測窗前推估 X 億」。
