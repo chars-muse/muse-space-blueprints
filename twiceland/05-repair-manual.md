@@ -34,3 +34,8 @@
 - 根源：只從現行版本刪檔，舊 commit 歷史仍含圖片 payload（base64 精靈圖或圖片檔）；現行 raw 失效只證明最新版沒圖，舊 commit 的 raw 連結照樣開得出照片。
 - 修法：重建 repo 法——舊 repo 改名、新建同名公開空 repo、推上現行檔案、重新啟用 Pages 並驗證公開頁正常、照舊設定補回分支保護與自動化存取清單、同步排程實跑一輪成功後刪除舊 repo；或歷史改寫法清除 payload 後強制推送（分支保護擋 force push 時先經使用者同意）。動手前先告知使用者公開頁會短暫打不開。
 - 量測：新 repo commit 清單只有重建後 commit（舊 commit 連結 404）、repo 總大小修前修後數字、舊 repo 網址或舊 payload commit 固定 raw 連結 404、公開頁未登入開啟正常且照片照常載入，四件齊全才算清除。
+
+## 症狀 8：動態人物認錯，重送正確內容也改不掉
+- 根源：新增 action 以 externalId／url／mediaId 去重，既有列已存在時直接回傳舊列，不會用新 caption 或 members 覆寫。
+- 修法：先以來源貼文與照片本身確認正確成員，再呼叫 `updateupdate` 指定原動態 id，修正 `body` 與 `members`（需要時連 `title`）；不要新增重複列，也不要改其他資料。相簿與本地分類檔若也誤標，另依各自分類修正流程同步。
+- 量測：`getupdatespage` 讀回該 id，body 不再寫錯人、members 只含正確成員；以正確成員篩選查得到、以誤標成員篩選查不到該列。

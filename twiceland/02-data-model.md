@@ -164,7 +164,7 @@
 
 ## Actions 清單
 
-空間至少提供這些 actions（名稱可依平台慣例調整，語意要一致）。原版共 27 個，分核心與維護兩組：
+空間至少提供這些 actions（名稱可依平台慣例調整，語意要一致）。原版共 28 個，分核心與維護兩組：
 
 ### 核心（讀取與日常寫入）
 
@@ -180,6 +180,7 @@
 - `getpatrolstatus`：全部巡邏路線的海巡狀況（沒回報過的回 null）。
 - `updatepatrolstatus`：回報一條路線本輪結果（route、status、checkedAt、summary、details）。
 - `addupdate`：直接新增一則動態（給刷新腿插不進去的發現用；翻譯、externalId/url 去重、重複回 inserted=false）。
+- `updateupdate`：修正既有動態列（必填 `id`；可選 `title`、`body`、`members`，只更新有提供的欄位；`members` 驗證已知成員 slug／團體標記；回傳修正後整列）。人物誤認、圖說寫錯時用它改原列，不可重送新增 action 期待去重覆寫。
 - `refreshtwiceland`（泛化名 `refreshspace`）：觸發刷新三腿收集。
 - `savecollected`：存入刷新收集的社群貼文、限動與照片候選（下載進自有儲存、去重）。
 - `savephotos`：刷新完成後另存照片 bytes（與主刷新分開，不拖住轉圈）。
