@@ -62,7 +62,7 @@ Firefox 專屬症狀：Chrome 面板全綠、Firefox #27 false 且明細寫「�
 校準小值（0<值<1 萬）四捨五入成「0 萬」，與同列 token 非 0 矛盾。修法：右欄校準值套單位規則——真實 0 顯示「0」、無資料顯示「—」、0<值<1 萬顯示「<1 萬」或兩位小數實值（如 0.86 萬）、≥1 億用億；右欄與大數字同口徑。面板 #14、#30。
 
 ## S20 算力頁數字不動／只有種子資料
-算力取樣排程不存在、未啟用或沒在跑，畫面停在建置種子值。修法：查排程清單（listschedules）有無算力取樣排程且啟用中；查 quota_getdashboard 的 last_sample_ts 是否在 2 小時內、sample_count 有無增加；取樣排程缺失就依附檔 02 雙排程整合補建（每小時讀官方額度＋直接 token 量測，推 quota_addsample＋setcosts，寫入後讀回驗證），並確認排程授權有效。注意心跳檢查是 runtime 系統排程、與取樣無關，清單缺心跳檢查看 S21。面板 #32。
+算力取樣排程不存在、未啟用或沒在跑，畫面停在建置種子值。修法：查排程清單（listschedules）有無算力取樣排程且啟用中；查 quota_getdashboard 的 last_sample_ts 是否在 7 小時內（6 小時間隔＋1 小時緩衝）、sample_count 有無增加；取樣排程缺失就依附檔 02 雙排程整合補建（每 6 小時讀官方額度＋直接 token 量測，推 quota_addsample＋setcosts，寫入後讀回驗證），並確認排程授權有效。注意心跳檢查是 runtime 系統排程、與取樣無關，清單缺心跳檢查看 S21。面板 #32。
 
 ## S21 排程清單缺心跳檢查／被 feed 脈衝洗版
 setschedules 推送範圍錯：漏帶 heartbeat、或把 feed-pulse 等系統內部排程逐筆推入清單。修法：推送範圍改「使用者全部排程＋heartbeat 一筆」（id=heartbeat、每 30 分鐘、owner=system、顯示「心跳檢查」；心跳由 runtime 提供、每個 Muse 都有，不需建立、漏帶＝清單不完整）；feed-pulse 等系統內部排程不逐筆列入排程清單與排行榜，其成本由今日算力構成的系統背景類涵蓋。面板 #12。
