@@ -83,7 +83,7 @@ quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, fre
 | 數值 | 來源類型 | 抓取方法（照做可得真值） |
 |---|---|---|
 | 回報件數／今日件數／每日件數與每日總算力 | 後端聚合 | listreportspage 後端依台北日期聚合 reports 全表（非已載入批次）；每日總算力＝該日各筆原始詞元加總×校準係數，分類/搜尋篩選時同條件重算。前端不自行加總 |
-| 回報原始詞元／明細組成 | 實測 SQL | 派工工作：代理樹量測（agent_message_token_usage 以 agent_ancestors 展開後代、依十類分組）；主聊天交錯工作：時間窗（上一筆完成→本筆完成）只計互動類依十類分組，標 estimated。addreport compute 必帶、breakdown 非空且加總＝raw_tokens，缺明細後端拒絕；量不到標「補記未拆分」，禁止編成分 |
+| 回報原始詞元／明細組成 | 實測 SQL | 派工工作：代理樹量測（agent_message_token_usage 以 agent_ancestors 展開後代、依十類分組）；主聊天交錯工作：時間窗（上一筆完成→本筆完成）只計互動類依十類分組，標 estimated。addreport compute 必帶、breakdown 非空且加總＝raw_tokens，缺明細後端拒絕；量不到依補記判定標示（breakdown 為 null 且建立時間比完成時間晚超過 5 分鐘＝「補記未拆分」，其餘＝「舊紀錄未拆分」），禁止編成分 |
 | 回報使用算力 | 換算 | 原始詞元×校準係數（係數由量測窗官方下降÷窗內原始詞元即時算，禁止寫死範例係數；結算 helper 的係數常數須與工作台現行係數同步更新並註明約估） |
 | 排程清單 | 排程系統讀回 | cron.list 讀全部排程（id/標題/說明/cron/enabled/kind）＋heartbeat 一筆，setschedules 整批推送；禁止手寫清單 |
 | 排程成本排行榜 | 實測 SQL | 每排程＝spawn_metadata.scheduler_cron_job_id 歸屬的全部階段代理樹 token（typed 子代理歸各自大類）；次數/秒數以 job_runs 完成時間歸因。setcosts 整批推送，與十類排程工作加總對帳 |
