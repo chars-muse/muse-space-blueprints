@@ -32,8 +32,8 @@
 | markschedulerequestdone | 標記請求已處理 | {id} |
 | quota_addsample | 寫入一筆算力取樣 | 見 quota_samples 欄位；同 ts 覆蓋 |
 | quota_setcategories | 寫入十類分類快照 | measured_at（台北 ISO）、ranges{today,week,all:{total_tokens,total_calls,categories[{key,tokens,calls,detail}]}}；整批取代只存最新、total 以十類加總為準、帶 detail 類以 detail 加總為準、寫入讀回驗證 |
-| setscheduledaily | 寫入每日排程消耗歷史（排程頁近 7 天長條圖＋點日逐支明細） | days:[{date（台北 YYYY-MM-DD，已結束日）, total_tokens, jobs:[{id,title?,tokens,calls}]}]；整批取代近 7 個已結束日、今日不收（後端拒收或忽略今日與未來日期）；缺日不編造——量不到的日子不送、不補 0；寫入後讀回驗證 |
-| quota_setdailycategories | 寫入每日十類歷史（算力頁十類每日詳細圖表＋選日十類） | days:[{date（台北 YYYY-MM-DD，已結束日）, total_tokens, total_calls, categories:[{key,tokens,calls,detail?}]}]；整批取代近 7 個已結束日、今日不收；十類加總＝該日 total（後端以十類加總為準校正）；缺日不編造；寫入後讀回驗證 |
+| setscheduledaily | 寫入每日排程消耗歷史（排程頁過去 7 天長條圖，點柱選日看逐支明細） | days:[{date（台北 YYYY-MM-DD，已結束日）, total_tokens, jobs:[{id,title?,tokens,calls}]}]；逐支明細加總須與該日總額對帳（後端強制相等）；整批取代近 7 個已結束日、今日不收（後端拒收或忽略今日與未來日期）；缺日不編造——量不到的日子不送、不補 0；寫入後讀回驗證 |
+| quota_setdailycategories | 寫入每日十類歷史（額度用在哪裡每日詳細，逐日覆寫） | days:[{date（台北 YYYY-MM-DD，已結束日）, total_tokens, total_calls, categories:[{key,tokens,calls,detail?}]}]；整批取代近 7 個已結束日、今日不收；十類加總＝該日 total（後端以十類加總為準校正）；缺日不編造；寫入後讀回驗證；圖表（點柱選日）只顯示過去 7 天（昨天往前，不含今日），今日即時值走 quota_setcategories 快照與下方十類清單，今日不用推、推了也不顯示；action 描述須照此寫「圖表（點柱選日）」，不得再寫日期膠囊 |
 | quota_getdashboard | 算力儀表彙總（含 categories 十類快照） | 回 status／samples／measurement／pools／composition／costs 彙總（見下） |
 | setcosts | 整批推送排程成本量測 | 每排程 token 總量、次數、秒數與量測窗 |
 | getBlueprintMeta | 讀回後端登記的藍圖指紋 | 回 blueprint_fingerprint 與 updated_at，供三處比對 |
