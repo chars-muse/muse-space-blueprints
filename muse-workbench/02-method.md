@@ -75,7 +75,7 @@ quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, fre
 
 ## 排程整合（兩個排程工作）
 
-1. **算力取樣（每 6 小時）**：讀官方額度狀態（extra_tokens_yi、free_pct、extra_used_pct、free_reset_ts）＋直接 token 量測（上一筆取樣至現在）——量測窗拉長到 6 小時一起算，窗內每小時級排程的全部執行都落在窗內逐支歸屬，不需要量測頻率跟上被量測排程的頻率；校準與結算看窗內總量（官方下降÷窗內全部原始詞元），準確度不變，間隔拉長是為了省取樣本身的消耗（量測者也要被量測、也要省）。推 quota_addsample、setcosts 與 quota_setcategories（十類三區間：今天台北 00:00 起、本週週一 00:00 起、全部），並於每輪推送每日圖表歷史 setscheduledaily＋quota_setdailycategories（近 7 個已結束日：昨天往前 7 天、台北日期切分，今日不進圖表也不推送；逐日以實測 SQL 歸屬——排程逐支同排程成本口徑（spawn_metadata.scheduler_cron_job_id 全部階段）、十類同十類歸屬順序，token 以用量列時間歸日；缺日不編造，量不到的日子不送、不補 0）。寫入後讀回 quota_getdashboard 驗證 ts 與筆數，並讀回每日歷史驗證日期清單只含已結束日。失敗只通知一次、不反覆重試。
+1. **算力取樣（每 12 小時（預設；設定可選 1／3／6／12／24 小時））**：讀官方額度狀態（extra_tokens_yi、free_pct、extra_used_pct、free_reset_ts）＋直接 token 量測（上一筆取樣至現在）——量測窗拉長到 6 小時一起算，窗內每小時級排程的全部執行都落在窗內逐支歸屬，不需要量測頻率跟上被量測排程的頻率；校準與結算看窗內總量（官方下降÷窗內全部原始詞元），準確度不變，間隔拉長是為了省取樣本身的消耗（量測者也要被量測、也要省）。推 quota_addsample、setcosts 與 quota_setcategories（十類三區間：今天台北 00:00 起、本週週一 00:00 起、全部），並於每輪推送每日圖表歷史 setscheduledaily＋quota_setdailycategories（近 7 個已結束日：昨天往前 7 天、台北日期切分，今日不進圖表也不推送；逐日以實測 SQL 歸屬——排程逐支同排程成本口徑（spawn_metadata.scheduler_cron_job_id 全部階段）、十類同十類歸屬順序，token 以用量列時間歸日；缺日不編造，量不到的日子不送、不補 0）。寫入後讀回 quota_getdashboard 驗證 ts 與筆數，並讀回每日歷史驗證日期清單只含已結束日。失敗只通知一次、不反覆重試。
 2. **排程請求處理（每小時）**：呼叫 listschedulerequests；逐筆執行（pause→停用、resume→啟用、stop→移除），執行後 markschedulerequestdone，再以 setschedules 整批推送最新清單（kind 必帶、中文 description 沿用、新排程補一句中文說明、停用的一併推 enabled=false）。沒請求就跳過。
 3. 排程工作本身也要出現在排程清單裡（自我登記），成本排行榜包含取樣排程自身的消耗——量測者也要被量測。
 4. 觸發間隔跟隨設定：觸發分鐘數＝min（工作間隔，檢查間隔>60 時取 60 否則檢查間隔）；使用者把間隔設 60 分鐘，觸發就 60 分鐘跑一次，禁止再疊一層固定短間隔（如 5 分鐘）輪詢閘門空轉檢查；設定變更後同步更新觸發間隔，並讀回排程定義確認 interval 與推導一致，不一致自動修正或警示。
@@ -90,8 +90,8 @@ quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, fre
 | 排程清單 | 排程系統讀回 | cron.list 讀全部排程（id/標題/說明/cron/enabled/kind）＋heartbeat 一筆，setschedules 整批推送；禁止手寫清單 |
 | 排程成本排行榜 | 實測 SQL | 每排程＝spawn_metadata.scheduler_cron_job_id 歸屬的全部階段代理樹 token（typed 子代理歸各自大類）；次數/秒數以 job_runs 完成時間歸因。setcosts 整批推送，與十類排程工作加總對帳 |
 | 算力十類 | 實測 SQL | agent_message_token_usage 依 agent_type／scheduler_cron_job_id／session 對應聊天室歸十類（歸屬順序見下），三區間（今天台北00:00／本週一00:00／全部）同 SQL 一次算，quota_setcategories 推送；十類加總＝全部，副聊天室 detail 依聊天室名分列 |
-| 每日歷史（排程逐支／十類逐日） | 實測 SQL | 量測排程每輪取樣（每 6 小時）以同一歸屬 SQL 逐日重算近 7 個已結束日（昨天往前、台北 00:00 切分、今日不進圖表），setscheduledaily＋quota_setdailycategories 整批推送；排程逐支口徑同排行榜、十類口徑同十類歸屬順序；缺日不編造（不送、不補 0），歷史回填同法以 SQL 補齊最近 7 個已結束日 |
-| 官方額度（額外剩餘/免費%/重置時間） | 官方狀態工具 | subscription-status 技能的 status 查詢讀官方額度狀態，取樣排程每 6 小時讀一次寫 quota_addsample；讀不到就停下回報，禁止用範例值或猜測填 |
+| 每日歷史（排程逐支／十類逐日） | 實測 SQL | 量測排程每輪取樣（每 12 小時（預設；設定可選 1／3／6／12／24 小時））以同一歸屬 SQL 逐日重算近 7 個已結束日（昨天往前、台北 00:00 切分、今日不進圖表），setscheduledaily＋quota_setdailycategories 整批推送；排程逐支口徑同排行榜、十類口徑同十類歸屬順序；缺日不編造（不送、不補 0），歷史回填同法以 SQL 補齊最近 7 個已結束日 |
+| 官方額度（額外剩餘/免費%/重置時間） | 官方狀態工具 | subscription-status 技能的 status 查詢讀官方額度狀態，取樣排程每 12 小時（預設；設定可選 1／3／6／12／24 小時）讀一次寫 quota_addsample；讀不到就停下回報，禁止用範例值或猜測填 |
 | 雙水池/今日/本週消耗 | 後端計算 | 依取樣序列＋校準係數＋扣款順序（免費優先）後端算（見雙水池計算節）；免費總額初始約估常數須標「約估（測量中）」，自校準定版後改常數 |
 | 量測摘要/校準係數 | 後端計算 | 量測窗取樣差額與窗內原始詞元計算；排程拆分依十類快照佔比套窗總量並註明來源與快照時刻 |
 | 走勢/每日下降 | 取樣序列 | quota_samples 序列繪製，加贈（餘額上升）扣除不計消耗 |
