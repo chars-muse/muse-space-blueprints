@@ -77,3 +77,20 @@ quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, fre
 2. **排程請求處理（每小時）**：呼叫 listschedulerequests；逐筆執行（pause→停用、resume→啟用、stop→移除），執行後 markschedulerequestdone，再以 setschedules 整批推送最新清單（kind 必帶、中文 description 沿用、新排程補一句中文說明、停用的一併推 enabled=false）。沒請求就跳過。
 3. 排程工作本身也要出現在排程清單裡（自我登記），成本排行榜包含取樣排程自身的消耗——量測者也要被量測。
 4. 觸發間隔跟隨設定：觸發分鐘數＝min（工作間隔，檢查間隔>60 時取 60 否則檢查間隔）；使用者把間隔設 60 分鐘，觸發就 60 分鐘跑一次，禁止再疊一層固定短間隔（如 5 分鐘）輪詢閘門空轉檢查；設定變更後同步更新觸發間隔，並讀回排程定義確認 interval 與推導一致，不一致自動修正或警示。
+
+## 數值抓取方法總表（2026-12-23 稽核補齊：每個數字都要有真值來源，禁止亂填）
+
+| 數值 | 來源類型 | 抓取方法（照做可得真值） |
+|---|---|---|
+| 回報件數／今日件數／每日件數與每日總算力 | 後端聚合 | listreportspage 後端依台北日期聚合 reports 全表（非已載入批次）；每日總算力＝該日各筆原始詞元加總×校準係數，分類/搜尋篩選時同條件重算。前端不自行加總 |
+| 回報原始詞元／明細組成 | 實測 SQL | 派工工作：代理樹量測（agent_message_token_usage 以 agent_ancestors 展開後代、依十類分組）；主聊天交錯工作：時間窗（上一筆完成→本筆完成）只計互動類依十類分組，標 estimated。addreport compute 必帶、breakdown 非空且加總＝raw_tokens，缺明細後端拒絕；量不到標「補記未拆分」，禁止編成分 |
+| 回報使用算力 | 換算 | 原始詞元×校準係數（係數由量測窗官方下降÷窗內原始詞元即時算，禁止寫死範例係數；結算 helper 的係數常數須與工作台現行係數同步更新並註明約估） |
+| 排程清單 | 排程系統讀回 | cron.list 讀全部排程（id/標題/說明/cron/enabled/kind）＋heartbeat 一筆，setschedules 整批推送；禁止手寫清單 |
+| 排程成本排行榜 | 實測 SQL | 每排程＝spawn_metadata.scheduler_cron_job_id 歸屬的全部階段代理樹 token（typed 子代理歸各自大類）；次數/秒數以 job_runs 完成時間歸因。setcosts 整批推送，與十類排程工作加總對帳 |
+| 算力十類 | 實測 SQL | agent_message_token_usage 依 agent_type／scheduler_cron_job_id／session 對應聊天室歸十類（歸屬順序見下），三區間（今天台北00:00／本週一00:00／全部）同 SQL 一次算，quota_setcategories 推送；十類加總＝全部，副聊天室 detail 依聊天室名分列 |
+| 官方額度（額外剩餘/免費%/重置時間） | 官方狀態工具 | subscription-status 技能的 status 查詢讀官方額度狀態，取樣排程每小時讀一次寫 quota_addsample；讀不到就停下回報，禁止用範例值或猜測填 |
+| 雙水池/今日/本週消耗 | 後端計算 | 依取樣序列＋校準係數＋扣款順序（免費優先）後端算（見雙水池計算節）；免費總額初始約估常數須標「約估（測量中）」，自校準定版後改常數 |
+| 量測摘要/校準係數 | 後端計算 | 量測窗取樣差額與窗內原始詞元計算；排程拆分依十類快照佔比套窗總量並註明來源與快照時刻 |
+| 走勢/每日下降 | 取樣序列 | quota_samples 序列繪製，加贈（餘額上升）扣除不計消耗 |
+
+十類歸屬順序（先命中先歸）：agent_type browser_*→瀏覽器任務；spaces_builder*/spaces_inspector→製作空間；self_improvement*→自我改進；feed_pulse→動態消息；private_copy→主動幫忙；space_task→使用空間；其他有 agent_type→其他；null root 且 spawn_metadata 有 scheduler_cron_job_id→排程工作（含全部階段）；session 對應最早聊天室→主聊天室；其他聊天室→副聊天室；其餘→其他。通用子代理歸根祖先類別。SQL 以 muse.db 執行，表：agent.agent_message_token_usage、agent.agents、agent.agent_ancestors、chat.chats、scheduler.job_runs；helper 腳本隨工作區維護並輸出上述 SQL，建置者須在自己工作區重建 helper（不得假設已存在）。
