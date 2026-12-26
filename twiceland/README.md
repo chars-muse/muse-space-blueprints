@@ -14,14 +14,14 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/01-updates.md) | 本次更新（2026-12-22）、製作前先詢問使用者（情境式問卷）、追蹤對象參數表（範例：TWICE，可整組替換）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習） | `2a09c212795c829a7606dbec4fd5473e35ceb3fe7fbd1e30228f172523d0427c` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/01-updates.md) | 本次更新（2026-12-22）、製作前先詢問使用者（情境式問卷）、追蹤對象參數表（範例：TWICE，可整組替換）、製作方法（順序）、製作時用到的技能（開工前先詢問是否學習） | `e08118d7c2dbfad0378a34a76d171ab45995389fd10adc08f016d40ddea187ca` |
 | [02-data-model.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/02-data-model.md) | 資料模型、功能規格、Actions 清單 | `128eb82086662107191ef0377e9b7c5da228370a834cdf52e24fd1bad973b9c9` |
-| [03-notification-cards.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/03-notification-cards.md) | 通知卡規格（正式章節）、助理維護排程總表（建好後每一項都要設定，不要跳過）、公開版同步（啟用時）、注意事項（實作坑）、空庫起始狀態 | `c459affb02a1ca38c525908cdbba9badbdd2ef3a50e9d581ac3db8e2355be0f3` |
+| [03-notification-cards.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/03-notification-cards.md) | 通知卡規格（正式章節）、助理維護排程總表（建好後每一項都要設定，不要跳過）、公開版同步（啟用時）、注意事項（實作坑）、空庫起始狀態 | `2971f0f37be8e0ebc4267f83d639755b0e24264ae61ff385ae1fdb8a972770f9` |
 | [04-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/twiceland/04-update-flow.md) | 如何更新既有空間（更新檢查強制流程）、去識別化要求、重建驗證清單 | `886ab5d8180cfc9d4841fae98cb278141254526caf88de308ddba01a53113a7d` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
-版本指紋：`ec0bf5f1`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`32083b93`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
 
 | 4 | `04-update-flow.md` | 886ab5d8180cfc9d4841fae98cb278141254526caf88de308ddba01a53113a7d | 附檔 |
 | 5 | `05-repair-manual.md` | b70c762656646a7eb657d1c2f7e2a3dcd2784e7f4150ff4a07a2f0bcf3000037 | 附檔 |
