@@ -33,6 +33,21 @@
 - probeconnector：開 app 自動探測連接器狀態（privileged 通道由程式跑 threads-cli accounts＋自己的 profile 最小讀取；成功 connected、429 才 rate_limited、無已連結帳號／未授權 disconnected、其他失敗 unknown 不沿用舊值；寫入 connector_status／connector_username／connector_checked_at／程式產生的 connector_note，帳號 id 與原始回傳不離開 privileged 層；60 秒內已有自動探測結果回快取 probed=false，force=true 強制重探供面板量測）。
 - setconnectorstatus：掃描實際碰到 429 等證據回報連接器狀態與檢查時間；平時以 probeconnector 自動探測為準，下次開 app 探測覆寫，不憑印象手寫狀態。
 - setblueprintfingerprint：寫入藍圖指紋並登錄綁定證據。
+- getoverview：首屏總覽一支回九方格後端聚合、待掃數與設定摘要（約 14 KB）；首屏只抓這一支。
+- listaccounts：清單後端分頁（每頁 50 筆，篩選搜尋在後端、總數聚合查詢），列只回顯示欄位（每頁約 24KB）。
+- getaccount：單帳號明細，點開彈窗才抓。
+
+## 載入與快取（2026-12-26/27 定版，硬規格）
+
+資料累積數千帳號後，卡頓根源常是失效鏈而非資料量：開 app 自動探測寫入 app_settings 推進 data_version → 輪詢 invalidate 全部查詢 → 計分快取以版本為鍵同時失效 → 全量重算全部帳號與成對邊計分，每次開 app 必卡一次。規格：
+
+- 探測寫入不得推進 data_version：probeconnector 只更新連接器狀態欄位；驗證探測前後 data_version 相同、開 app 60 秒內全量重抓 0 次。
+- 計分結果以 score_version 為鍵持久化快照存 DB：seedcheck 每輪預算、入庫後節流存快照；批次/關鍵字範圍由 unique 計算衍生；不靠記憶體 TTL 快取（切批次全量重算即不合格）。決定/已處理即時疊加顯示，不使計分快照失效。
+- 首屏只抓總覽：getoverview 一支（九方格後端聚合＋待掃數＋設定摘要，約 14 KB）；listscanrequests/getsettings 等進頁才抓。輪詢 60 秒、頁面不可見暫停、probe 延後 idle。
+- 清單後端分頁每頁 50 筆，篩選搜尋在後端、總數聚合查詢；listaccounts 列只回顯示欄位（每頁約 24KB，目標 <30KB），明細點開才抓 getaccount。
+- 清單 DOM 上限 150 列＋顯示更多、列 memo；捲動不連鎖抓頁。
+- 平台 bundler 不支援 code-split（dynamic import 被 inline）時，替代做法是進頁才掛載元件＋進頁才抓資料，並在資料計畫文件註明，不得宣稱有 lazy chunk。
+- 量測證據（修前→修後）：冷開 5.8s→2.8–3.5s、首屏請求 5 支→1 支、listaccounts 每頁 137KB→約 24KB；交付附首屏請求數/傳輸量/API 大小/可見時間前後數字。
 
 ## 批次合併呈現（getscan 分組）
 
