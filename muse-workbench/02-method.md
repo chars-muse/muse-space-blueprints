@@ -98,3 +98,9 @@ quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, fre
 | 走勢/每日下降 | 取樣序列 | quota_samples 序列繪製，加贈（餘額上升）扣除不計消耗 |
 
 十類歸屬順序（先命中先歸）：agent_type browser_*→瀏覽器任務；spaces_builder*/spaces_inspector→製作空間；self_improvement*→自我改進；feed_pulse→動態消息；private_copy→主動幫忙；space_task→使用空間；其他有 agent_type→其他；null root 且 spawn_metadata 有 scheduler_cron_job_id→排程工作（含全部階段）；session 對應最早聊天室→主聊天室；其他聊天室→副聊天室；其餘→其他。通用子代理歸根祖先類別。SQL 以 muse.db 執行，表：agent.agent_message_token_usage、agent.agents、agent.agent_ancestors、chat.chats、scheduler.job_runs；helper 腳本隨工作區維護並輸出上述 SQL，建置者須在自己工作區重建 helper（不得假設已存在）。
+
+## 2026-12-27 排行榜口徑與清單推送（取代舊長時間窗平均）
+
+- 排行榜三窗：每日今日至今實測、每週近 7 天÷7、單次近 7 天同窗；資格啟用中＋今日停用（隔日移除、不進分母）；係數統一（範例結算值每 1 億原始詞元＝865 萬額度，建置者自行量測，取樣推送可更新）；榜底對帳榜內＋已排除＝排程工作同窗總量、差額明寫。
+- quota_setleaderboard 快照：measured_at、coefficient_yi_per_100m_tokens、today/week {jobs:[{id,raw_tokens,runs}], excluded_raw_tokens, schedule_total_raw_tokens, all_total_raw_tokens}；空間端依 enabled／disabledSince 過濾，diff 必須 0。逐支歸屬含全部階段與 hook 叫醒歸屬。
+- setschedules 整批取代：來源 cron＋hook 兩邊都讀（hook trigger:true），title／description 沿用現行卡片，推送後讀回確認 hook 卡都在。只讀 cron 會洗掉 hook 卡，屬缺陷。
