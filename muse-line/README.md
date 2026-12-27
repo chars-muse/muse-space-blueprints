@@ -14,12 +14,12 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-line/01-updates.md) | 本次更新、製作前問卷 | `8790afea42a3a3c3206453ea2afe894b0761f7fcebdb37a793cdb857880612d7` |
-| [02-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-line/02-features.md) | 功能規格、資料模型、Actions | `67c3c2a70dd649556a8ce9dc3db2ddc46b8a5c515c347955a866a98e1555c2ae` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-line/01-updates.md) | 本次更新、製作前問卷 | `a545e38322ad851e082afe536e80d5619a9be3a01899d4458d4a590969487ced` |
+| [02-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-line/02-features.md) | 功能規格、資料模型、Actions | `fe333fb4ba1d2b60ed972785ceb78c34ae08e8a9e6f893274295a4056f2196f5` |
 | [03-hook-sync.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-line/03-hook-sync.md) | Seed 檢查 做法、蓄水池防護、誠實限制 | `c956e2b34ff02d0b8cf1f0601b09c4d537d1be14675f41b2116ccf6440a3cd4b` |
 | [04-update-flow.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-line/04-update-flow.md) | 更新強制流程、去識別化、驗證清單 | `e317cc08b31a78d855ce4169ef6b30669dbcd7111d9fa6f5542520c3eb55e8b4` |
-| [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-line/05-repair-manual.md) | 修補手冊（症狀編號） | `11ab931434e05e0c2ddc357523881250c590329bd635d2a2be628b10834d38cc` |
+| [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-line/05-repair-manual.md) | 修補手冊（症狀編號） | `43ae3b61c6bcf0bf4c5d66fc32bd9082a868bf674735f9b3e94be1d3d5ad14b1` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串，取前 8 碼。
 
-版本指紋：`06fdc367`
+版本指紋：`ae4c93b7`
