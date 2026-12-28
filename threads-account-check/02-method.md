@@ -80,9 +80,9 @@
 
 ## 派工常設許可（硬規格）
 
-- **宣告**：空間 capability manifest 必須宣告 threads 與 instagram 兩項 content.read；宣告是建置／更新的一部分，缺任一項＝未完成，不得以派工訊息文字或臨時授權代替宣告。
+- **宣告**：空間 capability manifest 必須宣告 threads 的 content.read＋interactions.read 與 instagram 的 content.read；宣告是建置／更新的一部分，缺任一項＝未完成，不得以派工訊息文字或臨時授權代替宣告。
 - **持久綁定**：使用者批准一次後，許可持久綁定本空間的派工路徑，後續排程與派工不逐人、不逐輪重新批准；排程工作不得設計成需要使用者守著按同意。
 - **worker 繼承**：seedcheck 以 spawnTask 派工時，worker 繼承同一常設許可；worker 逐人抓 Threads＋Instagram 基本資料（個人資料、所在地等掃描所需欄位）不跳批准卡。派工路徑與手動路徑許可不一致（手動不跳、派工連跳）視為缺陷，先修許可再派工。
-- **派工訊息明寫授權**：每則派工訊息必須寫明授權範圍（threads／instagram content.read、逐人基本資料）與處置：「已由常設許可授權，不需再請求批准；若仍跳批准卡，立即停下、保留已抓進度（已完成者做記號）並回報，不得連續觸發批准卡、不得繞過許可、不得改用臨時批次硬跑；許可修復後續跑並跳過已完成者、不重抓。」
-- **讀回欄位**：getseedstatus 必須回傳 dispatch_permission_note（常設許可狀態與派工授權說明，非空且含仍跳卡停下回報的處置）與 declared_capabilities（manifest 宣告清單，須同時含 threads 與 instagram 的 content.read）；設定頁或面板可顯示讀回值供核對，宣告與讀回不一致＝未完成。
+- **派工訊息明寫授權**：每則派工訊息必須寫明授權範圍（threads content.read＋interactions.read／instagram content.read、逐人基本資料與 profile-threads／profile-replies activity 抽樣）與處置：「已由常設許可授權，不需再請求批准；若仍跳批准卡，立即停下、保留已抓進度（已完成者做記號）並回報，不得連續觸發批准卡、不得繞過許可、不得改用臨時批次硬跑；許可修復後續跑並跳過已完成者、不重抓。」
+- **讀回欄位**：getseedstatus 必須回傳 dispatch_permission_note（常設許可狀態與派工授權說明，非空且含仍跳卡停下回報的處置）與 declared_capabilities（manifest 宣告清單，須同時含 threads 的 content.read＋interactions.read 與 instagram 的 content.read）；設定頁或面板可顯示讀回值供核對，宣告與讀回不一致＝未完成。
 - **驗證**：完成度面板第 52 項探針讀回上述兩欄位並與 manifest 對照（斷言見 04-verification）；交付證據另附實派一輪逐人抓取零批准卡的紀錄，只驗宣告不算派工路徑已通。
