@@ -61,3 +61,7 @@
 ## 症狀 15：請求卡 scanning 整天不結案
 
 原因：資料已入庫但 worker 漏呼叫 updatescanrequest 標 done，重派只認 pending／searching／confirmed，scanning 永遠不被重派或結案，總覽一直顯示待掃。修法：先查批次是否已入庫，已入庫人工核對後標 done 不重掃；seedcheck 每輪回收逾時 scanning（updated_at 超過 max(2 小時, scan_interval_hours) 退回 pending、備註附逾時字樣，下一輪 retry 重派），未逾時不動避免與執行中 worker 重複派工。驗證：逾時探針退回 pending、未逾時仍 scanning。
+
+## 症狀 16：pending 已派工但 worker 未啟動、卡死不掃
+
+原因：派工 spawnTask 只建立 agent 列、任務訊息未送達，worker 從未啟動，請求停在 pending／searching／confirmed 卻已被標記派工；seedcheck 舊邏輯以「已派工」每輪跳過，要等 2 小時逾時才處理。修法：seedcheck stale dispatch 重派——已派工逾 30 分鐘、狀態仍 pending／searching／confirmed、且派工 fingerprint 未變者，判定原 worker 未啟動，當輪立即重派（last_dispatch_note 註明 stale 重派），不等 2 小時；已派工未滿 30 分鐘不重派，避免與正在啟動的 worker 重複派工；baseline 派工不走 stale 路徑；scanning 維持逾時回收（max(2 小時, scan_interval_hours) 退回 pending、下一輪 retry），不要把 scanning 也套 30 分鐘重派。派工 prompt 第一步先查請求狀態：仍待處理立即標 scanning 再掃，已 scanning／done 跳過，防原 worker 遲到啟動雙跑。驗證：probebackdatescanrequest 回溯探針派工 31 分鐘應判 stale 重派、5 分鐘不派，讀回 status 與 dispatched_minutes_ago，驗證後探針刪除無殘留（面板第 51 項）。
