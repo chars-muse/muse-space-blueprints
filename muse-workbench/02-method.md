@@ -2,9 +2,9 @@
 
 ## 製作方法總覽
 
-全端空間（前端 React＋後端 actions＋SQLite 儲存）。三頁籤與完成度抽屜共用一份資料：回報紀錄、排程清單、排程控制請求、算力取樣、排程成本、完成度面板證據、藍圖指紋登記。所有數字由後端 actions 計算後回傳，前端只呈現不重算（避免前後端口徑漂移）；前端僅做顯示格式化（單位換算、千分位）。
+全端空間（前端 React＋後端 actions＋SQLite 儲存）。三文字頁籤＋監控雷達頁籤與完成度抽屜共用一份資料：回報紀錄、排程清單、排程控制請求、算力取樣、排程成本、派工監控狀態、完成度面板證據、藍圖指紋登記。所有數字由後端 actions 計算後回傳，前端只呈現不重算（避免前後端口徑漂移）；前端僅做顯示格式化（單位換算、千分位）。
 
-建置順序：第 0 步技能版本檢查——查技能庫所需技能（impeccable、list-virtualization、chat-card-reporting）最新指紋，與藍圖記載對照（impeccable `b6aba12d`，2026-12-21）；指紋不同先讀新版技能差異並套用新規則，不得用舊版技能規則建置，完成回報附技能指紋對照（藍圖記載 vs 實際使用）。其後：先建資料模型與 actions → 回報頁 → 排程頁 → 算力頁（雙水池→走勢→構成→量測摘要→排行榜）→ 3+1 頂部列與完成度抽屜（自檢圖示鈕燈號＋面板＋證據登錄＋指紋登記）→ 註冊兩個排程工作 → 逐項量測登錄、面板全綠交付。
+建置順序：第 0 步技能版本檢查——查技能庫所需技能（impeccable、list-virtualization、chat-card-reporting）最新指紋，與藍圖記載對照（impeccable `b6aba12d`，2026-12-21）；指紋不同先讀新版技能差異並套用新規則，不得用舊版技能規則建置，完成回報附技能指紋對照（藍圖記載 vs 實際使用）。其後：先建資料模型與 actions → 回報頁 → 排程頁 → 算力頁（雙水池→走勢→構成→量測摘要→排行榜）→ 頂部列（監控雷達頁籤＋盾牌自檢鈕燈號）與完成度抽屜（面板＋證據登錄＋指紋登記）→ 監控頁＋monitor actions＋本地 watchdog（monitor.db／watch_rules.yaml／巡檢 hook）→ 註冊排程工作 → 逐項量測登錄、面板全綠交付。
 
 ## 資料模型
 
@@ -15,6 +15,7 @@
 - **costs**：整批取代的排程成本量測（每排程：id、title、owner、執行次數、總秒數、token 總量、量測窗起訖）。已刪除的排程不在 costs 內、也不進排行榜。
 - **meta**：blueprint_fingerprint（後端登記的藍圖指紋）、free_pool_total_yi（免費池總額常數，預設 1）、free_pool_calibrated（bool，定版後 true）、prewindow_baseline_yi（量測窗前推估基準，見下）。
 - **blueprint_meta**：單列（id=1）：fingerprint（後端登記的藍圖指紋，8 碼小寫十六進位）、updated_at。前端 expected-fingerprint 常數須與此值一致，藍圖同步時兩處一起更新。
+- **monitor_status**：派工監控狀態，整批取代寫入（setmonitorstatus）：checked_at（最後巡檢時間 epoch）、tasks（JSON 陣列，每支：id、title、owner 歸屬、status（ok 正常／anomaly 異常／uninstrumented 未埋點）、last_seen_at 最後回報時間、anomalies[{rule 規則鍵、detail 白話原因、since 異常起始、fingerprint 去重指紋}]）。總覽計數（正常／異常／未埋點）不存推送端數字，讀取時由後端依 tasks 重算。
 - **panel_evidence**：完成度面板證據登錄，一列一項：item_key（主鍵，小寫英數與連字號）、fingerprint（證據綁定的藍圖指紋）、summary（面板顯示的證據摘要）、detail（選填長紀錄：截圖路徑、SHA-256、量測值）、registered_at。證據綁指紋：指紋變動後舊指紋列讀回為失效，面板判該項 false 直到以新指紋重登錄；缺列＝缺證據＝false。
 
 ## Actions 清單
@@ -41,18 +42,30 @@
 | registerPanelEvidence | 登錄完成度面板證據 | {fingerprint, entries:[{item_key, summary, detail?}]}；同 item_key 覆寫（upsert）；寫入後回傳自資料庫讀回的列（registered），呼叫端以回讀確認寫入，不以本地狀態為準 |
 | listPanelEvidence | 讀回全部已登錄證據與後端指紋 | 回 {blueprint_fingerprint, evidence:[{item_key, fingerprint, summary, detail, registered_at}]}；面板以此判定證據項（缺列或指紋不符＝false） |
 | deletePanelEvidence | 刪除一筆面板證據 | {item_key}；刪後該項回到缺證據 false |
+| setmonitorstatus | 整批推送派工監控狀態（watchdog 異常／恢復時由助理推送） | {checked_at, tasks:[{id,title,owner,status,last_seen_at,anomalies:[{rule,detail,since,fingerprint}]}]}；**每支必帶 owner**，缺 owner 拒收或歸「未歸屬」並回警告；總覽計數後端依 tasks 重算、不信任推送端計數（推送端帶計數也忽略）；整批取代；寫入後回傳自資料庫讀回的完整狀態（tasks＋重算計數＋checked_at），呼叫端以讀回逐支核對才算推送成功 |
+| getmonitorstatus | 讀回派工監控狀態 | 回 {checked_at, counts:{ok,anomaly,uninstrumented}（後端重算）, tasks:[{id,title,owner,status,last_seen_at,anomalies}]}；監控頁總覽、任務清單、雷達頁籤紅點徽章（counts.anomaly>0 才顯示）同一來源 |
 
 quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, free_pct, free_reset_ts, sample_count, first_sample_ts, last_sample_ts, total_drop_yi}、samples[{ts,extra_tokens_yi,free_pct}] 時間序、measurement{window_start_ts, window_end_ts, measured_hours, total_tokens_per_day, schedule_tokens_per_day, non_schedule_tokens_per_day, coefficient_yi_per_100m_raw}、pools{free_total_yi, free_used_pct, free_remaining_yi, free_calibrated, extra_remaining_yi, extra_total_yi_approx, extra_used_pct, week_total_yi, week_free_yi, week_extra_yi, today_yi, today_official_jump_yi}、composition{today_total_yi, schedule_yi, system_yi, chat_yi, paid_by}、daily_drops[{date, drop_yi}]、costs（排行榜彙總）。
 
 ## 完成度面板證據登錄（證據綁指紋）
 
-面板 32 項分三類：即時量測項（以目前資料與畫面實測）、證據登錄項（空間內無法即時量測的截圖、沙箱讀回測試、SHA 紀錄，由建置者驗證後登錄）、混合項（兩邊都要過）。證據登錄規則：
+面板 40 項分三類：即時量測項（以目前資料與畫面實測）、證據登錄項（空間內無法即時量測的截圖、沙箱讀回測試、SHA 紀錄，由建置者驗證後登錄）、混合項（兩邊都要過）。證據登錄規則：
 
 1. **綁指紋**：每列證據帶登錄時的藍圖指紋。面板以 `listPanelEvidence` 讀回判定：缺列＝false；列的 fingerprint ≠ 目前指紋（前端 expected-fingerprint 常數）＝失效 false，面板顯示「證據綁定舊指紋，須重登錄」。指紋變動（藍圖同步）後，全部證據列須以新指紋重登錄，內容沿用既有摘要與截圖路徑，但 detail 內的雜湊須與檔案實際值重新核對。
 2. **寫入回讀**：`registerPanelEvidence` 以 item_key upsert，寫入後回傳自資料庫讀回的列；登錄者核對回讀列數與內容才算登錄成功。`deletePanelEvidence` 刪列後該項回到缺證據 false。
 3. **指紋三處一致**：後端 `blueprint_meta`（`setBlueprintFingerprint` 登記、`getBlueprintMeta` 讀回）、前端 expected-fingerprint 常數、藍圖指紋，三處在每次藍圖同步時一起更新；面板 #29 以三處比對判定。
 4. **截圖存證核對**：證據 detail 記錄截圖路徑與 SHA-256（前 16 碼以上）；登錄前以檔案實際雜湊核對，雜湊不符（例如截圖重截後未更新登錄）視為證據鏈瑕疵，須以正確雜湊重登錄。
-5. **燈號與膠囊同源**：3+1 頂部列自檢圖示鈕燈號（全綠／琥珀）與抽屜膠囊完成數讀同一份量測結果，量測在空間開啟時即執行（不等抽屜打開）；證據重登錄或指紋同步後，燈號狀態須與膠囊完成數一致，不一致視為量測來源分歧、判面板 #1 false。入口改版（頁籤或抽屜型態變更）時，#1、#28 與 delivery-panel-screenshot 三項證據須改用改版後新截圖重登錄，不得沿用舊入口截圖。
+5. **燈號與膠囊同源**：頂部列盾牌自檢鈕燈號（只留圖示、無「完整度」文字）（全綠／琥珀）與抽屜膠囊完成數讀同一份量測結果，量測在空間開啟時即執行（不等抽屜打開）；證據重登錄或指紋同步後，燈號狀態須與膠囊完成數一致，不一致視為量測來源分歧、判面板 #1 false。入口改版（頁籤或抽屜型態變更）時，#1、#28 與 delivery-panel-screenshot 三項證據須改用改版後新截圖重登錄，不得沿用舊入口截圖。
+
+## 派工監控：後端狀態與本地 watchdog
+
+監控分工：本地 watchdog 負責判定（便宜、不用算力），空間只負責呈現（監控頁＋雷達紅點），助理只在異常時被喚醒處理。
+
+- **埋點（monitor.db）**：本地 SQLite，watchdog 巡檢時增量讀 hook 執行 logs（任務 id、執行時間、結果筆數、錯誤訊息、喚醒次數）寫入埋點表；以 log 檔案位置／log id 浮水印去重，重跑巡檢不重複計。任務清單來源＝排程清單（cron＋hook 兩邊都讀，同 setschedules 推送範圍）；清單有任務但 watch_rules.yaml 無規則、或 monitor.db 無任何埋點紀錄＝未埋點。
+- **規則檔（watch_rules.yaml）**：每任務一筆，owner（歸屬，與監控頁彩色膠囊同一鍵）＋4 個數字：`period_sec`（預期週期秒數）、`zero_streak_limit`（靜默歸零連續 0 筆門檻）、`wake_per_hour_limit`（每小時喚醒上限）、`error_streak_limit`（連續報錯門檻，預設 3）。數字依任務性質逐支設定，不用全域一刀切；改規則檔即生效、下輪巡檢套用。
+- **四規則判定**：(1) 排程失聯——距上次成功回報 > period_sec×2.5；(2) 靜默歸零——最近連續 zero_streak_limit 次執行結果皆 0 筆（任務有跑但沒產出）；(3) 喚醒暴走——近 1 小時喚醒次數 > wake_per_hour_limit，命中即建立 pause 旗標檔（路徑寫入異常 detail），受監控任務啟動時先查旗標、存在就跳過本次執行並記錄，人工確認排除後清除旗標才恢復——不直接停用或刪除排程，避免誤殺；(4) 連續報錯——連續錯誤次數 ≥ error_streak_limit（預設 3），中間有一次成功即歸零重計。
+- **巡檢 hook（每 15 分鐘）**：本地腳本吃 logs→更新 monitor.db→四規則判定→與上輪異常集合比對。全部正常：靜默結束、不喚醒助理（0 算力），只更新本地狀態檔。出現新異常：喚醒助理，助理推 `setmonitorstatus`（整批狀態、每支帶 owner、讀回核對計數重算）＋發異常卡（任務、owner、命中規則、白話原因、pause 旗標路徑如有）。同異常 fingerprint（任務 id＋規則＋異常起始時間雜湊）未恢復前不重發卡、不重複喚醒；異常恢復時喚醒一次推恢復狀態（紅點熄滅）並清除 fingerprint，之後再犯視為新異常再發。
+- **呈現同源**：監控頁總覽三數、任務清單、雷達頁籤紅點徽章全讀 `getmonitorstatus` 同一份後端重算結果；前端不自行由清單重算計數（避免與後端口徑漂移），篩選只影響清單顯示不影響總覽三數。
 
 ## 直接 token 量測法（排程成本與構成的唯一口徑）
 

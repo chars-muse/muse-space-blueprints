@@ -102,3 +102,9 @@ setschedules 推送範圍錯：漏帶 heartbeat、或把 feed-pulse 等系統內
 - hook 卡不見但 hook 還在跑：setschedules 整批推送只讀了 cron。修法：清單改 cron＋hook 兩邊都讀（hook trigger:true），title／description 沿用現行卡片，推送後讀回確認 hook 卡都在、總數正確。
 - 已停用排程還排排行榜前段／次數與頻率對不上／佔比加不起來：舊長時間窗平均口徑。修法：換 2026-12-27 新口徑（每日今日至今、每週近 7 天、停用隔日移除、係數統一、榜底對帳 diff 0），推 quota_setleaderboard 快照驗證。
 - 點暫停沒反應或無法回復：狀態膠囊必須先確認抽屜、確定後變待暫停/待恢復、再點取消請求（cancelScheduleRequest），不得直接寫請求或疊反向請求。
+
+## S32 監控紅點不亮／常亮／異常卡重複發
+紅點不亮但有異常：雷達徽章讀了前端自行重算或舊快取——徽章、監控頁總覽、任務清單必須同讀 `getmonitorstatus` 後端重算計數（counts.anomaly>0 才顯示紅點），推送後以 setmonitorstatus 讀回核對。紅點常亮：異常已恢復但沒推恢復狀態——watchdog 恢復時須喚醒推一次全批狀態並清除 fingerprint；或測試資料殘留，推回真實狀態讀回確認。異常卡重複發：fingerprint 沒比對上輪異常集合或起始時間每輪重算——fingerprint＝任務＋規則＋異常起始，未恢復前同 fingerprint 不重發，起始時間以首次命中為準不隨巡檢更新。面板 #37、#39、#40。
+
+## S33 watchdog 誤報／pause 旗標誤殺
+靜默歸零誤報：任務本來就常 0 筆（低頻有產出型）——逐支調 watch_rules.yaml 的 zero_streak_limit 或 period_sec，不用全域門檻硬套；失聯誤報先查 period_sec 是否與實際排程週期一致、monitor.db 浮水印是否漏吃 logs（重跑巡檢去重不重計）。pause 旗標建立後任務一直跳過：旗標是人工清除制——確認暴走原因排除後刪旗標檔才恢復，watchdog 不得自動刪旗標；旗標路徑須寫在異常 detail 與異常卡。未埋點一堆：新任務沒加 watch_rules.yaml——新增排程／hook 時同步加規則（owner＋4 數字），未埋點計數不為 0 就是漏加。面板 #38、#40。
