@@ -19,4 +19,4 @@
 15. 指紋：面板顯示藍圖指紋＝主檔計算值，setblueprintfingerprint 後讀回一致。
 16. 批次合併探針：建同來源探針批兩批（同作者、留言連結有交集，含一名重疊帳號與各批獨有帳號）→ getscan 批次清單只回一筆合併項（batch_count=2、total＝去重複人數、scanned_at＝較新批、標示「2 批合併」）；以任一成員 batch_id 與以 group_key 查詢皆回傳合併帳號清單（重疊帳號只出現一次、appearances 兩批皆保留）且重算統計正確；該重疊帳號不因同分組兩批被計為跨批重疊（重疊只算不同來源）；批次清單截圖證明同來源只剩一筆合併項；deletebatch 刪合併項前標示兩成員批號，刪除後分組與探針批皆消失、其他批次不受影響。探針批驗證後刪除。
 
-scanning 逾時回收斷言：探針請求標 scanning 且 updated_at 設逾時前（門檻 max(2 小時, scan_interval_hours)）→ 跑 seedcheck → 退回 pending、備註含逾時字樣、requeued_scanning 列該筆、下一輪 would_dispatch reason=retry；未逾時 scanning 探針跑 seedcheck 仍 scanning；done／cancelled 不回收；探針刪除無殘留。黃金角色斷言：介面選生活／爭議後單筆送出，requestscan 存入 golden_role 讀回一致、請求卡膠囊依色、成功訊息帶角色名。
+scanning 逾時回收斷言：探針請求標 scanning 且 updated_at 設逾時前（門檻 max(2 小時, scan_interval_hours)）→ 跑 seedcheck → 退回 pending、備註含逾時字樣、requeued_scanning 列該筆、下一輪 would_dispatch reason=retry；未逾時 scanning 探針跑 seedcheck 仍 scanning；done／cancelled 不回收；探針刪除無殘留。黃金角色移除斷言：掃描表單無角色選取器、請求卡無角色膠囊、設定頁無黃金統計（手機截圖），送出不傳 golden_role；後端欄位與 getgoldenstatus 相容可呼叫、舊請求 golden_role 讀回不變；設定頁權重 0／1／2 仍可調。
