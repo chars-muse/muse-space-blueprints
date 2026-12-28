@@ -38,9 +38,9 @@
 
 修法：樂觀更新（按下即時亮起、背景儲存、失敗回滾）；後端 setdecision 冪等，重送不重複。
 
-## 症狀 10：排程一直跳授權確認
+## 症狀 10：派工／排程一直跳授權確認（逐人抓基本資料連跳批准卡）
 
-原因：用臨時授權跑連接器查詢。修法：排程工作用排程專屬授權（predicted permissions 宣告 threads/instagram user-profile），首次授權後固定；不要用臨時 exec 批次跑查詢。
+原因：派工路徑沒有帶常設許可——空間 capability manifest 未宣告 threads／instagram 的 content.read，或批准未持久綁定、seedcheck spawnTask 的 worker 沒繼承許可，逐人查詢就逐人跳卡（手動路徑不跳、派工路徑連跳即此症）。修法：先停下派工、保留已抓進度（已完成者做記號，續跑跳過不重抓）；在空間 capability manifest 宣告 threads 與 instagram 兩項 content.read，請使用者批准一次並持久綁定本空間派工路徑；seedcheck 派工訊息明寫授權範圍（threads／instagram content.read、逐人基本資料）與「仍跳批准卡立即停下保留進度回報」處置，worker 繼承同一許可逐人抓基本資料不跳卡；getseedstatus 回傳 dispatch_permission_note 與 declared_capabilities 供讀回核對。不要用臨時 exec 批次硬跑、不要連續觸發批准卡、不要繞過許可。驗證：面板第 52 項探針讀回兩欄位與 manifest 一致，實派一輪逐人抓取零批准卡，續跑跳過已完成者。
 
 ## 症狀 11：429 被限流
 
