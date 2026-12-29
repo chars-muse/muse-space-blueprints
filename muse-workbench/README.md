@@ -35,13 +35,13 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-29 第三方中繼）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `dada8f785cb7da42e527e183381f8cd481bac70dd4de0c0edc6b4d924244de28` |
-| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合、派工監控後端與本地 watchdog | `465f417eea41ea2874d91cbbbc7ffd52da1df4c9879d4939483fef61f067c4af` |
-| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（頂部列四文字頁籤與頁籤外盾牌自檢燈號、回報／排程／算力／監控逐頁、膠囊色票、版面硬規則、完成度抽屜與證據登錄） | `c8f65fe35398e21021494b2fad6fb97e740cca9aa7e03d2536ff9dba0d0bc50b` |
-| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（42 項面板量測證據，含 #37–40 監控探針與 #41–42 中繼拉取探針） | `6b5f56a20b6b869047cd3d71a7b1ce6a2d9df87e02881199b8932eece88217f8` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-29 第三方中繼）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `7d46dbb60e302a4950ab0ece9d348acf7724e666d590a44905737357324ea214` |
+| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合、派工監控後端與本地 watchdog | `4da332a4a392e1be19fb70ccc74d98cf0f689b6e51bf7639f4dc0a968f92c182` |
+| [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（頂部列四文字頁籤與頁籤外盾牌自檢燈號、回報／排程／算力／監控逐頁、膠囊色票、版面硬規則、完成度抽屜與證據登錄） | `3102daef724a86ff0899113582971eed57ec0d33ea2ccae87e3e59754ab1d544` |
+| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（42 項面板量測證據，含 #37–40 監控探針與 #41–42 中繼拉取探針） | `3a4374f03929302c3d58b0e363461b59095c82d2274432d97e05fa1f994b71c5` |
 | [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md) | 症狀修補手冊 | `f5e34ce73f5caf6b78c48e1b16042acaf147dff99e6d014d78f01b392b74da85` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`9d3a7939`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`fa39f64b`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
