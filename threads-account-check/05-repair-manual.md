@@ -69,3 +69,7 @@
 ## 症狀 17：冷卻中請求被 seedcheck 重複派工叫醒
 
 原因：冷卻只寫在請求備註文字，seedcheck 派工判定不讀備註，stale dispatch／retry／new 路徑照樣派工，worker 只占位不抓取就結束，每輪白燒算力。修法：請求加結構化欄位 cooldown_until（updatescanrequest 寫入／清除），seedcheck 派工前逐筆檢查，未到期一律不派（new／retry／stale／scanning 回收後重派全擋），只有冷卻中請求時回 no_new 靜默結束並回傳 cooldown_blocked；到期派工一次且 dispatched_at 更新重起 stale 計時，不連續補派；無冷卻標記的死 worker stale 重派維持不放寬；派工 prompt 明寫 worker 先查 cooldown_until、未到期直接結束。驗證：探針三情境（冷卻中派工回溯 31 分鐘 dry_run 不派且 cooldown_blocked 含該筆／冷卻到期 dry_run 派工／無冷卻 stale dry_run 重派），探針刪除無殘留。
+
+## 症狀 18：逐筆冷卻擋不住、manual 請求逐筆派工叫醒 AI 燒算力
+
+原因：429 是帳號級限流，但冷卻只逐筆寫在碰到的那筆 cooldown_until；其他 manual 請求沒有冷卻標記，seedcheck 下一輪照樣逐筆派工叫醒 worker，worker 只碰 429 占位結束，直到每一筆都寫上冷卻才停；冷卻到期若全部同時派工，同樣一輪燒多次。修法：全域冷卻閘門——seedcheck 派工前先算 global_cooldown_until（未結案請求未到期 cooldown_until 最大值，或全域 rate_limited 未解除時間），未到期不派工任何 manual 請求、不叫醒 AI，回 no_new 並以 cooldown_blocked 明列全部被擋請求；到期只放行探測 1 筆（最早建立待掃請求），其餘列 probe_pending 繼續擋，探測成功才解除閘門逐步放行，探測再碰 429 延長全域冷卻全部停；閘門在派工前擋，worker 醒來查冷卻只作雙保險。能轉後端分段掃描的 manual 請求優先轉 backend（不雙路掃描、不丟已抓進度），轉不了明說原因。驗證：探針 3 筆（一筆冷卻未到期）dry_run 全不派且 cooldown_blocked 明列 3 筆；冷卻改到期 dry_run 只放探測 1 筆；模擬探測再 429 下一輪全擋；探測成功後依上限逐步放行；驗證不實際抓取，探針刪除無殘留。

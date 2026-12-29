@@ -32,13 +32,13 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/01-updates.md) | 本次更新（2026-12-28）、製作前問卷（逐題選項卡＋讀回） | `68d2d1acae4f95a0318a3623843e37ec1965b14343a41289538499bba6d09c55` |
-| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/02-method.md) | 製作方法、資料模型、Actions 清單、掃描方法（Threads＋Instagram 所在地）、排程設定 | `1156e0478f9820240c5dac28b4dce091b8a35de71689b438955e9a63f3bb1d03` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/01-updates.md) | 本次更新（2026-12-28）、製作前問卷（逐題選項卡＋讀回） | `6091b1005b45c06c1011c45fb939a89843197766747dd031bd8119a2190b4420` |
+| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/02-method.md) | 製作方法、資料模型、Actions 清單、掃描方法（Threads＋Instagram 所在地）、排程設定 | `404a6c34bfad20c60d3d9ff71e4a062fee8662646b8433cc26237325eac28f07` |
 | [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/03-features.md) | 功能規格（主頁、子頁、彈窗、標籤說明、評判準則、計分細節、版面硬規則） | `a730dc98500cc996288c527f904116a75130a918854ea55a1968f40c5c3ea9cb` |
-| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/04-verification.md) | 重建驗證清單（逐項量測證據） | `68b1053bc2d2c549a9a98396d52f29b2f8703f9cb2e2a3f2faad91124540ab98` |
-| [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/05-repair-manual.md) | 症狀修補手冊 | `96097000c2c81adb410c37e4169eb74672986a806686c6637c2d9096b9655580` |
+| [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/04-verification.md) | 重建驗證清單（逐項量測證據） | `b0b0d99c12929cafdad1ce14125549db11ef38165ff8663b668e7737ab430a49` |
+| [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/threads-account-check/05-repair-manual.md) | 症狀修補手冊 | `dd12dd31d3df3406db57643a61ad03b678261fa54c8659ceaec337b97ca8b2d1` |
 
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`9e3d442d`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`f61c3b3a`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
