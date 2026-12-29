@@ -65,3 +65,7 @@
 ## 症狀 16：pending 已派工但 worker 未啟動、卡死不掃
 
 原因：派工 spawnTask 只建立 agent 列、任務訊息未送達，worker 從未啟動，請求停在 pending／searching／confirmed 卻已被標記派工；seedcheck 舊邏輯以「已派工」每輪跳過，要等 2 小時逾時才處理。修法：seedcheck stale dispatch 重派——已派工逾 30 分鐘、狀態仍 pending／searching／confirmed、且派工 fingerprint 未變者，判定原 worker 未啟動，當輪立即重派（last_dispatch_note 註明 stale 重派），不等 2 小時；已派工未滿 30 分鐘不重派，避免與正在啟動的 worker 重複派工；baseline 派工不走 stale 路徑；scanning 維持逾時回收（max(2 小時, scan_interval_hours) 退回 pending、下一輪 retry），不要把 scanning 也套 30 分鐘重派。派工 prompt 第一步先查請求狀態：仍待處理立即標 scanning 再掃，已 scanning／done 跳過，防原 worker 遲到啟動雙跑。驗證：probebackdatescanrequest 回溯探針派工 31 分鐘應判 stale 重派、5 分鐘不派，讀回 status 與 dispatched_minutes_ago，驗證後探針刪除無殘留（面板第 51 項）。
+
+## 症狀 17：冷卻中請求被 seedcheck 重複派工叫醒
+
+原因：冷卻只寫在請求備註文字，seedcheck 派工判定不讀備註，stale dispatch／retry／new 路徑照樣派工，worker 只占位不抓取就結束，每輪白燒算力。修法：請求加結構化欄位 cooldown_until（updatescanrequest 寫入／清除），seedcheck 派工前逐筆檢查，未到期一律不派（new／retry／stale／scanning 回收後重派全擋），只有冷卻中請求時回 no_new 靜默結束並回傳 cooldown_blocked；到期派工一次且 dispatched_at 更新重起 stale 計時，不連續補派；無冷卻標記的死 worker stale 重派維持不放寬；派工 prompt 明寫 worker 先查 cooldown_until、未到期直接結束。驗證：探針三情境（冷卻中派工回溯 31 分鐘 dry_run 不派且 cooldown_blocked 含該筆／冷卻到期 dry_run 派工／無冷卻 stale dry_run 重派），探針刪除無殘留。

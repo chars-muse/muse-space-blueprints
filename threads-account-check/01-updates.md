@@ -1,8 +1,19 @@
 # 01 本次更新與製作前問卷
 
+## 本次更新（2026-12-29）
+
+- **掃描新流程定版（2026-12-29 使用者確認流程圖照此實作）**：掃描與入庫都走腳本，AI 不推資料。掃描腳本抓完打包成入庫 payload 上傳 Drive 中繼共同資料夾，空間 seedcheck 每 5 分鐘自己列資料夾、比對已入庫 file id、下載新檔驗證入庫（checksum、expected_pushed／expected_lowfan 人數對帳、已入庫不重複、同批次＋checksum 只補標記、帳號分批寫入失敗整批回滾，入庫後對應掃描請求標 done）；驗證不過不入庫不標記、留待異常判斷。AI 只剩核對人數、貼結果卡、異常判斷，不再以 savescan 直推掃描結果（savescan 保留相容與探針用途）。Drive 授權走 drive.file OAuth（setdriveoauth 寫入、明文永不回傳、設定頁只顯示已設定與否），不用公開連結；手動補入走 ingestdrivepayload，與 seedcheck 自動入庫同一驗證路徑。製作前問卷新增第 7 題中繼三選一（省算力）。斷言見 04-verification「Drive 中繼入庫斷言」。
+
+- **掃描程式在空間後端分段自己跑（2026-12-29 定版）**：新連結進空間存待掃請求；值班員 seedcheck 每 5 分鐘比對，先查結構化 cooldown_until，未到期不啟動、不叫醒、靜默回 no_new 並回傳 cooldown_blocked。掃描程式在空間後端直呼連接器常設許可端點（threads content.read＋interactions.read、instagram content.read）分段抓留言→個人資料→回覆活動→整理，每輪一段、游標與已抓清單存空間 DB，資料不經 AI 脈絡、AI 不派工；段大小依後端單次 action 執行時間上限實測調整（先探針量上限與小樣本零批准卡，再定段大小，低調間隔 8–15 秒/人）。碰 429 程式自己停、寫 cooldown_until；到期續抓跳過已抓；無冷卻標記的死 worker stale 回收保留；啟動時 dispatched_at 更新重起 stale 計時、不連續補派。入庫：後端組好批次 payload 後以空間已存 drive.file OAuth 上傳 Drive 中繼資料夾（後端不能跑 shell，不假裝；倉庫/退路批次由 VM 打包腳本以同一 payload 格式上傳），seedcheck 自己拉入庫比對。全部完成才叫醒 AI 一次：核對人數、貼結果卡、異常判斷；掃描段 AI 算力 0。舊 AI 派工掃描路徑停用或降為異常退路，不得兩條路同時掃同一請求；掃描只走授權路徑（空間 seedcheck 或綁預先批准的排程），聊天子代理不得直接執行抓取腳本。小弟分享層定版見下一條。
+
+- **分享層定版（2026-12-29 使用者定調）**：協作者（小弟）不能直接寫擁有者的 Drive。流程固定為：小弟批次先交數據倉庫中心收件 → 搬運腳本定時掃倉庫新批次、打包上傳擁有者的 Drive 中繼資料夾（muse-warehouse-ingest）→ 擁有者自己的掃描資料也放同一資料夾 → 分享給小弟唯讀、他們的空間 seedcheck 自己拉入庫比對（checksum、人數對帳、已入庫不重複，驗證同 Drive 中繼入庫路徑）。去重複用批次編號＋檢查碼（檔名 req{編號}-{檢查碼前 8 碼}.json、檢查碼為 SHA-256）：搬運腳本以已上傳清單比對編號＋檢查碼，已上傳跳過不重傳，同編號不同檢查碼視為新版另傳。分享範圍（分享給誰、唯讀到哪個資料夾）逐次由擁有者確認才執行，不自動全開、不因搬運完成就自動分享；本輪只定規格與搬運腳本，分享未執行、未自動分享給任何人，搬運定時排程待建（未建前不得宣稱已定時上線）。搬運段 AI 算力 0（腳本執行），分享決定只由擁有者做。規格細節見 02-method「分享層與搬運腳本」，斷言見 04-verification「分享層斷言」。
+
+- **seedcheck 冷卻閘門（2026-12-29）**：起因：請求吃 429 冷卻中、備註寫明冷卻到某時間勿提前派工，但 seedcheck 不讀備註，仍以 stale dispatch／retry／new 路徑重派叫醒 worker，worker 只占位不抓取就結束，白燒算力。規格：掃描請求新增結構化欄位 cooldown_until（ISO 時間，可為 null），updatescanrequest 可寫入／清除、requestscan 可選帶，listscanrequests 與 getseedstatus tracked 讀回帶此欄位；seedcheck 派工前逐筆檢查，now < cooldown_until 一律不派工（new／retry／stale／scanning 回收後重派全擋），該輪只有冷卻中請求回 result=no_new 靜默結束，seedcheck 回傳 cooldown_blocked 清單、getseedstatus 顯示最近擋下紀錄；冷卻到期正常派工一次，派工時 dispatched_at 更新為當下、stale 計時重起算，不得到期瞬間連續補派；無冷卻標記的死 worker stale 重派與 scanning 逾時回收不放寬，冷卻中 scanning 回收後退回 pending 也不得派工；派工 prompt 明寫 worker 先查 cooldown_until、未到期直接結束不抓取不改狀態（雙保險）；probebackdatescanrequest 支援 cooldown_minutes_from_now 供探針驗證三情境（冷卻中不派／到期派工／無冷卻 stale 仍重派），完成度面板新增「冷卻閘門」探針項，探針清理無殘留。症狀修補見 05-repair-manual 症狀 17。
+
 ## 本次更新（2026-12-28）
 
-- **派工許可補 interactions.read（2026-12-28）**：activity 抽樣（profile-threads／profile-replies）與留言抓取屬 threads interactions.read，只宣告 content.read 會在續抓時跳批准卡。manifest 宣告改為 threads content.read＋interactions.read、instagram content.read；dispatch_permission_note 明寫授權範圍含 activity 抽樣；面板第 52 項斷言同步三項宣告。
+- **派工許可端點全盤點（2026-12-28）**：profile（UserProfile）卡再跳後逐支盤點掃描腳本端點並對照 connector manifest：threads user-profile／profile-threads／profile-replies／post＝content.read，fetch-post-comments／fetch-post-likers＝interactions.read，instagram user-profile＝content.read（更正先前 activity 屬 interactions.read 的錯誤對照）。manifest 完整宣告 threads content.read＋interactions.read、instagram content.read 並重新綁定批准；驗證須小樣本實跑各端點零跳卡、permissions pending 查空，只驗宣告不算通過。
+- **派工許可補 interactions.read（2026-12-28）**：留言抓取屬 threads interactions.read，只宣告 content.read 會在續抓時跳批准卡。manifest 宣告改為 threads content.read＋interactions.read、instagram content.read；dispatch_permission_note 明寫授權範圍含 activity 抽樣；面板第 52 項斷言同步三項宣告。
 - **「你自己」標籤判定修正＋人工判定膠囊一行（2026-12-28）**：起因：帳號掃描把掃描目標寫 is_self=true，目標帳號被誤掛「你自己」。規格：is_self 只由 username 與本人帳號名 connector_username（自動探測讀回）去 @、不分大小寫完全相同判定；掃描目標／貼文作者／留言者不得因角色誤標；讀取路徑（清單、彈窗、getaccount／listaccounts／getscan，含計分快照舊值）一律重算覆寫舊 is_self，savescan 寫入正規化重算、不採信推入值，本人名未探測到時全部 false。完成度面板新增第 53 項「『你自己』標籤判定」探針（面板共 53 項）。人工判定五顆膠囊（進化型／機器人／網軍／真人／觀察中）等寬五欄同一行，360–390px 不斷行不切字、觸控高度約 44px。
 - **派工常設許可（2026-12-28）**：起因：seedcheck 派工 worker 逐人抓 Threads＋Instagram 基本資料時批准卡連續跳出（約每 12 秒一張），違反「排程不能需要使用者按同意」。規格：空間 capability manifest 宣告 threads 的 content.read＋interactions.read 與 instagram 的 content.read，使用者批准一次後持久綁定本空間派工路徑、不逐人或逐輪重批；seedcheck 以 spawnTask 派工時 worker 繼承同一常設許可，逐人抓基本資料不跳批准卡；派工訊息明寫授權範圍（threads content.read＋interactions.read／instagram content.read、逐人基本資料與 profile-threads／profile-replies activity 抽樣）與「仍跳批准卡立即停下、保留已抓進度並回報，不得連續觸發、繞過或改臨時批次硬跑，許可修復後續跑並跳過已完成者」。getseedstatus 新增回傳 dispatch_permission_note（常設許可狀態與派工授權說明）與 declared_capabilities（宣告清單，須同時含 threads 的 content.read＋interactions.read 與 instagram 的 content.read）。完成度面板新增第 52 項「派工常設許可」探針（面板共 52 項）：讀回 getseedstatus 兩欄位並與 manifest 宣告對照，斷言見 04-verification；症狀修補見 05-repair-manual 症狀 10。
 - **藍圖單一現行規格（2026-12-28）**：藍圖不分舊版／新版兩套、不維護兩份描述，統一為一份現行規格，新安裝與既有空間更新都照同一份做。資料層 rule_version 隔離保留為單一規格內的功能（不刪功能）：舊庫標舊版值備存不刪、新掃描寫新版值，前端預設新版統計、可切舊版查看；新安裝沒有舊庫時舊版為空、不造假資料。文中出現的版本值是資料的 rule_version，不是藍圖版本。
@@ -147,7 +158,11 @@
 5. 決定執行方式：只記錄決定（使用者自己去 Threads 處理後回來標記已處理）／助理代執行（需另行確認清單與瀏覽器流程）。選項：只記錄／代執行。
 6. 介面語言：★ 繁體中文／簡體中文／英文／日文／韓文。選項：五選一。介面字串一律放語言文字檔（依語言分檔），程式只讀字串鍵不寫死文案；選日文，建好的空間介面全日文（按鈕、標籤、面板、提示），掃描資料維持原樣。完成度面板加驗證項「介面語言」：選定語言檔字串齊全、畫面無殘留其他語言介面字，才 true。
 
+7. 資料更新走第三方中繼嗎？（省算力）選項：Drive 中繼（掃描腳本打包上傳 Drive、空間 seedcheck 自己拉入庫比對，AI 不推資料）／自備 Firebase 等第三方中繼（自己設定，須先實測工人上傳與空間拉取都通，分享目錄連結本身不算中繼、須固定檔案直連）／不走中繼由 AI 自己更新空間資料（退路，功能完整但較耗算力；選中繼也保留此退路，入庫失敗不丟資料）。
+
 安裝項目（觸發安裝前逐項問，列名稱／版本／用途，同意才裝；更新沿用也要問）：
 
 - blueprint-self-verification（必備技能，藍圖自我驗證）：名稱 blueprint-self-verification、版本以技能庫最新為準、用途：完成度面板量測與證據登錄。
 - 本藍圖無額外套件安裝；連接器（Threads、Instagram）用平台既有連接器，不安裝。
+
+- **固定搭檔來源去重（2026-12-28，待使用者確認後同步）**：固定搭檔證據單位由批次改為來源 group_key——同來源拆批（basic＋activity 同 comment_ts）只算一次配對證據，≥2 個不同來源配對才 +2，理由改「在 N 個來源留言時間差 ≤2 分鐘」；固定接話搭檔同來源同 comment_id 邊去重；固定同夥出沒原本就以不同來源計、不變。實例：單一來源 148 人網軍高 14→6、固定搭檔 30→0 人。面板新增第 54 項探針（同 group_key 兩批不觸發、兩不同 group_key 觸發）。
