@@ -35,7 +35,7 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-29 第三方中繼）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `40bb1bde93c8ab2a157cb43f98848277183f04978ebd75d66e07faa30c5cb157` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-29 第三方中繼）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `9fa006408c5ef5622c3b87062a72031ee8928f7ed462749aaac698fdf0c07f0f` |
 | [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合、派工監控後端與本地 watchdog | `465f417eea41ea2874d91cbbbc7ffd52da1df4c9879d4939483fef61f067c4af` |
 | [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（頂部列四文字頁籤與頁籤外盾牌自檢燈號、回報／排程／算力／監控逐頁、膠囊色票、版面硬規則、完成度抽屜與證據登錄） | `bea18e05e59e490b92e3c2a88aa082d71bd9768d53ba0a62e00dcf076991ba05` |
 | [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（42 項面板量測證據，含 #37–40 監控探針與 #41–42 中繼拉取探針） | `efdb765dd5bdff3a36c6bb72e45f9d0ac30ebe052a27a226719c9417d2c308d3` |
@@ -44,4 +44,4 @@
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`99b360e1`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`12d88ae9`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
