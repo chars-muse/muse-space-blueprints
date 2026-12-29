@@ -49,7 +49,7 @@ quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, fre
 
 ## 完成度面板證據登錄（證據綁指紋）
 
-面板 40 項分三類：即時量測項（以目前資料與畫面實測）、證據登錄項（空間內無法即時量測的截圖、沙箱讀回測試、SHA 紀錄，由建置者驗證後登錄）、混合項（兩邊都要過）。證據登錄規則：
+面板 42 項分三類：即時量測項（以目前資料與畫面實測）、證據登錄項（空間內無法即時量測的截圖、沙箱讀回測試、SHA 紀錄，由建置者驗證後登錄）、混合項（兩邊都要過）。證據登錄規則：
 
 1. **綁指紋**：每列證據帶登錄時的藍圖指紋。面板以 `listPanelEvidence` 讀回判定：缺列＝false；列的 fingerprint ≠ 目前指紋（前端 expected-fingerprint 常數）＝失效 false，面板顯示「證據綁定舊指紋，須重登錄」。指紋變動（藍圖同步）後，全部證據列須以新指紋重登錄，內容沿用既有摘要與截圖路徑，但 detail 內的雜湊須與檔案實際值重新核對。
 2. **寫入回讀**：`registerPanelEvidence` 以 item_key upsert，寫入後回傳自資料庫讀回的列；登錄者核對回讀列數與內容才算登錄成功。`deletePanelEvidence` 刪列後該項回到缺證據 false。
