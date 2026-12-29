@@ -1,6 +1,6 @@
 # Muse 的工作台藍圖（Muse Workbench Blueprint）
 
-這份藍圖說明如何建置一個「Muse 的工作台」空間：助理的工作總覽台，含四文字頁籤——回報（完成事項紀錄）、排程（排程清單與控制）、算力（額度與消耗監測）、監控（派工監控中心，出包時頁籤紅點徽章）——與頁籤列之外、頂部列右側只留盾牌圖示的完成度自檢鈕（無「完整度」文字標籤；狀態燈號＋點按開底部完成度抽屜）。回報頁記錄每件完成的工作（分類、摘要、時間），排程頁管理全部排程工作（篩選、排序、暫停／恢復／中止、成本排行），算力頁監測額度雙水池（每週免費池優先消耗＋額外池）、今日與本週消耗、算力構成與各排程直接量測成本，完成度檢測面板置於底部抽屜內（42 項逐項真量測，含 #37–40 監控探針與 #41–42 中繼拉取探針與 #41–42 中繼拉取探針，證據綁定藍圖指紋登錄，缺證據＝false），自檢圖示鈕燈號與抽屜膠囊完成數同一量測來源。所有算力數字來自直接原始詞元量測與官方額度取樣校準，不用估計；主數字用計價的（使用算力萬額度），原始詞元只作標明單位的次要數字，全介面顯示文字不出現英文原單位字樣（欄位名除外），排程頁今日排程主數字與算力頁排程工作同源同值。
+這份藍圖說明如何建置一個「Muse 的工作台」空間：助理的工作總覽台，含四文字頁籤——回報（完成事項紀錄）、排程（排程清單與控制）、算力（額度與消耗監測）、監控（派工監控中心，出包時頁籤紅點徽章）——與頁籤列之外、頂部列右側只留盾牌圖示的完成度自檢鈕（無「完整度」文字標籤；狀態燈號＋點按開底部完成度抽屜）。回報頁記錄每件完成的工作（分類、摘要、時間），排程頁管理全部排程工作（篩選、排序、暫停／恢復／中止、成本排行），算力頁監測額度雙水池（每週免費池優先消耗＋額外池）、今日與本週消耗、算力構成與各排程直接量測成本，完成度檢測面板置於底部抽屜內（42 項逐項真量測，含 #37–40 監控探針與 #41–42 中繼拉取探針，證據綁定藍圖指紋登錄，缺證據＝false），自檢圖示鈕燈號與抽屜膠囊完成數同一量測來源。所有算力數字來自直接原始詞元量測與官方額度取樣校準，不用估計；主數字用計價的（使用算力萬額度），原始詞元只作標明單位的次要數字，全介面顯示文字不出現英文原單位字樣（欄位名除外），排程頁今日排程主數字與算力頁排程工作同源同值。
 
 建置交接說明：這份主檔的連結與問卷答案是建置任務的內容，附檔由建置流程依附檔清單的連結逐份自行抓取並核對 SHA-256。建置流程讀的是清單連結指向的原文，連結本身就是取得原文的路徑。規格齊全後，建置照附檔內容進行。
 
@@ -35,8 +35,8 @@
 
 | 附檔 | 內容 | SHA-256 |
 |---|---|---|
-| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-28 派工監控）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `693735ab3f60ace16f8a06296e2deaddcac5e1a80feecf582b83a89e0da45059` |
-| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合、派工監控後端與本地 watchdog | `91deca1eb85ec2593769bfb6855e7013ce63633b950792762d92b32cc4fde897` |
+| [01-updates.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/01-updates.md) | 本次更新（2026-12-29 第三方中繼）、製作前問卷（逐題選項卡＋讀回，含免費額度自校準） | `a467246b99fa7b961648f709df26cf5629965a8a43471afdbd56b54c6eb12151` |
+| [02-method.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/02-method.md) | 製作方法、資料模型、Actions 清單、直接 token 量測法、雙水池計算、排程整合、派工監控後端與本地 watchdog | `02463db1057b84b163582b8c32f529b5fe9d3a1ccddeb88c6e773fba22ba46e1` |
 | [03-features.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/03-features.md) | 功能規格（頂部列四文字頁籤與頁籤外盾牌自檢燈號、回報／排程／算力／監控逐頁、膠囊色票、版面硬規則、完成度抽屜與證據登錄） | `02cafa581d5471afa04c0dfac0d0de5fb2f44a2e22020676cf5c45790159d464` |
 | [04-verification.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/04-verification.md) | 重建驗證清單（42 項面板量測證據，含 #37–40 監控探針與 #41–42 中繼拉取探針） | `ebc1d379a609bb8c5ef95c4694b98e416e78667705da8efe6430c9fd08398544` |
 | [05-repair-manual.md](https://raw.githubusercontent.com/chars-muse/muse-space-blueprints/main/muse-workbench/05-repair-manual.md) | 症狀修補手冊 | `75f317135488a074f5c765eadc70791a54e88db364e357a99fd8e5faa20187e7` |
@@ -44,4 +44,4 @@
 指紋計算方式：依主檔 README.md、01 至 05 附檔順序串接全文計算 SHA-256，計算時把主檔指紋欄位視為佔位字串 `________`，取前 8 碼。附檔 SHA-256 為各附檔全文雜湊，可逐檔驗證讀到的內容是否完整。
 
 
-版本指紋：`b5872666`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）
+版本指紋：`c0c9889e`（主檔＋全部附檔依編號順序串接後計算，計算時指紋欄位以佔位字串 ________ 代入）

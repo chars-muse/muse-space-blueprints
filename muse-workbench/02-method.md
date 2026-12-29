@@ -102,7 +102,7 @@ quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, fre
 | 回報原始詞元／明細組成 | 實測 SQL | 派工工作：代理樹量測（agent_message_token_usage 以 agent_ancestors 展開後代、依十類分組）；主聊天交錯工作：時間窗（上一筆完成→本筆完成）只計互動類依十類分組，標 estimated。addreport compute 必帶、breakdown 非空且加總＝raw_tokens，缺明細後端拒絕；量不到依補記判定標示（breakdown 為 null 且建立時間比完成時間晚超過 5 分鐘＝「補記未拆分」，其餘＝「舊紀錄未拆分」），禁止編成分 |
 | 回報使用算力 | 換算 | 原始詞元×校準係數（係數由量測窗官方下降÷窗內原始詞元即時算，禁止寫死範例係數；結算 helper 的係數常數須與工作台現行係數同步更新並註明約估） |
 | 排程清單 | 排程系統讀回 | cron.list 讀全部排程（id/標題/說明/cron/enabled/kind）＋heartbeat 一筆，setschedules 整批推送；禁止手寫清單 |
-| 排程成本排行榜 | 實測 SQL | 每排程＝spawn_metadata.scheduler_cron_job_id 歸屬的全部階段代理樹 token（typed 子代理歸各自大類）；次數/秒數以 job_runs 完成時間歸因。setcosts 整批推送，與十類排程工作加總對帳 |
+| 排程成本排行榜 | 實測 SQL | 每排程＝歸屬該排程的全部階段代理樹 token，歸屬三路同口徑：spawn_metadata.scheduler_cron_job_id、hook 叫醒（event_hook_admission_v4 的 source_ref 抽 hook_id）、空間 seedcheck spawnTask（agent_type=space_task 且 space_task_inference_component=space_scheduled_agent_task、slug 對應 seed 排程者歸該 seed 排程）；typed 子代理歸各自大類。次數/秒數以 job_runs 完成時間歸因。setcosts 整批推送，與十類排程工作加總對帳（兩邊歸屬必須同一套，任一邊漏一路都會對帳差一大截、面板 #35 判 false） |
 | 算力十類 | 實測 SQL | agent_message_token_usage 依 agent_type／scheduler_cron_job_id／session 對應聊天室歸十類（歸屬順序見下），三區間（今天台北00:00／本週一00:00／全部）同 SQL 一次算，quota_setcategories 推送；十類加總＝全部，副聊天室 detail 依聊天室名分列 |
 | 每日歷史（排程逐支／十類逐日） | 實測 SQL | 量測排程每輪取樣（每 12 小時（預設；設定可選 1／3／6／12／24 小時））以同一歸屬 SQL 逐日重算近 7 個已結束日（昨天往前、台北 00:00 切分、今日不進圖表），setscheduledaily＋quota_setdailycategories 整批推送；排程逐支口徑同排行榜、十類口徑同十類歸屬順序；缺日不編造（不送、不補 0），歷史回填同法以 SQL 補齊最近 7 個已結束日 |
 | 官方額度（額外剩餘/免費%/重置時間） | 官方狀態工具 | subscription-status 技能的 status 查詢讀官方額度狀態，取樣排程每 12 小時（預設；設定可選 1／3／6／12／24 小時）讀一次寫 quota_addsample；讀不到就停下回報，禁止用範例值或猜測填 |
@@ -110,7 +110,7 @@ quota_getdashboard 回傳至少含：status{extra_tokens_yi, extra_used_pct, fre
 | 量測摘要/校準係數 | 後端計算 | 量測窗取樣差額與窗內原始詞元計算；排程拆分依十類快照佔比套窗總量並註明來源與快照時刻 |
 | 走勢/每日下降 | 取樣序列 | quota_samples 序列繪製，加贈（餘額上升）扣除不計消耗 |
 
-十類歸屬順序（先命中先歸）：agent_type browser_*→瀏覽器任務；spaces_builder*/spaces_inspector→製作空間；self_improvement*→自我改進；feed_pulse→動態消息；private_copy→主動幫忙；space_task→使用空間；其他有 agent_type→其他；null root 且 spawn_metadata 有 scheduler_cron_job_id→排程工作（含全部階段）；session 對應最早聊天室→主聊天室；其他聊天室→副聊天室；其餘→其他。通用子代理歸根祖先類別。SQL 以 muse.db 執行，表：agent.agent_message_token_usage、agent.agents、agent.agent_ancestors、chat.chats、scheduler.job_runs；helper 腳本隨工作區維護並輸出上述 SQL，建置者須在自己工作區重建 helper（不得假設已存在）。
+十類歸屬順序（先命中先歸）：agent_type browser_*→瀏覽器任務；spaces_builder*/spaces_inspector→製作空間；self_improvement*→自我改進；feed_pulse→動態消息；private_copy→主動幫忙；space_task 且為空間 seedcheck spawnTask（space_task_inference_component=space_scheduled_agent_task、slug 對應 seed 排程）→排程工作（此例外必須排在 space_task→使用空間之前，漏掉會讓該 seed 排程用量進使用空間、與排行榜 schedule_total 對帳差一大截）；其餘 space_task→使用空間；其他有 agent_type→其他；null root 且 spawn_metadata 有 scheduler_cron_job_id 或 hook 叫醒標記（event_hook_admission_v4 source_ref）→排程工作（含全部階段）；session 對應最早聊天室→主聊天室；其他聊天室→副聊天室；其餘→其他。十類排程工作與排行榜逐支歸屬必須同一套三路歸屬（cron／hook／seedcheck），今日停用排程兩邊都算（排行榜標已停用、隔日移除），不得一邊算一邊不算。通用子代理歸根祖先類別。SQL 以 muse.db 執行，表：agent.agent_message_token_usage、agent.agents、agent.agent_ancestors、chat.chats、scheduler.job_runs；helper 腳本隨工作區維護並輸出上述 SQL，建置者須在自己工作區重建 helper（不得假設已存在）。
 
 ## 2026-12-27 排行榜口徑與清單推送（取代舊長時間窗平均）
 
