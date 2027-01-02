@@ -52,6 +52,8 @@
 | sourcePageUrl | 原始貼文連結（去重與追溯用；公開版要剔除私人/粉絲連結，見公開同步） |
 | publishedAt | 貼文發布時間 |
 | createdAt | 入牆（寫入）時間 |
+| ingestSource | 入牆來源標記（如 `x_pool`＝X 蓄水池；其他來源空或自訂字串） |
+| wallOnly | 只入牆標記：僅 `ingestSource=x_pool` 且 publishedAt 的使用者時區日期早於入牆當天（過當天積壓）才 true，入牆當下判定固定；true 不進首頁最近更新與最新動態，當天新鮮與其他來源照常。公開版中繼包新入牆項目直接同步牆面，首頁/動態不混入 |
 | isFavorite | 是否收藏 |
 | contentHash | 媒體內容雜湊（同圖去重以內容為準，不以貼文連結為準） |
 

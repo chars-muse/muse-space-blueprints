@@ -1,4 +1,8 @@
 # 追蹤對象動態追蹤空間藍圖附檔：01-updates.md
+## 本次更新（2026-12-30）
+
+- **限動頁與通知卡中繼同源（限動顯示 0 則修復）**：巡邏限動改走通知卡 Drive 中繼後，主空間限動表若只靠舊 refresh 寫入，24 小時窗會篩出 0 則、首頁統計膠囊跟著錯。主空間必須自己拉同一包中繼 bundle（固定 file_id 只存空間設定、回讀遮罩、不進藍圖），只同步 IG 限動卡（sourceId 為 stories-* 或 sourceLabel 含「IG 限動」）進限動表：標題、摘要、原文 publishedAt、來源連結照卡片原文，無圖限動照樣入庫並以原限動樣式（圓圈＋文字卡）顯示、不得因缺圖空白或被篩掉；externalId 與原文連結雙鍵去重、內容變更原地更新、generated_at 相同回 skipped、逐張錯誤不消費 generated_at 下輪重試。拉取走每 5 分鐘 space_action 排程（不叫醒 AI），手動更新與 seed 檢查的睡眠路徑也要先同步中繼；官方帳號轉分享單人／小分隊舞台時，成員標籤由標題／摘要補偵測，成員篩選要找得到。驗證：限動頁截圖＋數字對帳（24 小時窗內則數與中繼限動卡一致、首頁膠囊同數）、完成度面板「限動中繼同步 action」量測項 true（實際量測 config/pull/status 已註冊，不得寫死）。
+
 ## 本次更新（2026-12-29）
 
 - **通知卡 Drive 中繼拉取（省算力）**：巡邏腳本把卡片 bundle 上傳使用者自己的 Drive（固定 file_id 原地更新、隨機碼檔名，file_id 只存空間設定、不進藍圖），通知卡空間以 `card_relay_pull` 每 5 分鐘 space_action 排程自己拉取入庫，不叫醒 AI；逐張走與 `pushcard` 完全相同的入庫邏輯（同一份函式），sourceId／原文連結去重回 duplicate 不重建、publishedAt 顯示原文時間、缺時間 X 連結 snowflake 推原文、非 X 缺時間該張記 error 跳過、絕不用寫入時間冒充；generated_at 相同回 skipped 冪等；fetch/解析失敗回 ok:false 存 last_pull 不卡排程；每張卡必有照片，缺圖在 missingPhoto 明確標記不宣稱完成。`card_relay_config`（owner-only，fileId 回讀遮罩）與 `card_relay_status`（唯讀對帳）配套；pushcard 直推保留為退路。中繼三選一問卷見本檔問卷第 14 題，選中繼也保留 AI 自己更新退路；私人內容與 data:/blob: 圖片不得進 bundle。朋友小卡仍由 AI 同輪送出，名單照使用者設定。
